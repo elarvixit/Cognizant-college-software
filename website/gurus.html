@@ -73,7 +73,7 @@
             <button class="sub-toggle" aria-expanded="false" aria-label="Open About Cognizant submenu"><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></button>
             <ul class="sub">
               <li><a href="about.html">About us</a></li>
-              <li><a href="mission-vision.html">Mission and Vision</a></li>
+              <li><a href="about.html#mission">Mission and Vision</a></li>
               <li><a href="chairman-message.html">Chairman Message</a></li>
               <li><a href="updates.html">Updates</a></li>
               <li><a href="career.html">Career</a></li>
@@ -141,83 +141,67 @@
 
     <section class="section section--tight">
       <div class="container">
-        <ul class="cred">
-          <li class="reveal"><svg class="ico" aria-hidden="true"><use href="#i-award"/></svg><div><strong>IITians and NITians</strong><span>The only institution in this region with IITians and NITians as faculty</span></div></li>
-          <li class="reveal"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><div><strong>Full-time faculty</strong><span>Excellent mentors for every subject, throughout the academic session</span></div></li>
-          <li class="reveal"><svg class="ico" aria-hidden="true"><use href="#i-zap"/></svg><div><strong>Doubt sessions after class</strong><span>Students interact with faculty on a regular basis</span></div></li>
+        <ul class="gurus-facts">
+          <li><strong>IITians and NITians</strong>The only institution in this region with IITians and NITians as faculty</li>
+          <li><strong>Full-time faculty</strong>Excellent mentors for every subject, throughout the academic session</li>
+          <li><strong>Doubt sessions after class</strong>Students interact with faculty on a regular basis</li>
         </ul>
         
       </div>
     </section>
 
-    <section class="section">
+    <section class="section section--ivory">
       <div class="container">
-        <div class="filters reveal" role="tablist" aria-label="Filter by subject">
+        <div class="filters" role="tablist" aria-label="Filter by subject">
           <button class="filter is-active" role="tab" aria-selected="true" data-filter="all">All</button>
           <button class="filter" role="tab" aria-selected="false" data-filter="Mathematics">Mathematics</button>
           <button class="filter" role="tab" aria-selected="false" data-filter="Chemistry">Chemistry</button>
           <button class="filter" role="tab" aria-selected="false" data-filter="Physics">Physics</button>
           <button class="filter" role="tab" aria-selected="false" data-filter="Biology">Biology</button>
         </div>
-        <div class="gurus" id="gurus" data-live="faculty">
-          
-          <article class="card guru reveal guru--lead" data-subject="Mathematics">
-            <header class="guru__head">
-              <div class="avatar avatar--0" aria-hidden="true">SV</div>
-              <div>
-                <span class="guru__subject">Mathematics</span>
-                <h3>Sri S V Ratnakar Prasad</h3>
-                <span class="badge badge--amber">Founder Chairman</span>
-              </div>
-            </header>
-            <ul class="checklist"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>25 years of experience in JEE coaching</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Produced EAMCET first rank 3 times</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>AIEEE single digit ranks 3 times</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>AIR 7 in IIT-JEE</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Several double digit ranks in IIT-JEE and more than 450 IITians</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Worked in ALLEN as Centre Head</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Professor in FIITJEE</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Sr. IIT Lecturer in Sri Chaitanya</span></li></ul>
+        <div class="bios" id="gurus" data-live="faculty">
+          <article class="guru bio bio--lead" data-subject="Mathematics">
+            <div class="bio__photo"><span aria-hidden="true">SV</span></div>
+            <div class="bio__body">
+              <p class="bio__subject">Mathematics · Founder Chairman</p>
+              <h3>Sri S V Ratnakar Prasad</h3>
+              <ul class="bio__list"><li>25 years of experience in JEE coaching</li><li>Produced EAMCET first rank 3 times</li><li>AIEEE single digit ranks 3 times</li><li>AIR 7 in IIT-JEE</li><li>Several double digit ranks in IIT-JEE and more than 450 IITians</li><li>Worked in ALLEN as Centre Head</li><li>Professor in FIITJEE</li><li>Sr. IIT Lecturer in Sri Chaitanya</li></ul>
+            </div>
           </article>
-          <article class="card guru reveal" data-subject="Mathematics">
-            <header class="guru__head">
-              <div class="avatar avatar--0" aria-hidden="true">VK</div>
-              <div>
-                <span class="guru__subject">Mathematics</span>
-                <h3>Sri Vipin Kumar</h3>
-                
-              </div>
-            </header>
-            <ul class="checklist"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>B.Tech from IIT Indore</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>M.Tech from MNNIT Allahabad</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Topper in JEE Advanced 2013</span></li></ul>
+          <article class="guru bio" data-subject="Mathematics">
+            <div class="bio__photo"><span aria-hidden="true">VK</span></div>
+            <div class="bio__body">
+              <p class="bio__subject">Mathematics</p>
+              <h3>Sri Vipin Kumar</h3>
+              <ul class="bio__list"><li>B.Tech from IIT Indore</li><li>M.Tech from MNNIT Allahabad</li><li>Topper in JEE Advanced 2013</li></ul>
+            </div>
           </article>
-          <article class="card guru reveal" data-subject="Chemistry">
-            <header class="guru__head">
-              <div class="avatar avatar--1" aria-hidden="true">SG</div>
-              <div>
-                <span class="guru__subject">Chemistry</span>
-                <h3>Sri Sujit Kumar Giri</h3>
-                
-              </div>
-            </header>
-            <ul class="checklist"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>B.Tech & M.Tech in Chemical Engineering from NIT Rourkela</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>5 years of experience in JEE coaching</span></li></ul>
+          <article class="guru bio" data-subject="Chemistry">
+            <div class="bio__photo"><span aria-hidden="true">SG</span></div>
+            <div class="bio__body">
+              <p class="bio__subject">Chemistry</p>
+              <h3>Sri Sujit Kumar Giri</h3>
+              <ul class="bio__list"><li>B.Tech &amp; M.Tech in Chemical Engineering from NIT Rourkela</li><li>5 years of experience in JEE coaching</li></ul>
+            </div>
           </article>
-          <article class="card guru reveal" data-subject="Physics">
-            <header class="guru__head">
-              <div class="avatar avatar--2" aria-hidden="true">TV</div>
-              <div>
-                <span class="guru__subject">Physics</span>
-                <h3>Sri Tapas Vaibhav</h3>
-                
-              </div>
-            </header>
-            <ul class="checklist"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>B.Tech in Mechanical Engineering from IIT-ISM Dhanbad, 2016 batch</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Topper in JEE Advanced 2012</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Cracked CUSAT 12, WBJEE 12 and BITSAT 12</span></li></ul>
+          <article class="guru bio" data-subject="Physics">
+            <div class="bio__photo"><span aria-hidden="true">TV</span></div>
+            <div class="bio__body">
+              <p class="bio__subject">Physics</p>
+              <h3>Sri Tapas Vaibhav</h3>
+              <ul class="bio__list"><li>B.Tech in Mechanical Engineering from IIT-ISM Dhanbad, 2016 batch</li><li>Topper in JEE Advanced 2012</li><li>Cracked CUSAT 12, WBJEE 12 and BITSAT 12</li></ul>
+            </div>
           </article>
-          <article class="card guru reveal" data-subject="Biology">
-            <header class="guru__head">
-              <div class="avatar avatar--3" aria-hidden="true">SP</div>
-              <div>
-                <span class="guru__subject">Biology</span>
-                <h3>Sri Satya Prakash</h3>
-                
-              </div>
-            </header>
-            <ul class="checklist"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>M.Sc from Andhra University</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Topper of entrance test in University</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>15 years of experience in FIITJEE and ALLEN</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Produced more than 250 medicos</span></li></ul>
+          <article class="guru bio" data-subject="Biology">
+            <div class="bio__photo"><span aria-hidden="true">SP</span></div>
+            <div class="bio__body">
+              <p class="bio__subject">Biology</p>
+              <h3>Sri Satya Prakash</h3>
+              <ul class="bio__list"><li>M.Sc from Andhra University</li><li>Topper of entrance test in University</li><li>15 years of experience in FIITJEE and ALLEN</li><li>Produced more than 250 medicos</li></ul>
+            </div>
           </article>
         </div>
-        <div class="notice notice--soft reveal"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><p>This is not the end of our Gurus list. More Gurus are joining us soon.</p></div>
+        <p class="bios__more">This is not the end of our Gurus list. More Gurus are joining us soon.</p>
       </div>
     </section>
     

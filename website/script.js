@@ -146,19 +146,16 @@
     getJson('faculty?select=name,initials,subject,role,photo_url,highlights&order=sort_order.asc')
       .then((rows) => {
         if (!rows.length) return;
-        gurusEl.innerHTML = rows.map((g, i) => `
-          <article class="card guru is-in${g.role ? ' guru--lead' : ''}" data-subject="${esc(g.subject)}">
-            <header class="guru__head">
-              ${g.photo_url
-                ? `<img class="avatar" src="${esc(g.photo_url)}" alt="" width="52" height="52" style="object-fit:cover" />`
-                : `<div class="avatar avatar--${Math.max(0, SUBJECTS.indexOf(g.subject))}" aria-hidden="true">${esc(g.initials)}</div>`}
-              <div>
-                <span class="guru__subject">${esc(g.subject)}</span>
-                <h3>Sri ${esc(g.name)}</h3>
-                ${g.role ? `<span class="badge badge--amber">${esc(g.role)}</span>` : ''}
-              </div>
-            </header>
-            <ul class="checklist">${(g.highlights || []).map((h) => `<li>${svg('check')}<span>${esc(h)}</span></li>`).join('')}</ul>
+        gurusEl.innerHTML = rows.map((g) => `
+          <article class="guru bio${g.role ? ' bio--lead' : ''}" data-subject="${esc(g.subject)}">
+            <div class="bio__photo">${g.photo_url
+              ? `<img src="${esc(g.photo_url)}" alt="Sri ${esc(g.name)}" loading="lazy" />`
+              : `<span aria-hidden="true">${esc(g.initials)}</span>`}</div>
+            <div class="bio__body">
+              <p class="bio__subject">${esc(g.subject)}${g.role ? ` · ${esc(g.role)}` : ''}</p>
+              <h3>Sri ${esc(g.name)}</h3>
+              <ul class="bio__list">${(g.highlights || []).map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
+            </div>
           </article>`).join('');
         const active = $('.filter.is-active');
         if (active && active.dataset.filter !== 'all') active.click();

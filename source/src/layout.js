@@ -12,7 +12,7 @@ const NAV = [
   { key: 'home', label: 'Home', href: 'index.html' },
   { key: 'about', label: 'About Cognizant', href: 'about.html', sub: [
     ['about', 'About us', 'about.html'],
-    ['mission', 'Mission and Vision', 'mission-vision.html'],
+    ['mission', 'Mission and Vision', 'about.html#mission'],
     ['chairman', 'Chairman Message', 'chairman-message.html'],
     ['updates', 'Updates', 'updates.html'],
     ['career', 'Career', 'career.html'],
