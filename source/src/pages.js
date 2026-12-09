@@ -19,106 +19,92 @@ const pages = [];
 /* ================================================================== HOME (see home.js) */
 pages.push(require('./home').page);
 
-/* ================================================================== ABOUT (story, mission and vision in one page) */
-const PILLARS = [
-  'Top-notch academic leadership',
-  'State-of-the-art infrastructure',
-  'Rank-oriented academic planning',
-  'Full-time academic support system',
-  'One-on-one mentorship',
-  'Personal counselling',
-  'Continuous assessment and feedback',
-];
-const aboutBody = `
-    ${pageHero({ eyebrow: 'About Cognizant', title: 'About Cognizant', lead: 'An ideal platform for serious NEET and JEE aspirants in the Rayalaseema districts.', crumbs: [] })}
+/* ================================================================== ABOUT */
+pages.push({
+  file: 'about.html', active: 'about', title: 'About us',
+  description: 'Cognizant was founded in 2022 by Mr. S V Ratnakar Prasad, an acclaimed IIT Mathematics Professor, to bring top-class NEET and JEE coaching to Rayalaseema.',
+  body: `
+    ${pageHero({ eyebrow: 'About Cognizant', title: 'About us', lead: 'An ideal platform for serious NEET and JEE aspirants in the Rayalaseema districts.', crumbs: [] })}
 
-    <nav class="chapters" aria-label="On this page">
-      <div class="container">
-        <a href="#story">Our story</a><a href="#mission">Mission</a><a href="#vision">Vision</a><a href="#pillars">How we get there</a>
-      </div>
-    </nav>
-
-    <section class="section" id="story">
-      <div class="container story">
-        <div class="story__text prose">
-          <p class="chapter-num">01 · Our story</p>
+    <section class="section">
+      <div class="container split">
+        <div class="split__media reveal">
+          <img src="${UP}about-us.jpg" alt="Students in a Cognizant classroom" loading="lazy" />
+          <div class="about__stat"><strong>25+</strong><span>Years of mentoring</span></div>
+        </div>
+        <div class="prose reveal">
+          <span class="eyebrow">Our story</span>
           <h2>Founded in 2022 by an acclaimed IIT Mathematics Professor</h2>
-          <p class="story__lead"><strong>COGNIZANT</strong> was founded in 2022 by Mr. S V Ratnakar Prasad, an acclaimed IIT mathematics Professor, Mentor &amp; Coach and a seasoned academic administrator who has nurtured and mentored hundreds of students over the last 25+ years into prestigious IITs and Medical colleges.</p>
+          <p><strong>COGNIZANT</strong> was founded in 2022 by Mr. S V Ratnakar Prasad, an acclaimed IIT mathematics Professor, Mentor &amp; Coach and a seasoned academic administrator who has nurtured and mentored hundreds of students over the last 25+ years into prestigious IITs and Medical colleges.</p>
           <p>COGNIZANT Institution for NEET and JEE is moving forward with a vision to provide an ideal platform for serious aspirants in Rayalaseema districts, by bringing in top class senior faculty to the region and developing the paths to enhance students' IQ, to change their thought process, and to upgrade problem solving skills, while simultaneously mentoring them throughout their journey of success.</p>
           <p>We know that it is not an easy task, but we have planned extensively and committed to work for the perfection and to produce benchmark results and achievements in the years to come.</p>
         </div>
-        <figure class="story__media">
-          <img src="${UP}about-us.jpg" alt="Students in a Cognizant classroom" loading="lazy" />
-        </figure>
       </div>
     </section>
 
-    <section class="section section--tight section--ivory">
+    <section class="section section--tight">
       <div class="container">
-        <figure class="pullquote">
-          <blockquote>“Dream is not that which you see while sleeping but it is something that does not let you sleep.”</blockquote>
+        <figure class="quote reveal">
+          ${icon('quote', 'quote__mark')}
+          <blockquote>Dream is not that which you see while sleeping but it is something that does not let you sleep.</blockquote>
           <figcaption>Late ex-President Dr. A.P.J. Abdul Kalam, words we strongly believe in</figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="section" id="mission">
-      <div class="container statement">
-        <p class="chapter-num">02 · Mission</p>
-        <p class="statement__text">Mentor right students by bright teachers in a right way is the cognizance to excel in the competition.</p>
+    <section class="section section--soft">
+      <div class="container">
+        <div class="section__head reveal"><span class="eyebrow">Keep reading</span><h2>More about Cognizant</h2></div>
+        ${relatedCards([
+          ['target', 'Mission and Vision', 'What we set out to do, and how.', 'mission-vision.html'],
+          ['quote', 'Chairman Message', 'A note from our Founder Chairman.', 'chairman-message.html'],
+          ['users', 'Our Gurus', 'Meet the faculty behind the results.', 'gurus.html'],
+        ])}
       </div>
     </section>
+    ${ctaBand()}`,
+});
 
-    <section class="section section--dark" id="vision">
-      <div class="container statement">
-        <p class="chapter-num chapter-num--light">03 · Vision</p>
-        <p class="statement__text statement__text--light">Transforming our local students into global leaders.</p>
-        <p class="statement__note">We strive to provide top-notch academic leadership combined with state-of-the-art infrastructure, rank-oriented academic planning, a full-time academic support system, one-on-one mentorship, personal counselling, and a continuous assessment and feedback system.</p>
-      </div>
-    </section>
+/* ================================================================== MISSION */
+pages.push({
+  file: 'mission-vision.html', active: 'mission', title: 'Mission and Vision',
+  description: "Cognizant's mission and vision: mentoring the right students with bright teachers, and transforming local students into global leaders.",
+  body: `
+    ${pageHero({ eyebrow: 'About Cognizant', title: 'Mission and Vision', crumbs: [['About Cognizant', 'about.html']] })}
 
-    <section class="section" id="pillars">
-      <div class="container pillars-x">
-        <div>
-          <p class="chapter-num">04 · How we get there</p>
-          <h2 class="pillars-x__title">The pillars of our vision</h2>
-        </div>
-        <ol class="pillars-x__list">
-          ${PILLARS.map((t, i) => `<li><span aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>${t}</li>`).join('\n          ')}
-        </ol>
+    <section class="section">
+      <div class="container mv">
+        <article class="card mv__card reveal">
+          <div class="icon-tile">${icon('target', 'ico--lg')}</div>
+          <span class="eyebrow">Mission</span>
+          <p class="mv__statement">Mentor right students by bright teachers in a right way is the cognizance to excel in the competition.</p>
+        </article>
+        <article class="card mv__card mv__card--dark reveal">
+          <div class="icon-tile">${icon('compass', 'ico--lg')}</div>
+          <span class="eyebrow eyebrow--light">Vision</span>
+          <p class="mv__statement">Transforming our local students into global leaders.</p>
+          <p>We strive to provide top-notch academic leadership combined with state-of-the-art infrastructure, rank-oriented academic planning, a full-time academic support system, one-on-one mentorship, personal counselling, and a continuous assessment and feedback system.</p>
+        </article>
       </div>
     </section>
 
     <section class="section section--soft">
       <div class="container">
-        <div class="section__head"><span class="eyebrow">Keep reading</span><h2>More about Cognizant</h2></div>
-        ${relatedCards([
-          ['quote', 'Chairman Message', 'A note from our Founder Chairman.', 'chairman-message.html'],
-          ['users', 'Our Gurus', 'Meet the faculty behind the results.', 'gurus.html'],
-          ['target', 'Results', 'Our JEE Advanced 2026 achievers.', 'results.html'],
-        ])}
+        <div class="section__head reveal"><span class="eyebrow">How we get there</span><h2>The pillars of our vision</h2></div>
+        <div class="pillars">
+          ${[
+            ['award', 'Top-notch academic leadership'],
+            ['building', 'State-of-the-art infrastructure'],
+            ['target', 'Rank-oriented academic planning'],
+            ['layers', 'Full-time academic support system'],
+            ['users', 'One-on-one mentorship'],
+            ['brain', 'Personal counselling'],
+            ['check', 'Continuous assessment and feedback'],
+          ].map(([i, t]) => `<div class="pillar reveal"><div class="icon-tile icon-tile--sm">${icon(i)}</div><span>${t}</span></div>`).join('\n          ')}
+        </div>
       </div>
     </section>
-    ${ctaBand()}`;
-
-pages.push({
-  file: 'about.html', active: 'about', title: 'About us',
-  description: 'Cognizant was founded in 2022 by Mr. S V Ratnakar Prasad, an acclaimed IIT Mathematics Professor. Our story, mission and vision.',
-  body: aboutBody,
-});
-
-/* Mission and Vision now lives on the About page; the old address forwards there. */
-pages.push({
-  file: 'mission-vision.html', active: 'mission', title: 'Mission and Vision',
-  description: "Cognizant's mission and vision, now part of the About page.",
-  body: `
-    <meta http-equiv="refresh" content="0; url=about.html#mission" />
-    <section class="section">
-      <div class="container prose">
-        <h1>Mission and Vision</h1>
-        <p>Our mission and vision are now part of the <a href="about.html#mission">About Cognizant</a> page.</p>
-      </div>
-    </section>`,
+    ${ctaBand()}`,
 });
 
 /* ================================================================== CHAIRMAN */
