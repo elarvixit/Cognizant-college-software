@@ -441,6 +441,73 @@
     });
   }
 
+  /* ---- Colour palette switcher (header) ----
+     Each palette only sets the colour variables in styles.css. The choice is remembered on
+     this device (localStorage); a tiny script in <head> re-applies it before the page paints.
+     Every palette passes contrast checks for body text, links and buttons. */
+  const PALETTES = [
+    { id: 'default', name: 'Navy & Amber', note: 'Current colours', sw: ['#0b1530', '#13214a', '#f59e0b', '#fff7e6'] },
+    { id: 'ivory', name: 'Royal Navy, Gold & Ivory', note: 'Quiet and premium', sw: ['#102747', '#1C426B', '#D5AC62', '#F5F2EA'],
+      navy: ['#0b1d36', '#102747', '#1C426B'], accent: '#D5AC62', a600: '#87672a', a800: '#6e5322', a50: '#F5F2EA',
+      gold: '#D5AC62', goldSoft: '#ecd9b0', gold300: '#e2c48a', on: '#102747', orange: '#b08a45',
+      extra: '--ink:#243247;--text:#243247;--muted:#5f6a7c;--soft:#F5F2EA;--line:#e4ded0;' },
+    { id: 'royal', name: 'Royal Blue & Saffron', note: 'Classic and Indian', sw: ['#0b1a55', '#16287a', '#ff9933', '#fff3e6'],
+      navy: ['#06103a', '#0b1a55', '#16287a'], accent: '#ff9933', a600: '#b04a00', a800: '#8a3a00', a50: '#fff3e6',
+      gold: '#ffb35c', goldSoft: '#ffd9ad', gold300: '#ffc27a', on: '#2a1200', orange: '#e8590c' },
+    { id: 'green', name: 'Forest Green & Gold', note: 'Academic and calm', sw: ['#062a1a', '#0b3d27', '#e0a526', '#fdf6e3'],
+      navy: ['#03190f', '#062a1a', '#0b3d27'], accent: '#e0a526', a600: '#8a5e00', a800: '#6b4800', a50: '#fdf6e3',
+      gold: '#f2c14e', goldSoft: '#f8e2a8', gold300: '#f5d27a', on: '#1f1500', orange: '#c2410c' },
+    { id: 'maroon', name: 'Maroon & Gold', note: 'Heritage and warm', sw: ['#2e0a12', '#4a1220', '#e8b130', '#fdf5e4'],
+      navy: ['#1c0509', '#2e0a12', '#4a1220'], accent: '#e8b130', a600: '#8a5a00', a800: '#6e4600', a50: '#fdf5e4',
+      gold: '#f4c95d', goldSoft: '#f9e3a8', gold300: '#f6d47f', on: '#241500', orange: '#c2410c' },
+    { id: 'teal', name: 'Midnight & Teal', note: 'Modern and scientific', sw: ['#061e2d', '#0b2f45', '#14b8a6', '#e8f8f5'],
+      navy: ['#03121c', '#061e2d', '#0b2f45'], accent: '#14b8a6', a600: '#0f766e', a800: '#115e59', a50: '#e8f8f5',
+      gold: '#5eead4', goldSoft: '#a7f3e4', gold300: '#7eeedc', on: '#032320', orange: '#0d9488' },
+    { id: 'indigo', name: 'Indigo & Coral', note: 'Young and friendly', sw: ['#17134a', '#272270', '#fb7185', '#fff0f2'],
+      navy: ['#0d0a2b', '#17134a', '#272270'], accent: '#fb7185', a600: '#be123c', a800: '#9f1239', a50: '#fff0f2',
+      gold: '#fda4af', goldSoft: '#fecdd3', gold300: '#fdb8c1', on: '#3b0613', orange: '#e11d48' },
+  ];
+  const hexRgb = (h) => h.replace('#', '').match(/../g).map((x) => parseInt(x, 16)).join(',');
+  const paletteCss = (p) => `:root{--navy-950:${p.navy[0]};--navy-900:${p.navy[1]};--navy-800:${p.navy[2]};`
+    + `--navy-950-rgb:${hexRgb(p.navy[0])};--navy-900-rgb:${hexRgb(p.navy[1])};`
+    + `--amber:${p.accent};--amber-rgb:${hexRgb(p.accent)};--amber-600:${p.a600};--amber-800:${p.a800};--amber-50:${p.a50};`
+    + `--gold:${p.gold};--gold-rgb:${hexRgb(p.gold)};--gold-soft:${p.goldSoft};--gold-300:${p.gold300};--on-accent:${p.on};--orange:${p.orange};${p.extra || ''}}`;
+  const themeBtn = $('#themeBtn'), themePanel = $('#themePanel');
+  if (themeBtn && themePanel) {
+    const store = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (_) { /* private mode */ } };
+    const read = (k) => { try { return localStorage.getItem(k); } catch (_) { return null; } };
+    const applyPalette = (id) => {
+      const p = PALETTES.find((x) => x.id === id) || PALETTES[0];
+      let tag = document.getElementById('paletteVars');
+      if (p.id === 'default') { if (tag) tag.remove(); store('cg-palette', null); store('cg-palette-css', null); }
+      else {
+        if (!tag) { tag = document.createElement('style'); tag.id = 'paletteVars'; document.head.appendChild(tag); }
+        tag.textContent = paletteCss(p);
+        store('cg-palette', p.id); store('cg-palette-css', tag.textContent);
+      }
+      $$('.theme__opt', themePanel).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === p.id)));
+    };
+    themePanel.innerHTML = `<p class="theme__title">Colour palette</p>`
+      + PALETTES.map((p) => `<button type="button" class="theme__opt" data-id="${p.id}" aria-pressed="false">
+          <span class="theme__sw" aria-hidden="true">${p.sw.map((c) => `<i style="background:${c}"></i>`).join('')}</span>
+          <span class="theme__txt"><strong>${p.name}</strong><small>${p.note}</small></span>
+        </button>`).join('');
+    const current = read('cg-palette') || 'default';
+    $$('.theme__opt', themePanel).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === current)));
+    const openPanel = (open) => {
+      themePanel.hidden = !open;
+      themeBtn.setAttribute('aria-expanded', String(open));
+      if (open) ($('.theme__opt[aria-pressed="true"]', themePanel) || $('.theme__opt', themePanel)).focus();
+    };
+    themeBtn.addEventListener('click', (e) => { e.stopPropagation(); openPanel(themePanel.hidden); });
+    themePanel.addEventListener('click', (e) => {
+      const b = e.target.closest('.theme__opt'); if (!b) return;
+      applyPalette(b.dataset.id);
+    });
+    document.addEventListener('click', (e) => { if (!themePanel.hidden && !e.target.closest('.theme')) openPanel(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !themePanel.hidden) { openPanel(false); themeBtn.focus(); } });
+  }
+
   /* ---- Mobile action bar: the highlight follows the button you tap ---- */
   $$('.actionbar a').forEach((a) => a.addEventListener('pointerdown', () => {
     $$('.actionbar a').forEach((b) => b.classList.toggle('is-tapped', b === a));
