@@ -61,8 +61,56 @@
     } catch (_) { /* storage blocked: skip auto popup */ }
   }
 
+  /* ---- Counting figures (stats strip) ---- */
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const counters = $$('.count[data-count]');
+  if (counters.length && !reduceMotion && 'IntersectionObserver' in window) {
+    const fmtIN = (n) => n.toLocaleString('en-IN');
+    const run = (el) => {
+      const end = Number(el.dataset.count), t0 = performance.now(), dur = 1400;
+      const step = (t) => {
+        const p = Math.min(1, (t - t0) / dur), eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmtIN(Math.round(end * eased));
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    const cio = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (en.isIntersecting) { run(en.target); cio.unobserve(en.target); }
+    }), { threshold: 0.6 });
+    counters.forEach((el) => { el.textContent = '0'; cio.observe(el); });
+  }
+
+  /* ---- Horizontal achiever strip: arrow buttons ---- */
+  $$('[data-scroller]').forEach((sc) => {
+    const track = $('.scroller__track', sc);
+    const [prev, next] = $$('.scroller__btn', sc);
+    if (!track || !prev || !next) return;
+    const update = () => {
+      prev.disabled = track.scrollLeft < 8;
+      next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 8;
+    };
+    [prev, next].forEach((b) => b.addEventListener('click', () => {
+      track.scrollBy({ left: Number(b.dataset.dir) * track.clientWidth * 0.8, behavior: reduceMotion ? 'auto' : 'smooth' });
+    }));
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+
+  /* ---- Campus photo filter ---- */
+  const cfilters = $$('.cfilter');
+  cfilters.forEach((f) => f.addEventListener('click', () => {
+    const want = f.dataset.cat;
+    cfilters.forEach((o) => { o.classList.toggle('is-active', o === f); o.setAttribute('aria-selected', String(o === f)); });
+    $$('#campusGrid [data-cat]').forEach((it) => {
+      it.hidden = !(want === 'all' || it.dataset.cat === want);
+      it.classList.add('is-in');
+    });
+  }));
+
   /* ---- Gurus subject filter ---- */
-  const filters = $$('.filter');
+  const filters = $$('.filter:not(.cfilter)');
   filters.forEach((f) => f.addEventListener('click', () => {
     const want = f.dataset.filter;
     filters.forEach((o) => { o.classList.toggle('is-active', o === f); o.setAttribute('aria-selected', String(o === f)); });

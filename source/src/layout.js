@@ -14,6 +14,8 @@ const NAV = [
     ['about', 'About us', 'about.html'],
     ['mission', 'Mission and Vision', 'mission-vision.html'],
     ['chairman', 'Chairman Message', 'chairman-message.html'],
+    ['updates', 'Updates', 'updates.html'],
+    ['career', 'Career', 'career.html'],
   ] },
   { key: 'programs', label: 'Programs', href: 'programs.html', sub: [
     ['metamorph', 'M² (Meta Morph)', 'meta-morph.html'],
@@ -24,10 +26,11 @@ const NAV = [
     ['quality', 'The Quality', 'the-quality.html'],
     ['winning', 'Winning Process', 'winning-process.html'],
     ['system', 'Cognizant System', 'cognizant-system.html'],
+    ['campus', 'Campus Life', 'campus-life.html'],
   ] },
   { key: 'gurus', label: 'Our Gurus', href: 'gurus.html' },
-  { key: 'updates', label: 'Updates', href: 'updates.html' },
-  { key: 'career', label: 'Career', href: 'career.html' },
+  { key: 'results', label: 'Results', href: 'results.html' },
+  { key: 'admissions', label: 'Admissions', href: 'admissions.html' },
 ];
 
 const SPRITE = `<svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -36,6 +39,8 @@ const SPRITE = `<svg width="0" height="0" style="position:absolute" aria-hidden=
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
     <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
     <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
     <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/></symbol>
@@ -127,7 +132,7 @@ function layout({ title, description, active, body, modal = false }) {
   <link rel="apple-touch-icon" href="images/apple-touch-icon.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -189,11 +194,12 @@ ${body}
       <div>
         <h4>Useful links</h4>
         <ul>
-          <li><a href="the-quality.html">The Quality</a></li>
-          <li><a href="winning-process.html">Winning Process</a></li>
-          <li><a href="cognizant-system.html">Cognizant System</a></li>
-          <li><a href="career.html">Careers</a></li>
+          <li><a href="results.html">Results</a></li>
+          <li><a href="admissions.html">Admissions</a></li>
+          <li><a href="campus-life.html">Campus Life</a></li>
           <li><a href="gurus.html">Our Gurus</a></li>
+          <li><a href="updates.html">Updates</a></li>
+          <li><a href="career.html">Careers</a></li>
         </ul>
       </div>
       <div>

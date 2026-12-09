@@ -16,180 +16,8 @@ const notice = (text, tone = 'amber') => `<div class="notice notice--${tone} rev
 
 const pages = [];
 
-/* ================================================================== HOME */
-pages.push({
-  file: 'index.html', active: 'home', modal: true, title: 'Home',
-  description: 'Cognizant – Institute for NEET and JEE in Anantapur. Founded by Mr. S V Ratnakar Prasad, an acclaimed IIT Mathematics Professor.',
-  body: `
-    <section class="hero">
-      <div class="hero__glow" aria-hidden="true"></div>
-      <div class="container hero__grid">
-        <div class="hero__copy">
-          <span class="eyebrow eyebrow--light">Institute for NEET &amp; JEE · Anantapur</span>
-          <h1>Introducing in Anantapur <span class="accent">the one of its kind</span></h1>
-          <p class="lead">Founded by Mr. S V Ratnakar Prasad, an acclaimed IIT Mathematics Professor, with one goal: to produce more NEET and JEE rankers.</p>
-          <div class="hero__ctas">
-            <a href="#programs" class="btn btn--primary btn--lg">Explore programs ${icon('arrow')}</a>
-            <a href="about.html" class="btn btn--glass btn--lg">About us</a>
-          </div>
-          <ul class="hero__facts">
-            <li><strong>25+</strong><span>Years of experience</span></li>
-            <li><strong>3</strong><span>Focused programs</span></li>
-            <li><strong>IIT</strong><span>Professor-founded</span></li>
-          </ul>
-        </div>
-        <a class="hero__card" href="#results" aria-label="See JEE Advanced 2026 results">
-          <span class="badge badge--amber">New · Results 2026</span>
-          <img src="${RESULTS_SM}" alt="Cognizant JEE Advanced 2026 results" loading="eager" />
-        </a>
-      </div>
-    </section>
-
-    <section class="section" id="programs">
-      <div class="container">
-        <div class="section__head reveal">
-          <span class="eyebrow">Programs</span>
-          <h2>Courses built for every stage</h2>
-          <p>Choose the program that fits your goal and your year of study.</p>
-        </div>
-        <div class="programs">
-          <article class="card program reveal">
-            <div class="icon-tile">${icon('flask', 'ico--lg')}</div>
-            <h3>M<sup>2</sup> <small>Meta Morph</small></h3>
-            <p>Cognizant provides best in class training for NEET aspirants.</p>
-            <a href="meta-morph.html" class="link-arrow">Click for more info ${icon('arrow')}</a>
-          </article>
-          <article class="card program reveal">
-            <span class="badge badge--soft program__badge">Coming soon</span>
-            <div class="icon-tile">${icon('eye', 'ico--lg')}</div>
-            <h3>E<sup>2</sup> <small>Eagle Eye</small></h3>
-            <p>The effective teaching methodology to be introduced soon.</p>
-            <a href="eagle-eye.html" class="link-arrow">Click for more info ${icon('arrow')}</a>
-          </article>
-          <article class="card program reveal">
-            <div class="icon-tile">${icon('vector', 'ico--lg')}</div>
-            <h3>PV <small>Pyrric Vectors</small></h3>
-            <p>Specially designed course for Intermediate 2nd Year students.</p>
-            <a href="pyrric-victors.html" class="link-arrow">Click for more info ${icon('arrow')}</a>
-          </article>
-          <article class="card goal reveal">
-            <h3>Our main goal is to produce more NEET and JEE rankers from Cognizant</h3>
-            <a href="contact.html" class="btn btn--dark">Join us ${icon('arrow')}</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--soft" id="about">
-      <div class="container about">
-        <div class="about__media reveal">
-          <img src="${UP}about-us.jpg" alt="Students at Cognizant" loading="lazy" />
-          <div class="about__stat"><strong>25+</strong><span>Years of experience</span></div>
-        </div>
-        <div class="about__copy reveal">
-          <span class="eyebrow">About us</span>
-          <h2>Cognizant was founded in 2022 by Mr. S V Ratnakar Prasad, an acclaimed IIT Mathematics Professor</h2>
-          <p>Quality teaching, unique teaching methodologies and a proven winning process, all under one roof in Anantapur.</p>
-          <a href="about.html" class="btn btn--primary">Explore more ${icon('arrow')}</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="why">
-      <div class="container">
-        <div class="section__head reveal">
-          <span class="eyebrow">Why Cognizant</span>
-          <h2>What sets us apart</h2>
-          <p>Come visit us and explore our quality teaching, unique teaching methodologies, our winning process, and get acquainted with our system.</p>
-        </div>
-        <div class="features">
-          <a class="card feature reveal" href="the-quality.html">
-            <div class="feature__img"><img src="${UP}quality.jpg" alt="" loading="lazy" /></div>
-            <div class="feature__body">
-              <div class="icon-tile icon-tile--sm">${icon('award')}</div>
-              <h3>The Quality</h3>
-              <p>We provide quality education to our students by our expert faculties reputed around the nation.</p>
-            </div>
-          </a>
-          <a class="card feature reveal" href="winning-process.html">
-            <div class="feature__img feature__img--art" aria-hidden="true">${icon('trophy')}</div>
-            <div class="feature__body">
-              <div class="icon-tile icon-tile--sm">${icon('trophy')}</div>
-              <h3>Winning Process</h3>
-              <p>We depend on win-win collaboration to make our students win in the competitive examinations.</p>
-            </div>
-          </a>
-          <a class="card feature reveal" href="cognizant-system.html">
-            <div class="feature__img"><img src="${UP}hitech-classroom.jpg" alt="" loading="lazy" /></div>
-            <div class="feature__body">
-              <div class="icon-tile icon-tile--sm">${icon('layers')}</div>
-              <h3>Cognizant System</h3>
-              <p>Our unique system with wide variety of teaching methodologies help you achieve your goals for sure.</p>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--dark" id="results">
-      <div class="container results">
-        <div class="results__copy reveal">
-          <span class="eyebrow eyebrow--light">Results</span>
-          <h2>JEE Advanced 2026: Anantapur's record-breaking performance</h2>
-          <p>Heartfelt congratulations and best wishes to the students who achieved these outstanding results, to their parents, and to our faculty members.</p>
-          <a href="tel:${PHONE1}" class="btn btn--primary">Talk to us ${icon('arrow')}</a>
-        </div>
-        <button class="results__poster reveal" id="openPoster" aria-label="View results poster full size">
-          <img src="${RESULTS_SM}" alt="Cognizant JEE Advanced 2026 results poster" loading="lazy" />
-          <span class="results__zoom">Tap to view full size</span>
-        </button>
-      </div>
-    </section>
-
-    <section class="section" id="events">
-      <div class="container">
-        <div class="section__head reveal">
-          <span class="eyebrow">Recent events</span>
-          <h2>Check our upcoming events</h2>
-        </div>
-        <article class="card event reveal">
-          <div class="event__img"><img src="images/event-launch.jpg" alt="" loading="lazy" /></div>
-          <div class="event__body">
-            <h3>Official Launch of Cognizant</h3>
-            <ul class="meta">
-              <li>${icon('cal')}26 January, 2023</li>
-              <li>${icon('pin')}Ramnagar 80 Feet Road, Anantapur</li>
-              <li>${icon('clock')}06.00 P.M. – End</li>
-            </ul>
-            <a href="updates.html" class="link-arrow">All updates ${icon('arrow')}</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section section--soft" id="contact">
-      <div class="container contact">
-        <div class="contact__copy reveal">
-          <span class="eyebrow">Reach us</span>
-          <h2>Visit the campus or give us a call</h2>
-          <ul class="contact__list">
-            <li><div class="icon-tile icon-tile--sm">${icon('pin')}</div>
-              <div><strong>Address</strong><span>Ramnagar 80 Feet Road, Opp. to Ayyappa Swamy Temple, Anantapur</span></div></li>
-            <li><div class="icon-tile icon-tile--sm">${icon('phone')}</div>
-              <div><strong>Phone</strong><span><a href="tel:${PHONE1}">80966 51111</a> · <a href="tel:${PHONE2}">80966 71111</a></span></div></li>
-          </ul>
-          <div class="contact__ctas">
-            <a href="tel:${PHONE1}" class="btn btn--primary">${icon('phone')}Call now</a>
-            <a href="${MAPS}" target="_blank" rel="noopener" class="btn btn--ghost">${icon('map')}Get directions</a>
-          </div>
-        </div>
-        <div class="contact__map reveal">
-          <iframe title="Map to Cognizant, Anantapur" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-            src="https://maps.google.com/maps?q=Ramnagar%2080%20Feet%20Road%2C%20Anantapur&amp;z=15&amp;output=embed"></iframe>
-        </div>
-      </div>
-    </section>`,
-});
+/* ================================================================== HOME (see home.js) */
+pages.push(require('./home').page);
 
 /* ================================================================== ABOUT */
 pages.push({
@@ -642,6 +470,17 @@ pages.push({
   body: `
     ${pageHero({ eyebrow: 'Faculty', title: 'Meet Our Gurus', lead: 'All of our Gurus at Cognizant have great experience in nurturing students to achieve the best ranks in NEET and JEE.' })}
 
+    <section class="section section--tight">
+      <div class="container">
+        <ul class="cred">
+          <li class="reveal">${icon('award')}<div><strong>IITians and NITians</strong><span>The only institution in this region with IITians and NITians as faculty</span></div></li>
+          <li class="reveal">${icon('users')}<div><strong>Full-time faculty</strong><span>Excellent mentors for every subject, throughout the academic session</span></div></li>
+          <li class="reveal">${icon('zap')}<div><strong>Doubt sessions after class</strong><span>Students interact with faculty on a regular basis</span></div></li>
+        </ul>
+        ${require('./content').ph('Faculty photos, and qualifications and experience for new faculty')}
+      </div>
+    </section>
+
     <section class="section">
       <div class="container">
         <div class="filters reveal" role="tablist" aria-label="Filter by subject">
@@ -829,5 +668,8 @@ pages.push({
       </div>
     </section>`,
 });
+
+/* ================================================================== RESULTS, CAMPUS LIFE, ADMISSIONS (see extra-pages.js) */
+pages.push(...require('./extra-pages'));
 
 module.exports = pages;
