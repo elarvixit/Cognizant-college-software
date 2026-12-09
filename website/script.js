@@ -447,6 +447,10 @@
      Every palette passes contrast checks for body text, links and buttons. */
   const PALETTES = [
     { id: 'default', name: 'Navy & Amber', note: 'Current colours', sw: ['#0b1530', '#13214a', '#f59e0b', '#fff7e6'] },
+    { id: 'logo', name: 'Logo colours: Orange & Blue', note: 'Taken from the Cognizant logo', sw: ['#0c2b47', '#1f66a0', '#c94612', '#f8a050'],
+      navy: ['#081d31', '#0c2b47', '#14426b'], accent: '#c94612', a600: '#b23d0f', a800: '#8a2f0b', a50: '#fff3ea',
+      gold: '#f8a050', goldSoft: '#fcd3aa', gold300: '#fab97c', on: '#ffffff', orange: '#e2541c',
+      extra: '--ink:#0f3557;--soft:#fdf4ed;--line:#f0e0d3;' },
     { id: 'ivory', name: 'Royal Navy, Gold & Ivory', note: 'Quiet and premium', sw: ['#102747', '#1C426B', '#D5AC62', '#F5F2EA'],
       navy: ['#0b1d36', '#102747', '#1C426B'], accent: '#D5AC62', a600: '#87672a', a800: '#6e5322', a50: '#F5F2EA',
       gold: '#D5AC62', goldSoft: '#ecd9b0', gold300: '#e2c48a', on: '#102747', orange: '#b08a45',
