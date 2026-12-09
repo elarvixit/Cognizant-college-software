@@ -61,6 +61,6 @@ on conflict (id) do nothing;
 -- 1. Supabase Dashboard > Authentication > Users > Add user (your email + a password).
 -- 2. Then run this, with that email:
 --
---   insert into public.admins (user_id, note)
+--   insert into public.site_admins (user_id, note)
 --   select id, 'Site admin' from auth.users where email = 'you@example.com'
 --   on conflict do nothing;

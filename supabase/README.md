@@ -25,6 +25,12 @@ content built into the pages, and the form asks visitors to call instead.
 
 Both files can safely be run again; they won't create duplicates.
 
+**Using a project that already has other tables?** The script only creates its own
+tables (`programs`, `faculty`, `updates`, `enquiries`, `site_admins`) and `cg_`-named
+helper functions, and leaves everything else alone. If one of those table names is
+already used by something else, it stops before changing anything and names the table.
+A separate Supabase project just for the website is still the cleanest choice.
+
 ## 2. Connect the website
 
 1. In Supabase, open **Project Settings → API**.
@@ -88,11 +94,11 @@ sending to an email or WhatsApp service such as Zapier, Make or Pipedream.
 
 ### Optional: staff accounts for a future admin page
 
-The database already supports logged-in admins (`admins` table). To add one: create the
+The database already supports logged-in admins (`site_admins` table). To add one: create the
 user under **Authentication → Users**, then run in the SQL Editor:
 
 ```sql
-insert into public.admins (user_id, note)
+insert into public.site_admins (user_id, note)
 select id, 'Office staff' from auth.users where email = 'staff@example.com'
 on conflict do nothing;
 ```
