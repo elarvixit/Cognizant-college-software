@@ -8,6 +8,6 @@
 // Leave both empty and the site still works: it shows the built-in content,
 // and the enquiry form asks visitors to call instead.
 window.COGNIZANT_SUPABASE = {
-  url: '',
-  anonKey: '',
+  url: 'https://ikqlzopfhddygqekgsnu.supabase.co',
+  anonKey: 'sb_publishable_CS8Un0wclUg7z3UqnOEoBQ_ujIpXTpL',
 };
