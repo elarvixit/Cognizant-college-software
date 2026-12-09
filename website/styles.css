@@ -14,7 +14,7 @@
   --soft: #f6f8fb;
   --white: #fff;
   --amber: #f59e0b;
-  --amber-600: #d97706;
+  --amber-600: #b45309; /* text-safe amber: 4.5:1+ on white and on --amber-50 */
   --amber-50: #fff7e6;
   --orange: #ea580c;
 
@@ -499,7 +499,7 @@ a.card:hover, .program:hover { transform: translateY(-6px); box-shadow: var(--sh
 .update__media img { max-height: 340px; width: auto; border-radius: 12px; }
 .update__date { display: flex; align-items: baseline; gap: 8px; padding: 20px 24px 0; }
 .update__date strong { font-size: 40px; font-weight: 800; color: var(--amber-600); letter-spacing: -.04em; line-height: 1; }
-.update__date span { font-weight: 600; color: var(--muted); }
+.update__date span { font-weight: 600; color: #475569; }
 .update__body { padding: 24px; display: grid; gap: 10px; justify-items: start; }
 .update__body h2 { font-size: 22px; }
 

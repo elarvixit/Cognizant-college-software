@@ -190,7 +190,10 @@
       const phone = f.phone.value.trim();
       const email = f.email.value.trim();
       const okName = setError(f.student_name, 'e-student', name.length < 2 ? 'Please enter the student’s name.' : '');
-      const okPhone = setError(f.phone, 'e-phone', !/^[0-9+() -]{7,20}$/.test(phone) || phone.replace(/\D/g, '').length < 7 ? 'Please enter a valid phone number.' : '');
+      // Indian mobile: 10 digits starting 6-9, optional +91 / 91 / 0 prefix; spaces, dashes, brackets allowed.
+      // Same rule as the database check in supabase/schema.sql.
+      const mobileOk = /^[0-9+() -]{10,20}$/.test(phone) && /^(?:\+?91|0)?[6-9]\d{9}$/.test(phone.replace(/[\s()-]/g, ''));
+      const okPhone = setError(f.phone, 'e-phone', mobileOk ? '' : 'Please enter a 10-digit mobile number.');
       const okEmail = setError(f.email, 'e-email', email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? 'Please enter a valid email, or leave it empty.' : '');
       const first = [!okName && f.student_name, !okPhone && f.phone, !okEmail && f.email].find(Boolean);
       if (first && focus) first.focus();

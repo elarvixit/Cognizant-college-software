@@ -134,7 +134,7 @@ create table if not exists public.enquiries (
   created_at   timestamptz not null default now(),
   student_name text not null check (char_length(btrim(student_name)) between 2 and 100),
   parent_name  text check (parent_name is null or char_length(parent_name) <= 100),
-  phone        text not null check (phone ~ '^[0-9+() -]{7,20}$'),
+  phone        text not null,               -- rule: enquiries_phone_check below
   email        text check (email is null or (char_length(email) <= 200 and email ~* '^[^@\s]+@[^@\s]+\.[^@\s]+$')),
   program_slug text references public.programs (slug) on update cascade on delete set null,
   class_year   text check (class_year is null or class_year in ('10th', 'Inter 1st year', 'Inter 2nd year', '12th passed', 'Other')),
@@ -144,6 +144,17 @@ create table if not exists public.enquiries (
   staff_notes  text,
   updated_at   timestamptz not null default now()
 );
+
+-- Phone rule: an Indian mobile number, 10 digits starting 6-9, optionally written
+-- with +91 / 91 / 0 in front and with spaces, dashes or brackets. Same rule as the
+-- website form (script.js). Replaced on every run so existing projects get updates;
+-- NOT VALID keeps any older rows that don't match, and applies to new enquiries.
+alter table public.enquiries drop constraint if exists enquiries_phone_check;
+alter table public.enquiries add constraint enquiries_phone_check check (
+  char_length(phone) <= 20
+  and phone ~ '^[0-9+() -]+$'
+  and regexp_replace(phone, '[ ()-]', '', 'g') ~ '^(\+?91|0)?[6-9][0-9]{9}$'
+) not valid;
 
 create index if not exists enquiries_created_at_idx on public.enquiries (created_at desc);
 create index if not exists enquiries_status_idx     on public.enquiries (status);
