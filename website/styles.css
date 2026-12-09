@@ -17,6 +17,7 @@
   --amber-600: #b45309; /* text-safe amber: 4.5:1+ on white and on --amber-50 */
   --amber-50: #fff7e6;
   --orange: #ea580c;
+  --body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   /* brand colours as R, G, B for see-through shades; keep them equal to the hex values above */
   --amber-rgb: 245, 158, 11;
   --amber-800: #92400e;
@@ -43,7 +44,7 @@ html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 12px)
 html, body { overflow-x: clip; }
 body {
   margin: 0;
-  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--body);
   font-size: 16px;
   line-height: 1.65;
   color: var(--text);
@@ -135,14 +136,24 @@ a.topbar__item:hover { color: #fff; }
 .theme__dot { width: 22px; height: 22px; border-radius: 50%; background: conic-gradient(var(--amber) 0 50%, var(--navy-900) 0 100%);
   box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--line); transform: rotate(45deg); transition: transform .3s var(--ease); }
 .theme__btn:hover .theme__dot, .theme__btn[aria-expanded="true"] .theme__dot { transform: rotate(225deg); }
-.theme__panel { position: absolute; right: 0; top: calc(100% + 10px); z-index: 80; display: grid; grid-template-columns: repeat(4, auto); gap: 6px;
+.theme__panel { position: absolute; right: 0; top: calc(100% + 10px); z-index: 80; display: grid; grid-template-columns: repeat(5, auto); gap: 6px;
   background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-lg); padding: 8px; }
 .theme__panel[hidden] { display: none; }
+@media (max-width: 899px) {
+  .theme__panel { position: fixed; left: 12px; right: 12px; top: calc(var(--header-h) + 8px); grid-template-columns: repeat(5, 1fr); }
+  .theme__opt { display: grid; place-items: center; }
+}
 .theme__opt { padding: 6px; border-radius: 10px; }
 .theme__opt:hover { background: var(--soft); }
 .theme__opt[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--ink); }
 .theme__sw { display: flex; border-radius: 7px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(15, 23, 42, .12); }
 .theme__sw i { width: 12px; height: 28px; }
+.theme__rule { grid-column: 1 / -1; height: 1px; background: var(--line); margin: 2px 4px; }
+.theme__font { display: flex; align-items: baseline; justify-content: center; gap: 4px; padding: 6px 4px; border-radius: 10px; color: var(--ink); }
+.theme__font span:first-child { font-size: 20px; font-weight: 600; line-height: 1; }
+.theme__font span:last-child { font-size: 13px; font-weight: 600; color: var(--muted); }
+.theme__font:hover { background: var(--soft); }
+.theme__font[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--ink); }
 @media (prefers-reduced-motion: reduce) { .theme__dot { transition: none; } }
 .menu-btn { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; color: var(--ink); }
 .menu-btn:hover { background: var(--soft); }
@@ -779,7 +790,7 @@ a.card:hover, .program:hover { transform: translateY(-6px); box-shadow: var(--sh
 .spot__photo { width: 104px; height: 104px; border-radius: 22px; object-fit: cover; border: 2px solid var(--gold); flex: none; }
 .spot__label { display: block; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
 .spot__rank { display: block; font-family: var(--display); font-weight: 600; font-size: clamp(56px, 12vw, 84px); line-height: .95; letter-spacing: -.03em; }
-.spot__rank small, .rank-card__rank small { font-family: "Inter", sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #94a3b8; display: block; margin-bottom: 4px; }
+.spot__rank small, .rank-card__rank small { font-family: var(--body); font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #94a3b8; display: block; margin-bottom: 4px; }
 .spot__name { font-weight: 600; color: #e2e8f0; }
 .spot__row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 20px 0 16px; }
 .spot__row li { text-align: center; font-weight: 700; font-size: 14px; }

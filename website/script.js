@@ -466,6 +466,35 @@
     { id: 'indigo', name: 'Indigo & Coral', note: 'Young and friendly', sw: ['#17134a', '#272270', '#fb7185', '#fff0f2'],
       navy: ['#0d0a2b', '#17134a', '#272270'], accent: '#fb7185', a600: '#be123c', a800: '#9f1239', a50: '#fff0f2',
       gold: '#fda4af', goldSoft: '#fecdd3', gold300: '#fdb8c1', on: '#3b0613', orange: '#e11d48' },
+    { id: 'oxford', name: 'Oxford Blue & Crimson', sw: ['#0e1a33', '#162a52', '#c8102e', '#fff1f2'],
+      navy: ['#0a1428', '#0e1a33', '#162a52'], accent: '#c8102e', a600: '#a30d25', a800: '#7f0a1d', a50: '#fff1f2',
+      gold: '#ff8a8a', goldSoft: '#ffc9c9', gold300: '#ffa8a8', on: '#ffffff', orange: '#e11d48' },
+    { id: 'peacock', name: 'Peacock & Gold', sw: ['#032a33', '#0a3d4a', '#d4a72c', '#fbf6e6'],
+      navy: ['#02222a', '#032a33', '#0a3d4a'], accent: '#d4a72c', a600: '#806200', a800: '#634c00', a50: '#fbf6e6',
+      gold: '#f0cf6a', goldSoft: '#f7e4a8', gold300: '#f3d985', on: '#1d1600', orange: '#b7791f' },
+    { id: 'plum', name: 'Plum & Marigold', sw: ['#2d1438', '#43205a', '#f4a300', '#fff6e0'],
+      navy: ['#1e0c27', '#2d1438', '#43205a'], accent: '#f4a300', a600: '#8a5a00', a800: '#6b4600', a50: '#fff6e0',
+      gold: '#ffc94d', goldSoft: '#ffe3a3', gold300: '#ffd677', on: '#2a1a00', orange: '#d97706' },
+    { id: 'copper', name: 'Slate & Copper', sw: ['#1f2b38', '#2c3d50', '#c8743a', '#fbf1e8'],
+      navy: ['#151d26', '#1f2b38', '#2c3d50'], accent: '#c8743a', a600: '#934a18', a800: '#733a13', a50: '#fbf1e8',
+      gold: '#e8a46f', goldSoft: '#f4d2b6', gold300: '#eebb92', on: '#1a0d03', orange: '#b45f27' },
+    { id: 'editorial', name: 'Editorial Black & Gold', sw: ['#121212', '#1c1c1c', '#c9a227', '#f8f5ec'],
+      navy: ['#0c0c0c', '#121212', '#1c1c1c'], accent: '#c9a227', a600: '#7a6118', a800: '#5e4a12', a50: '#f8f5ec',
+      gold: '#e2c35e', goldSoft: '#efdfa5', gold300: '#e8d07f', on: '#1a1400', orange: '#a8861f' },
+    { id: 'vermilion', name: 'Ink & Vermilion', sw: ['#111316', '#1d2127', '#d1351f', '#fff1ee'],
+      navy: ['#0b0d10', '#111316', '#1d2127'], accent: '#d1351f', a600: '#b42318', a800: '#8e1b12', a50: '#fff1ee',
+      gold: '#ff9b8a', goldSoft: '#ffcfc6', gold300: '#ffb4a6', on: '#ffffff', orange: '#e34234' },
+    { id: 'azure', name: 'Charcoal & Azure', sw: ['#161d27', '#222c3a', '#2563eb', '#eef4ff'],
+      navy: ['#0d1117', '#161d27', '#222c3a'], accent: '#2563eb', a600: '#1d4ed8', a800: '#1e40af', a50: '#eef4ff',
+      gold: '#7fb0ff', goldSoft: '#c2d8ff', gold300: '#9cc2ff', on: '#ffffff', orange: '#3b82f6' },
+  ];
+  // Font pairings: headings (display) + body text. Loaded from Google Fonts only when needed.
+  const FONTS = [
+    { id: 'default', name: 'Fraunces and Inter', display: '"Fraunces", Georgia, serif', body: "'Inter', system-ui, sans-serif" },
+    { id: 'dm', name: 'DM Serif Display and DM Sans', display: '"DM Serif Display", Georgia, serif', body: "'DM Sans', system-ui, sans-serif",
+      href: 'https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700;800&display=swap' },
+    { id: 'cormorant', name: 'Cormorant and Manrope', display: '"Cormorant Garamond", Georgia, serif', body: "'Manrope', system-ui, sans-serif",
+      href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap' },
   ];
   const hexRgb = (h) => h.replace('#', '').match(/../g).map((x) => parseInt(x, 16)).join(',');
   const paletteCss = (p) => `:root{--navy-950:${p.navy[0]};--navy-900:${p.navy[1]};--navy-800:${p.navy[2]};`
@@ -490,7 +519,30 @@
     // swatches only; the name is kept for screen readers and as a hover tooltip
     themePanel.innerHTML = PALETTES.map((p) => `<button type="button" class="theme__opt" data-id="${p.id}" aria-pressed="false" aria-label="${p.name}" title="${p.name}">
           <span class="theme__sw" aria-hidden="true">${p.sw.map((c) => `<i style="background:${c}"></i>`).join('')}</span>
+        </button>`).join('')
+      + `<span class="theme__rule" aria-hidden="true"></span>`
+      + FONTS.map((f) => `<button type="button" class="theme__font" data-font="${f.id}" aria-pressed="false" aria-label="Fonts: ${f.name}" title="${f.name}">
+          <span style="font-family:${f.display.replace(/"/g, "'")}">Aa</span><span style="font-family:${f.body.replace(/"/g, "'")}">Aa</span>
         </button>`).join('');
+    // load each pairing's fonts so the "Aa" samples show in their own typeface
+    FONTS.filter((f) => f.href && !document.querySelector(`link[href="${f.href}"]`)).forEach((f) => {
+      const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = f.href; document.head.appendChild(l);
+    });
+    const applyFont = (id) => {
+      const f = FONTS.find((x) => x.id === id) || FONTS[0];
+      let tag = document.getElementById('fontVars');
+      if (f.id === 'default') {
+        if (tag) tag.textContent = '';
+        store('cg-font', null); store('cg-font-css', null); store('cg-font-href', null);
+      } else {
+        if (!tag) { tag = document.createElement('style'); tag.id = 'fontVars'; document.head.appendChild(tag); }
+        tag.textContent = `:root{--display:${f.display};--body:${f.body}}`;
+        store('cg-font', f.id); store('cg-font-css', tag.textContent); store('cg-font-href', f.href);
+      }
+      $$('.theme__font', themePanel).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.font === f.id)));
+    };
+    const curFont = read('cg-font') || 'default';
+    $$('.theme__font', themePanel).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.font === curFont)));
     const current = read('cg-palette') || 'default';
     $$('.theme__opt', themePanel).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === current)));
     const openPanel = (open) => {
@@ -500,8 +552,8 @@
     };
     themeBtn.addEventListener('click', (e) => { e.stopPropagation(); openPanel(themePanel.hidden); });
     themePanel.addEventListener('click', (e) => {
-      const b = e.target.closest('.theme__opt'); if (!b) return;
-      applyPalette(b.dataset.id);
+      const b = e.target.closest('.theme__opt'); if (b) applyPalette(b.dataset.id);
+      const f = e.target.closest('.theme__font'); if (f) applyFont(f.dataset.font);
     });
     document.addEventListener('click', (e) => { if (!themePanel.hidden && !e.target.closest('.theme')) openPanel(false); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !themePanel.hidden) { openPanel(false); themeBtn.focus(); } });
