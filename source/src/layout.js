@@ -52,7 +52,6 @@ const SPRITE = `<svg width="0" height="0" style="position:absolute" aria-hidden=
     <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
     <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2V10Z"/></symbol>
-    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 1 10-10c0 2.8-2.2 4-4 4h-2.2a1.8 1.8 0 0 0-1.3 3.1A1.7 1.7 0 0 1 12 22Z"/><circle cx="7.5" cy="10.5" r="1.2"/><circle cx="12" cy="7" r="1.2"/><circle cx="16.5" cy="10.5" r="1.2"/></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
     <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z"/><path d="M9 3v15M15 6v15"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
@@ -169,7 +168,7 @@ function layout({ title, description, active, body, modal = false }) {
 
       <div class="header__actions">
         <div class="theme">
-          <button class="theme__btn" id="themeBtn" type="button" aria-label="Colour palette" aria-expanded="false" aria-controls="themePanel">${icon('palette')}</button>
+          <button class="theme__btn" id="themeBtn" type="button" aria-label="Colour palette" aria-expanded="false" aria-controls="themePanel"><span class="theme__dot" aria-hidden="true"></span></button>
           <div class="theme__panel" id="themePanel" role="dialog" aria-label="Choose a colour palette" hidden></div>
         </div>
         <a href="contact.html#enquire" class="btn btn--primary btn--sm header__cta">Enquire</a>

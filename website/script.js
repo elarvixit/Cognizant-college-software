@@ -487,10 +487,9 @@
       }
       $$('.theme__opt', themePanel).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === p.id)));
     };
-    themePanel.innerHTML = `<p class="theme__title">Colour palette</p>`
-      + PALETTES.map((p) => `<button type="button" class="theme__opt" data-id="${p.id}" aria-pressed="false">
+    // swatches only; the name is kept for screen readers and as a hover tooltip
+    themePanel.innerHTML = PALETTES.map((p) => `<button type="button" class="theme__opt" data-id="${p.id}" aria-pressed="false" aria-label="${p.name}" title="${p.name}">
           <span class="theme__sw" aria-hidden="true">${p.sw.map((c) => `<i style="background:${c}"></i>`).join('')}</span>
-          <span class="theme__txt"><strong>${p.name}</strong><small>${p.note}</small></span>
         </button>`).join('');
     const current = read('cg-palette') || 'default';
     $$('.theme__opt', themePanel).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === current)));
