@@ -581,33 +581,35 @@ pages.push({
           <p>Fill in the form and our team will call you back about programs, the Cognizant Admission Test and fees.</p>
           ${checklist(['We call back on the number you give us', 'Your details are only used to answer your enquiry', 'Prefer to talk now? Call 80966 51111'])}
         </div>
-        <form class="card enquiry reveal" id="enquiryForm" novalidate>
+        <form class="card enquiry reveal" id="enquiryForm" novalidate data-validate>
           <div class="field">
             <label for="f-student">Student name <span aria-hidden="true">*</span></label>
-            <input id="f-student" name="student_name" type="text" autocomplete="name" required minlength="2" maxlength="100" />
-            <p class="field__error" id="e-student"></p>
+            <input id="f-student" name="student_name" type="text" autocomplete="name" autocapitalize="words" required minlength="2" maxlength="100" data-v="name" data-label="the student’s name" aria-describedby="e-student" />
+            <p class="field__error" id="e-student" aria-live="polite"></p>
           </div>
           <div class="field">
             <label for="f-parent">Parent / guardian name</label>
-            <input id="f-parent" name="parent_name" type="text" maxlength="100" />
+            <input id="f-parent" name="parent_name" type="text" autocomplete="off" autocapitalize="words" maxlength="100" data-v="name" data-label="the parent’s name" aria-describedby="e-parent" />
+            <p class="field__error" id="e-parent" aria-live="polite"></p>
           </div>
           <div class="field-row">
             <div class="field">
               <label for="f-phone">Mobile number <span aria-hidden="true">*</span></label>
               <div class="tel-wrap"><span class="tel-wrap__cc" aria-hidden="true">+91</span>
-                <input id="f-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" required pattern="[6-9][0-9]{9}" placeholder="10-digit mobile number" aria-describedby="e-phone" /></div>
-              <p class="field__error" id="e-phone"></p>
+                <input id="f-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" required pattern="[6-9][0-9]{9}" placeholder="10-digit mobile number" data-v="mobile" aria-describedby="h-phone e-phone" /></div>
+              <p class="field__hint" id="h-phone">10 digits, starting with 6, 7, 8 or 9</p>
+              <p class="field__error" id="e-phone" aria-live="polite"></p>
             </div>
             <div class="field">
               <label for="f-email">Email</label>
-              <input id="f-email" name="email" type="email" autocomplete="email" maxlength="200" />
-              <p class="field__error" id="e-email"></p>
+              <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="200" data-v="email" aria-describedby="e-email" />
+              <p class="field__error" id="e-email" aria-live="polite"></p>
             </div>
           </div>
           <div class="field-row">
             <div class="field">
               <label for="f-program">Program</label>
-              <select id="f-program" name="program_slug" data-live="programs">
+              <select id="f-program" name="program_slug" data-live="programs" data-v="select">
                 <option value="">Not sure yet</option>
                 <option value="meta-morph">M² (Meta Morph)</option>
                 <option value="eagle-eye">E² (Eagle Eye)</option>
@@ -616,7 +618,7 @@ pages.push({
             </div>
             <div class="field">
               <label for="f-class">Current class</label>
-              <select id="f-class" name="class_year">
+              <select id="f-class" name="class_year" data-v="select">
                 <option value="">Select</option>
                 <option>10th</option>
                 <option>Inter 1st year</option>
@@ -628,7 +630,9 @@ pages.push({
           </div>
           <div class="field">
             <label for="f-message">Message</label>
-            <textarea id="f-message" name="message" rows="4" maxlength="2000" placeholder="Anything you would like us to know"></textarea>
+            <textarea id="f-message" name="message" rows="4" maxlength="2000" placeholder="Anything you would like us to know" data-v="text" aria-describedby="h-message e-message"></textarea>
+            <p class="field__hint field__hint--count" id="h-message">0 / 2,000</p>
+            <p class="field__error" id="e-message" aria-live="polite"></p>
           </div>
           <div class="field field--hp" aria-hidden="true">
             <label for="f-website">Leave this empty</label>

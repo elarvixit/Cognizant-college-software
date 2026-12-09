@@ -219,6 +219,181 @@
       .catch((e) => console.warn('Programs: using built-in list.', e.message));
   }
 
+  /* ---- Real-time form validation (any <form data-validate>) ----
+     Each field names its rule with data-v="name|mobile|email|select|text"; `required`
+     makes it mandatory. Rules match the database checks in supabase/schema.sql.
+     Timing: characters a field can never contain are removed as you type (with a note);
+     "incomplete" messages wait until you leave the field (or submit); email waits for a
+     short pause; an error clears the moment the value becomes valid. */
+  const fmtN = (n) => n.toLocaleString('en-IN');
+  const RULES = {
+    name: {
+      // letters in any script (Telugu included), spaces, dots for initials, hyphens, apostrophes
+      filter: (v) => v.replace(/[^\p{L}\p{M} .'’-]/gu, ''),
+      refusedNote: (raw) => (/\d/.test(raw) ? 'Name cannot contain numbers.' : 'Name can only contain letters, spaces, dots, hyphens and apostrophes.'),
+      tidy: (v) => v.replace(/\s+/g, ' ').trim(),
+      check(v, el) {
+        v = v.trim();
+        if (!v) return el.required ? `Please enter ${el.dataset.label || 'a name'}.` : '';
+        if ([...v.replace(/[^\p{L}]/gu, '')].length < 2) return 'Name must have at least 2 letters.';
+        if (v.length > 100) return 'Name must be 100 characters or fewer.';
+        return '';
+      },
+    },
+    mobile: {
+      // digits only, at most 10; a +91 / 91 / 0 prefix (typed, pasted or autofilled) is dropped
+      filter(v) {
+        let d = v.replace(/\D/g, '');
+        if (d.length > 10 && d.startsWith('91')) d = d.slice(2);
+        else if (d.length > 10 && d[0] === '0') d = d.slice(1);
+        return d.slice(0, 10);
+      },
+      // separators people normally type in a phone number are dropped silently
+      refusedNote: (raw) => (/[^\d\s+().-]/.test(raw) ? 'Only digits are allowed in the mobile number.' : ''),
+      check(v, el) {
+        if (!v) return el.required ? 'Please enter the mobile number.' : '';
+        if (!/^[6-9]/.test(v)) return 'Indian mobile numbers start with 6, 7, 8 or 9.';
+        if (v.length < 10) return `Mobile number must have 10 digits (${v.length} entered).`;
+        return '';
+      },
+      early: (v) => !!v && !/^[6-9]/.test(v), // a wrong first digit is shown at once
+      instantValid: true, // 10 correct digits are confirmed at once
+      hint: (v) => (v ? `${v.length} / 10 digits` : '10 digits, starting with 6, 7, 8 or 9'),
+    },
+    email: {
+      filter: (v) => v.replace(/\s/g, ''),
+      refusedNote: () => 'Email addresses cannot contain spaces.',
+      debounce: 700,
+      check(v, el) {
+        if (!v) return el.required ? 'Please enter your email address.' : '';
+        const parts = v.split('@');
+        if (parts.length === 1) return 'Email is missing the @ symbol.';
+        if (parts.length > 2) return 'Email can contain only one @ symbol.';
+        const [user, domain] = parts;
+        if (!user) return 'Please add the part before the @.';
+        if (!domain) return 'Please add the domain after the @, for example gmail.com.';
+        if (/[^a-z0-9.-]/i.test(domain) || domain.includes('..') || !/^[a-z0-9].*\.[a-z]{2,}$/i.test(domain))
+          return 'The domain after the @ looks incomplete, for example gmail.com.';
+        if (v.length > 200) return 'Email must be 200 characters or fewer.';
+        return '';
+      },
+    },
+    select: {
+      check: (v, el) => (el.required && !v ? 'Please select an option.' : ''),
+    },
+    text: {
+      check(v, el) {
+        const max = +el.getAttribute('maxlength') || Infinity;
+        if (!v.trim()) return el.required ? 'This field is required.' : '';
+        return v.length > max ? `Please keep this under ${fmtN(max)} characters.` : '';
+      },
+      hint(v, el) {
+        const max = +el.getAttribute('maxlength');
+        return max ? `${fmtN(v.length)} / ${fmtN(max)}${v.length >= max ? ' (limit reached)' : ''}` : '';
+      },
+    },
+  };
+
+  const guardForm = (formEl) => {
+    const fields = $$('[data-v]', formEl).filter((el) => RULES[el.dataset.v]);
+    const st = new Map(fields.map((el) => [el, { touched: false, timer: 0, note: '', shown: '' }]));
+    const described = (el, cls) => (el.getAttribute('aria-describedby') || '').split(' ')
+      .map((id) => id && document.getElementById(id)).find((n) => n && n.classList.contains(cls));
+
+    const paint = (el, msg) => {
+      const box = el.closest('.field'), err = described(el, 'field__error'), s = st.get(el);
+      if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+      if (err && err.textContent !== msg) err.textContent = msg;
+      if (!box) return;
+      box.classList.toggle('is-invalid', !!msg);
+      const r = RULES[el.dataset.v];
+      box.classList.toggle('is-valid', !msg && (s.touched || !!r.instantValid) && el.value.trim() !== '' && el.tagName !== 'SELECT' && !r.check(el.value, el));
+    };
+    const updateHint = (el) => {
+      const r = RULES[el.dataset.v], h = described(el, 'field__hint');
+      if (!h || !r.hint) return;
+      h.textContent = r.hint(el.value, el);
+      const max = +el.getAttribute('maxlength');
+      h.classList.toggle('is-limit', !!max && el.value.length >= max);
+    };
+    // `all`: show any problem. Otherwise only problems that are certain while typing.
+    const run = (el, all) => {
+      const r = RULES[el.dataset.v], s = st.get(el);
+      const msg = r.check(el.value, el);
+      if (!msg) { paint(el, s.note); s.shown = s.note ? 'note' : ''; return true; }
+      if (s.note) { paint(el, s.note); s.shown = 'note'; }
+      // a field error already on screen stays up to date; a "character refused" note does not turn into one
+      else if (all || s.touched || (r.early && r.early(el.value)) || s.shown === 'check') { paint(el, msg); s.shown = 'check'; }
+      else { paint(el, ''); s.shown = ''; }
+      return false;
+    };
+
+    fields.forEach((el) => {
+      const r = RULES[el.dataset.v], s = st.get(el);
+      const onInput = (e) => {
+        if (e && e.isComposing) return; // let Telugu / Hindi keyboards finish composing a letter
+        if (r.filter) {
+          const raw = el.value, clean = r.filter(raw);
+          if (clean !== raw) {
+            // keep the caret where the user was typing
+            const pos = el.selectionStart == null ? raw.length : el.selectionStart;
+            const at = Math.min(clean.length, r.filter(raw.slice(0, pos)).length);
+            el.value = clean;
+            try { el.setSelectionRange(at, at); } catch (_) { /* not supported by this input type */ }
+            s.note = r.refusedNote ? r.refusedNote(raw) : '';
+          } else s.note = '';
+        }
+        updateHint(el);
+        clearTimeout(s.timer);
+        if (r.debounce && r.check(el.value, el)) {
+          // email: wait for a pause before judging; a refused character is still explained at once
+          if (s.note) paint(el, s.note);
+          s.timer = setTimeout(() => { if (el.value) { s.touched = true; run(el, true); } }, r.debounce);
+          return;
+        }
+        run(el, false);
+      };
+      el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', onInput);
+      if (el.tagName !== 'SELECT') {
+        el.addEventListener('change', onInput); // browser autofill
+        el.addEventListener('compositionend', () => onInput());
+      }
+      el.addEventListener('blur', () => {
+        clearTimeout(s.timer);
+        const tidy = r.tidy ? r.tidy(el.value) : (el.tagName === 'TEXTAREA' ? el.value : el.value.trim());
+        if (tidy !== el.value) el.value = tidy;
+        s.note = '';
+        // just tabbing through an empty field is not a mistake yet
+        if (!el.value && !s.touched) { paint(el, ''); return; }
+        s.touched = true;
+        updateHint(el);
+        run(el, true);
+      });
+      updateHint(el);
+    });
+
+    formEl.addEventListener('reset', () => setTimeout(() => fields.forEach((el) => {
+      const s = st.get(el); s.touched = false; s.note = ''; s.shown = ''; clearTimeout(s.timer);
+      paint(el, ''); updateHint(el);
+    })));
+
+    return {
+      // before submitting: tidy every field, show every problem, focus the first one
+      validateAll(focus = true) {
+        let first = null;
+        fields.forEach((el) => {
+          const r = RULES[el.dataset.v], s = st.get(el);
+          if (r.tidy) el.value = r.tidy(el.value); else if (el.tagName === 'INPUT') el.value = el.value.trim();
+          s.touched = true; s.note = ''; clearTimeout(s.timer);
+          updateHint(el);
+          if (!run(el, true) && !first) first = el;
+        });
+        if (first && focus) first.focus();
+        return !first;
+      },
+    };
+  };
+
   /* ---- Enquiry form (contact.html) ---- */
   const form = $('#enquiryForm');
   if (form) {
@@ -226,52 +401,12 @@
     const btn = $('button[type="submit"]', form);
     const say = (kind, html) => { status.className = `form-status is-${kind}`; status.innerHTML = html; };
     const CALL = 'Please call <a href="tel:+918096651111">80966 51111</a> or <a href="tel:+918096671111">80966 71111</a>.';
-    const setError = (input, errId, msg) => {
-      const el = $(`#${errId}`);
-      input.setAttribute('aria-invalid', msg ? 'true' : 'false');
-      if (el) el.textContent = msg || '';
-      return !msg;
-    };
-    // Mobile field: digits only, at most 10. A pasted "+91 98765 43210" or "098765 43210"
-    // keeps just the 10-digit number (the +91 is shown in front of the field).
-    const phoneInput = form.elements.phone;
-    const toMobile = (v) => {
-      let d = String(v).replace(/\D/g, '');
-      if (d.length > 10 && /^91/.test(d)) d = d.slice(2);
-      else if (d.length > 10 && d[0] === '0') d = d.slice(1);
-      return d.slice(0, 10);
-    };
-    phoneInput.addEventListener('input', () => {
-      const clean = toMobile(phoneInput.value);
-      if (clean !== phoneInput.value) phoneInput.value = clean;
-    });
-    phoneInput.addEventListener('paste', (e) => {
-      const text = (e.clipboardData || window.clipboardData)?.getData('text');
-      if (text == null) return;
-      e.preventDefault();
-      phoneInput.value = toMobile(text);
-      phoneInput.dispatchEvent(new Event('input'));
-    });
-    const validate = (focus = true) => {
-      const f = form.elements;
-      const name = f.student_name.value.trim();
-      const phone = f.phone.value.trim();
-      const email = f.email.value.trim();
-      const okName = setError(f.student_name, 'e-student', name.length < 2 ? 'Please enter the student’s name.' : '');
-      // Indian mobile: 10 digits starting 6-9, optional +91 / 91 / 0 prefix; spaces, dashes, brackets allowed.
-      // Same rule as the database check in supabase/schema.sql.
-      const mobileOk = /^[0-9+() -]{10,20}$/.test(phone) && /^(?:\+?91|0)?[6-9]\d{9}$/.test(phone.replace(/[\s()-]/g, ''));
-      const okPhone = setError(f.phone, 'e-phone', mobileOk ? '' : 'Please enter a 10-digit mobile number.');
-      const okEmail = setError(f.email, 'e-email', email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? 'Please enter a valid email, or leave it empty.' : '');
-      const first = [!okName && f.student_name, !okPhone && f.phone, !okEmail && f.email].find(Boolean);
-      if (first && focus) first.focus();
-      return !first;
-    };
+    const guard = guardForm(form);
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (form.elements.website.value) return; // bot filled the hidden field
-      if (!validate()) { say('error', 'Please correct the highlighted fields.'); return; }
+      if (!guard.validateAll()) { say('error', 'Please correct the highlighted fields.'); return; }
       if (!live) { say('info', `Online enquiries are not switched on yet. ${CALL}`); return; }
 
       const f = form.elements;
@@ -301,7 +436,6 @@
         btn.disabled = false;
       }
     });
-    $$('input', form).forEach((i) => i.addEventListener('input', () => i.getAttribute('aria-invalid') === 'true' && validate(false)));
   }
 
   /* ---- Year ---- */
