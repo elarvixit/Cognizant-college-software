@@ -1,6 +1,6 @@
 // Page content. All copy is taken from the live cognizantap.in pages; only the presentation is new.
-const { pageHero, ctaBand, icon, PHONE1, PHONE2, MAPS, RESULTS } = require('./layout');
-const UP = 'https://cognizantap.in/wp-content/uploads/2023/01/';
+const { pageHero, ctaBand, icon, PHONE1, PHONE2, MAPS, RESULTS_SM } = require('./layout');
+const UP = 'images/';
 
 /* ------------------------------------------------------------------ helpers */
 const checklist = (items) => `<ul class="checklist">${items.map((t) => `<li>${icon('check')}<span>${t}</span></li>`).join('')}</ul>`;
@@ -40,7 +40,7 @@ pages.push({
         </div>
         <a class="hero__card" href="#results" aria-label="See JEE Advanced 2026 results">
           <span class="badge badge--amber">New · Results 2026</span>
-          <img src="${RESULTS}" alt="Cognizant JEE Advanced 2026 results" loading="eager" />
+          <img src="${RESULTS_SM}" alt="Cognizant JEE Advanced 2026 results" loading="eager" />
         </a>
       </div>
     </section>
@@ -83,7 +83,7 @@ pages.push({
     <section class="section section--soft" id="about">
       <div class="container about">
         <div class="about__media reveal">
-          <img src="${UP}aboutus.jpg" alt="Students at Cognizant" loading="lazy" />
+          <img src="${UP}about-us.jpg" alt="Students at Cognizant" loading="lazy" />
           <div class="about__stat"><strong>25+</strong><span>Years of experience</span></div>
         </div>
         <div class="about__copy reveal">
@@ -104,7 +104,7 @@ pages.push({
         </div>
         <div class="features">
           <a class="card feature reveal" href="the-quality.html">
-            <div class="feature__img"><img src="${UP}Quality.jpg" alt="" loading="lazy" /></div>
+            <div class="feature__img"><img src="${UP}quality.jpg" alt="" loading="lazy" /></div>
             <div class="feature__body">
               <div class="icon-tile icon-tile--sm">${icon('award')}</div>
               <h3>The Quality</h3>
@@ -120,7 +120,7 @@ pages.push({
             </div>
           </a>
           <a class="card feature reveal" href="cognizant-system.html">
-            <div class="feature__img"><img src="${UP}hitech_classroom-300x200.jpg" alt="" loading="lazy" /></div>
+            <div class="feature__img"><img src="${UP}hitech-classroom.jpg" alt="" loading="lazy" /></div>
             <div class="feature__body">
               <div class="icon-tile icon-tile--sm">${icon('layers')}</div>
               <h3>Cognizant System</h3>
@@ -140,7 +140,7 @@ pages.push({
           <a href="tel:${PHONE1}" class="btn btn--primary">Talk to us ${icon('arrow')}</a>
         </div>
         <button class="results__poster reveal" id="openPoster" aria-label="View results poster full size">
-          <img src="${RESULTS}" alt="Cognizant JEE Advanced 2026 results poster" loading="lazy" />
+          <img src="${RESULTS_SM}" alt="Cognizant JEE Advanced 2026 results poster" loading="lazy" />
           <span class="results__zoom">Tap to view full size</span>
         </button>
       </div>
@@ -153,7 +153,7 @@ pages.push({
           <h2>Check our upcoming events</h2>
         </div>
         <article class="card event reveal">
-          <div class="event__img"><img src="https://cognizantap.in/wp-content/uploads/2019/05/cta2-1-480x190.jpg" alt="" loading="lazy" /></div>
+          <div class="event__img"><img src="images/event-launch.jpg" alt="" loading="lazy" /></div>
           <div class="event__body">
             <h3>Official Launch of Cognizant</h3>
             <ul class="meta">
@@ -201,7 +201,7 @@ pages.push({
     <section class="section">
       <div class="container split">
         <div class="split__media reveal">
-          <img src="${UP}aboutus.jpg" alt="Students in a Cognizant classroom" loading="lazy" />
+          <img src="${UP}about-us.jpg" alt="Students in a Cognizant classroom" loading="lazy" />
           <div class="about__stat"><strong>25+</strong><span>Years of mentoring</span></div>
         </div>
         <div class="prose reveal">
@@ -490,7 +490,7 @@ pages.push({
       <div class="container">
         <div class="features">
           <a class="card feature reveal" href="the-quality.html">
-            <div class="feature__img"><img src="${UP}Quality.jpg" alt="" loading="lazy" /></div>
+            <div class="feature__img"><img src="${UP}quality.jpg" alt="" loading="lazy" /></div>
             <div class="feature__body">
               <div class="icon-tile icon-tile--sm">${icon('award')}</div>
               <h3>The Quality</h3>
@@ -508,7 +508,7 @@ pages.push({
             </div>
           </a>
           <a class="card feature reveal" href="cognizant-system.html">
-            <div class="feature__img"><img src="${UP}hitech_classroom-300x200.jpg" alt="" loading="lazy" /></div>
+            <div class="feature__img"><img src="${UP}hitech-classroom.jpg" alt="" loading="lazy" /></div>
             <div class="feature__body">
               <div class="icon-tile icon-tile--sm">${icon('layers')}</div>
               <h3>Cognizant System</h3>
@@ -595,17 +595,17 @@ pages.push({
 
 /* ================================================================== SYSTEM */
 const SYSTEM = [
-  ['hitech_classroom-300x200.jpg', 'Hi-Tech Classroom'],
-  ['study_materials.jpg', 'Study Material'],
-  ['Computer_Labs.jpg', 'Computer Based Test Lab'],
-  ['Doubts_Clarification.jpg', 'Doubt Clarification Sessions'],
-  ['Daily_Tests.jpg', 'Daily and Periodic Tests'],
-  ['Student_awards.jpg', 'Periodic Test Awards'],
-  ['Science_Labs.jpg', 'Science Labs'],
-  ['Career_Counselling-300x143.jpg', 'Medical / Engineering Career Counselling'],
-  ['Parent_Teacher_Meeting.jpg', 'Parent Teacher Meeting at Regular Intervals'],
-  ['Psychological_Counselling.jpg', 'Psychological Counselling'],
-  ['Motivation_Sessions.jpg', 'Motivation Sessions by Experts'],
+  ['hitech-classroom.jpg', 'Hi-Tech Classroom'],
+  ['study-material.jpg', 'Study Material'],
+  ['computer-lab.jpg', 'Computer Based Test Lab'],
+  ['doubt-clarification.jpg', 'Doubt Clarification Sessions'],
+  ['daily-tests.jpg', 'Daily and Periodic Tests'],
+  ['test-awards.jpg', 'Periodic Test Awards'],
+  ['science-labs.jpg', 'Science Labs'],
+  ['career-counselling.jpg', 'Medical / Engineering Career Counselling'],
+  ['parent-teacher-meeting.jpg', 'Parent Teacher Meeting at Regular Intervals'],
+  ['psychological-counselling.jpg', 'Psychological Counselling'],
+  ['motivation-sessions.jpg', 'Motivation Sessions by Experts'],
 ];
 pages.push({
   file: 'cognizant-system.html', active: 'system', title: 'Cognizant System',
@@ -679,7 +679,7 @@ pages.push({
       <div class="container narrow">
         <div class="updates">
           <article class="card update reveal">
-            <div class="update__media"><img src="${RESULTS}" alt="Cognizant JEE Advanced 2026 results poster" loading="lazy" /></div>
+            <div class="update__media"><img src="${RESULTS_SM}" alt="Cognizant JEE Advanced 2026 results poster" loading="lazy" /></div>
             <div class="update__body">
               <span class="badge badge--amber">Results</span>
               <h2>JEE Advanced 2026 results</h2>

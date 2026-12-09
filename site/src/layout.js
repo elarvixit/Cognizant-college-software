@@ -2,8 +2,9 @@
 const PHONE1 = '+918096651111';
 const PHONE2 = '+918096671111';
 const MAPS = 'https://www.google.com/maps/search/?api=1&amp;query=Ramnagar+80+Feet+Road+Ayyappa+Swamy+Temple+Anantapur';
-const LOGO = 'https://cognizantap.in/wp-content/uploads/2023/01/cropped-4.png';
-const RESULTS = 'https://cognizantap.in/wp-content/uploads/2026/06/Congizant-IIT-JEE-ADVANCED-RESULTS-2026.jpeg';
+const LOGO = 'images/logo.png';
+const RESULTS = 'images/results-jee-advanced-2026.jpg';        // full size, used in the popup
+const RESULTS_SM = 'images/results-jee-advanced-2026-720.jpg'; // lighter copy for cards
 
 const icon = (name, cls = '') => `<svg class="ico${cls ? ' ' + cls : ''}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 
@@ -122,8 +123,8 @@ function layout({ title, description, active, body, modal = false }) {
   <title>${fullTitle}</title>
   <meta name="description" content="${description}" />
   <meta name="theme-color" content="#0b1530" />
-  <link rel="icon" href="https://cognizantap.in/wp-content/uploads/2023/01/cropped-cropped-cognizant-32x32.jpg" sizes="32x32" />
-  <link rel="apple-touch-icon" href="https://cognizantap.in/wp-content/uploads/2023/01/cropped-cropped-cognizant-180x180.jpg" />
+  <link rel="icon" href="images/favicon-32.jpg" sizes="32x32" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -230,4 +231,4 @@ ${modal ? `
 `;
 }
 
-module.exports = { layout, pageHero, ctaBand, icon, PHONE1, PHONE2, MAPS, LOGO, RESULTS };
+module.exports = { layout, pageHero, ctaBand, icon, PHONE1, PHONE2, MAPS, LOGO, RESULTS, RESULTS_SM };
