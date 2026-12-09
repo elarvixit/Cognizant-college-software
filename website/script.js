@@ -228,15 +228,18 @@
   const fmtN = (n) => n.toLocaleString('en-IN');
   const RULES = {
     name: {
-      // letters in any script (Telugu included), spaces, dots for initials, hyphens, apostrophes
-      filter: (v) => v.replace(/[^\p{L}\p{M} .'’-]/gu, ''),
-      refusedNote: (raw) => (/\d/.test(raw) ? 'Name cannot contain numbers.' : 'Name can only contain letters, spaces, dots, hyphens and apostrophes.'),
-      tidy: (v) => v.replace(/\s+/g, ' ').trim(),
+      // letters only (any script, Telugu included) and spaces; no space at the start
+      filter: (v) => v.replace(/[^\p{L}\p{M} ]/gu, '').replace(/^ +/, ''),
+      refusedNote: (raw) => (/\d/.test(raw) ? 'Name cannot contain numbers.'
+        : /[^\p{L}\p{M} ]/u.test(raw) ? 'Name can only contain letters and spaces.' : ''),
+      tidy: (v) => v.replace(/ {2,}/g, ' ').trim(),
       check(v, el) {
         v = v.trim();
         if (!v) return el.required ? `Please enter ${el.dataset.label || 'a name'}.` : '';
-        if ([...v.replace(/[^\p{L}]/gu, '')].length < 2) return 'Name must have at least 2 letters.';
-        if (v.length > 100) return 'Name must be 100 characters or fewer.';
+        // the database needs at least 2 characters for the student's name (minlength="2" on that field)
+        if (el.minLength > 1 && v.length < el.minLength) return 'Please enter the full name.';
+        const max = el.maxLength > 0 ? el.maxLength : 100;
+        if (v.length > max) return `Name can have up to ${max} characters.`;
         return '';
       },
     },
@@ -253,7 +256,7 @@
       check(v, el) {
         if (!v) return el.required ? 'Please enter the mobile number.' : '';
         if (!/^[6-9]/.test(v)) return 'Indian mobile numbers start with 6, 7, 8 or 9.';
-        if (v.length < 10) return `Mobile number must have 10 digits (${v.length} entered).`;
+        if (v.length < 10) return 'Mobile number must have 10 digits.';
         return '';
       },
       early: (v) => !!v && !/^[6-9]/.test(v), // a wrong first digit is shown at once

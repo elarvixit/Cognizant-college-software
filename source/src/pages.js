@@ -584,7 +584,7 @@ pages.push({
         <form class="card enquiry reveal" id="enquiryForm" novalidate data-validate>
           <div class="field">
             <label for="f-student">Student name <span aria-hidden="true">*</span></label>
-            <input id="f-student" name="student_name" type="text" autocomplete="name" autocapitalize="words" required minlength="2" maxlength="100" data-v="name" data-label="the student’s name" aria-describedby="e-student" />
+            <input id="f-student" name="student_name" type="text" autocomplete="name" autocapitalize="words" required minlength="2" maxlength="50" data-v="name" data-label="the student’s name" aria-describedby="e-student" />
             <p class="field__error" id="e-student" aria-live="polite"></p>
           </div>
           <div class="field">

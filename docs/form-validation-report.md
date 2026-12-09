@@ -20,9 +20,9 @@ Supabase dashboard, not on the website. The validator already supports adding th
 
 | Field | Required | Rule (matches the database check) | Blocked while typing | When errors appear |
 |---|---|---|---|---|
-| Student name | Yes | 2–100 characters, at least 2 letters; letters in any script (Telugu included), spaces, dots for initials, hyphens, apostrophes | Digits and other symbols, with a note: "Name cannot contain numbers." | On leaving the field; extra spaces tidied |
-| Parent / guardian name | No | Same as student name, if filled | Same | On leaving the field, only if something was typed |
-| Mobile number | Yes | Indian mobile: 10 digits starting 6–9; +91 shown fixed in front | Letters and symbols; digits beyond 10; a typed, pasted or autofilled +91 / 91 / 0 prefix is dropped | Wrong first digit at once; "must have 10 digits (n entered)" on leaving; live counter "n / 10 digits"; green tick at 10 valid digits |
+| Student name | Yes | Letters (any script, Telugu included) and spaces only; up to 50 characters; at least 2 characters, because the database requires it | Digits and all symbols (dots, hyphens, apostrophes included), with a note; a space at the start; input stops at 50 | On leaving the field; repeated and trailing spaces tidied |
+| Parent / guardian name | No | Letters and spaces only, up to 100 characters; no minimum | Same as student name | On leaving the field, only if something was typed |
+| Mobile number | Yes | Indian mobile: 10 digits starting 6–9; +91 shown fixed in front | Letters and symbols; digits beyond 10; a typed, pasted or autofilled +91 / 91 / 0 prefix is dropped | Wrong first digit at once; "Mobile number must have 10 digits." on leaving; live counter "n / 10 digits"; green tick at 10 valid digits |
 | Email | No | Up to 200 characters; one @, text before it, a domain with a dot and an ending of 2+ letters | Spaces | After a 0.7-second pause or on leaving the field: missing @, two @s, nothing before @, missing domain, incomplete domain |
 | Program | No | One of the listed programmes or "Not sure yet" | n/a (dropdown) | n/a |
 | Current class | No | One of the 5 listed options, or left blank | n/a (dropdown) | n/a |
@@ -46,15 +46,17 @@ Run in a browser against the local test database, with both simulated and real k
 | Page loads untouched | No messages, no colours |
 | Tab through empty fields | No messages until the form is submitted |
 | Empty submit | Blocked; "Please enter the student's name." and "Please enter the mobile number."; focus moves to student name |
-| Name "Ravi2 Kumar" (real typing) | Saved as "Ravi Kumar"; note shown, then cleared |
-| Name of one letter, then fixed | Error on leaving; cleared instantly on the second letter; green tick |
-| Name pasted with extra spaces, initials, apostrophe and hyphen | Tidied to "S. Tharun O'Brien-Rao"; accepted |
+| Name "  Ravi9 K.-'umar@ Reddy" (real typing) | Becomes "Ravi Kumar Reddy"; note shown, then cleared |
+| Name of 65 characters typed | Stops at 50 |
+| Student name of one letter, then fixed | "Please enter the full name." on leaving; cleared on the second letter |
+| Parent name of one letter | Accepted |
+| Name with repeated and trailing spaces | Tidied to "Ravi Kumar" |
 | Telugu name | Accepted |
-| Name of symbols only / punctuation only | Refused / "at least 2 letters" |
+| Name of symbols only | Refused |
 | Mobile: letters typed | Refused with a note |
 | Mobile: 21 digits typed | Stops at 10 |
 | Mobile: first digit 5 | "start with 6, 7, 8 or 9" at once |
-| Mobile: 5 digits, then leave | "must have 10 digits (5 entered)"; updates live as digits are added; clears at 10 |
+| Mobile: 5 digits, then leave | "Mobile number must have 10 digits."; clears at 10 |
 | Mobile: paste "+91 98480-12345", "098480 12345", " 9848012345 " | All become 9848012345 |
 | Mobile: paste "abc!" | Refused with a note |
 | Mobile: insert in the middle, Backspace, select-all and retype | All work normally |
