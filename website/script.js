@@ -232,6 +232,26 @@
       if (el) el.textContent = msg || '';
       return !msg;
     };
+    // Mobile field: digits only, at most 10. A pasted "+91 98765 43210" or "098765 43210"
+    // keeps just the 10-digit number (the +91 is shown in front of the field).
+    const phoneInput = form.elements.phone;
+    const toMobile = (v) => {
+      let d = String(v).replace(/\D/g, '');
+      if (d.length > 10 && /^91/.test(d)) d = d.slice(2);
+      else if (d.length > 10 && d[0] === '0') d = d.slice(1);
+      return d.slice(0, 10);
+    };
+    phoneInput.addEventListener('input', () => {
+      const clean = toMobile(phoneInput.value);
+      if (clean !== phoneInput.value) phoneInput.value = clean;
+    });
+    phoneInput.addEventListener('paste', (e) => {
+      const text = (e.clipboardData || window.clipboardData)?.getData('text');
+      if (text == null) return;
+      e.preventDefault();
+      phoneInput.value = toMobile(text);
+      phoneInput.dispatchEvent(new Event('input'));
+    });
     const validate = (focus = true) => {
       const f = form.elements;
       const name = f.student_name.value.trim();

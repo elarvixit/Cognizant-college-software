@@ -594,7 +594,8 @@ pages.push({
           <div class="field-row">
             <div class="field">
               <label for="f-phone">Mobile number <span aria-hidden="true">*</span></label>
-              <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="e.g. 98765 43210" />
+              <div class="tel-wrap"><span class="tel-wrap__cc" aria-hidden="true">+91</span>
+                <input id="f-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" required pattern="[6-9][0-9]{9}" placeholder="10-digit mobile number" aria-describedby="e-phone" /></div>
               <p class="field__error" id="e-phone"></p>
             </div>
             <div class="field">
