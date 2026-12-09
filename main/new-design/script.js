@@ -72,6 +72,167 @@
     });
   }));
 
+  /* =====================================================================
+     Supabase: live content + enquiry form
+     Uses Supabase's REST API directly (no library). Settings in config.js.
+     If not configured or unreachable, the built-in HTML content stays.
+     ===================================================================== */
+  const cfg = window.COGNIZANT_SUPABASE || {};
+  const live = Boolean(cfg.url && cfg.anonKey);
+  const api = (path, opts = {}) => fetch(`${cfg.url.replace(/\/$/, '')}/rest/v1/${path}`, {
+    ...opts,
+    headers: { apikey: cfg.anonKey, Authorization: `Bearer ${cfg.anonKey}`, 'Content-Type': 'application/json', ...(opts.headers || {}) },
+  });
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const svg = (name) => `<svg class="ico" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+  const SUBJECTS = ['Mathematics', 'Chemistry', 'Physics', 'Biology'];
+  const getJson = async (path) => {
+    const res = await api(path);
+    if (!res.ok) throw new Error(`${res.status} ${path}`);
+    return res.json();
+  };
+
+  /* ---- Faculty (gurus.html) ---- */
+  const gurusEl = $('[data-live="faculty"]');
+  if (live && gurusEl) {
+    getJson('faculty?select=name,initials,subject,role,photo_url,highlights&order=sort_order.asc')
+      .then((rows) => {
+        if (!rows.length) return;
+        gurusEl.innerHTML = rows.map((g, i) => `
+          <article class="card guru is-in${g.role ? ' guru--lead' : ''}" data-subject="${esc(g.subject)}">
+            <header class="guru__head">
+              ${g.photo_url
+                ? `<img class="avatar" src="${esc(g.photo_url)}" alt="" width="52" height="52" style="object-fit:cover" />`
+                : `<div class="avatar avatar--${Math.max(0, SUBJECTS.indexOf(g.subject))}" aria-hidden="true">${esc(g.initials)}</div>`}
+              <div>
+                <span class="guru__subject">${esc(g.subject)}</span>
+                <h3>Sri ${esc(g.name)}</h3>
+                ${g.role ? `<span class="badge badge--amber">${esc(g.role)}</span>` : ''}
+              </div>
+            </header>
+            <ul class="checklist">${(g.highlights || []).map((h) => `<li>${svg('check')}<span>${esc(h)}</span></li>`).join('')}</ul>
+          </article>`).join('');
+        const active = $('.filter.is-active');
+        if (active && active.dataset.filter !== 'all') active.click();
+      })
+      .catch((e) => console.warn('Faculty: using built-in content.', e.message));
+  }
+
+  /* ---- Updates (updates.html) ---- */
+  const updatesEl = $('[data-live="updates"]');
+  if (live && updatesEl) {
+    const KIND = { results: ['Results', 'amber'], event: ['Event', 'soft'], news: ['News', 'soft'] };
+    // Supabase sends dates as "YYYY-MM-DD"; accept full timestamps too. Parsed as a local date.
+    const fmtDate = (d) => {
+      const [y, m, day] = String(d).slice(0, 10).split('-').map(Number);
+      const dt = new Date(y, m - 1, day);
+      return Number.isNaN(dt.getTime()) ? null : dt;
+    };
+    getJson('updates?select=kind,title,body,event_date,event_time,location,image_url&order=published_at.desc')
+      .then((rows) => {
+        if (!rows.length) return;
+        updatesEl.innerHTML = rows.map((u) => {
+          const [label, tone] = KIND[u.kind] || KIND.news;
+          const d = u.event_date ? fmtDate(u.event_date) : null;
+          const media = u.image_url
+            ? `<div class="update__media"><img src="${esc(u.image_url)}" alt="${esc(u.title)}" loading="lazy" /></div>`
+            : d ? `<div class="update__date"><strong>${d.getDate()}</strong><span>${d.toLocaleString('en-IN', { month: 'short' })} ${d.getFullYear()}</span></div>` : '';
+          const meta = [
+            d && `<li>${svg('cal')}${d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</li>`,
+            u.event_time && `<li>${svg('clock')}${esc(u.event_time)}</li>`,
+            u.location && `<li>${svg('pin')}${esc(u.location)}</li>`,
+          ].filter(Boolean).join('');
+          return `
+          <article class="card update is-in"${media ? '' : ' style="grid-template-columns:1fr"'}>
+            ${media}
+            <div class="update__body">
+              <span class="badge badge--${tone}">${label}</span>
+              <h2>${esc(u.title)}</h2>
+              ${u.body ? `<p>${esc(u.body)}</p>` : ''}
+              ${meta ? `<ul class="meta">${meta}</ul>` : ''}
+            </div>
+          </article>`;
+        }).join('');
+      })
+      .catch((e) => console.warn('Updates: using built-in content.', e.message));
+  }
+
+  /* ---- Program list in the enquiry form ---- */
+  const programSel = $('select[data-live="programs"]');
+  if (live && programSel) {
+    getJson('programs?select=slug,code,name,status&status=neq.closed&order=sort_order.asc')
+      .then((rows) => {
+        if (!rows.length) return;
+        const keep = programSel.value;
+        programSel.innerHTML = '<option value="">Not sure yet</option>' + rows.map((p) =>
+          `<option value="${esc(p.slug)}">${esc(p.code)} (${esc(p.name)})${p.status === 'coming_soon' ? ' – coming soon' : ''}</option>`).join('');
+        programSel.value = keep;
+      })
+      .catch((e) => console.warn('Programs: using built-in list.', e.message));
+  }
+
+  /* ---- Enquiry form (contact.html) ---- */
+  const form = $('#enquiryForm');
+  if (form) {
+    const status = $('#formStatus');
+    const btn = $('button[type="submit"]', form);
+    const say = (kind, html) => { status.className = `form-status is-${kind}`; status.innerHTML = html; };
+    const CALL = 'Please call <a href="tel:+918096651111">80966 51111</a> or <a href="tel:+918096671111">80966 71111</a>.';
+    const setError = (input, errId, msg) => {
+      const el = $(`#${errId}`);
+      input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      if (el) el.textContent = msg || '';
+      return !msg;
+    };
+    const validate = (focus = true) => {
+      const f = form.elements;
+      const name = f.student_name.value.trim();
+      const phone = f.phone.value.trim();
+      const email = f.email.value.trim();
+      const okName = setError(f.student_name, 'e-student', name.length < 2 ? 'Please enter the student’s name.' : '');
+      const okPhone = setError(f.phone, 'e-phone', !/^[0-9+() -]{7,20}$/.test(phone) || phone.replace(/\D/g, '').length < 7 ? 'Please enter a valid phone number.' : '');
+      const okEmail = setError(f.email, 'e-email', email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? 'Please enter a valid email, or leave it empty.' : '');
+      const first = [!okName && f.student_name, !okPhone && f.phone, !okEmail && f.email].find(Boolean);
+      if (first && focus) first.focus();
+      return !first;
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (form.elements.website.value) return; // bot filled the hidden field
+      if (!validate()) { say('error', 'Please correct the highlighted fields.'); return; }
+      if (!live) { say('info', `Online enquiries are not switched on yet. ${CALL}`); return; }
+
+      const f = form.elements;
+      const val = (k) => f[k].value.trim() || null;
+      const payload = {
+        student_name: f.student_name.value.trim(),
+        parent_name: val('parent_name'),
+        phone: f.phone.value.trim(),
+        email: val('email'),
+        program_slug: val('program_slug'),
+        class_year: val('class_year'),
+        message: val('message'),
+        source_page: location.pathname.split('/').pop() || 'contact.html',
+      };
+      btn.disabled = true;
+      say('info', 'Sending…');
+      try {
+        // return=minimal: visitors may add an enquiry but not read any back
+        const res = await api('enquiries', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify(payload) });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        say('success', `<strong>Thank you!</strong> We have received your enquiry and will call you back soon.`);
+      } catch (err) {
+        console.warn('Enquiry failed:', err.message);
+        say('error', `Sorry, we could not send your enquiry right now. ${CALL}`);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+    $$('input', form).forEach((i) => i.addEventListener('input', () => i.getAttribute('aria-invalid') === 'true' && validate(false)));
+  }
+
   /* ---- Year ---- */
   const y = $('#year'); if (y) y.textContent = new Date().getFullYear();
 })();

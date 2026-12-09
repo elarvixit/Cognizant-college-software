@@ -648,7 +648,7 @@ pages.push({
           <button class="filter is-active" role="tab" aria-selected="true" data-filter="all">All</button>
           ${SUBJECTS.map((s) => `<button class="filter" role="tab" aria-selected="false" data-filter="${s}">${s}</button>`).join('\n          ')}
         </div>
-        <div class="gurus" id="gurus">
+        <div class="gurus" id="gurus" data-live="faculty">
           ${GURUS.map(([subj, name, ini, hl], i) => `
           <article class="card guru reveal${i === 0 ? ' guru--lead' : ''}" data-subject="${subj}">
             <header class="guru__head">
@@ -677,7 +677,7 @@ pages.push({
 
     <section class="section">
       <div class="container narrow">
-        <div class="updates">
+        <div class="updates" id="updates" data-live="updates">
           <article class="card update reveal">
             <div class="update__media"><img src="${RESULTS_SM}" alt="Cognizant JEE Advanced 2026 results poster" loading="lazy" /></div>
             <div class="update__body">
@@ -732,9 +732,75 @@ pages.push({
   file: 'contact.html', active: 'contact', title: 'Contact us',
   description: 'Contact Cognizant, Institute for NEET and JEE: Ramnagar 80 Feet Road, Opp. Ayyappa Swamy Temple, Anantapur. Call 80966 51111 or 80966 71111.',
   body: `
-    ${pageHero({ eyebrow: 'Reach us', title: 'Contact us', lead: 'Visit the campus or give us a call. We are happy to help with admissions and programs.' })}
+    ${pageHero({ eyebrow: 'Reach us', title: 'Contact us', lead: 'Send us an enquiry, visit the campus, or give us a call. We are happy to help with admissions and programs.' })}
 
-    <section class="section">
+    <section class="section" id="enquire">
+      <div class="container enquiry-wrap">
+        <div class="enquiry-intro reveal">
+          <span class="eyebrow">Admissions enquiry</span>
+          <h2 class="h2">Tell us about the student</h2>
+          <p>Fill in the form and our team will call you back about programs, the Cognizant Admission Test and fees.</p>
+          ${checklist(['We call back on the number you give us', 'Your details are only used to answer your enquiry', 'Prefer to talk now? Call 80966 51111'])}
+        </div>
+        <form class="card enquiry reveal" id="enquiryForm" novalidate>
+          <div class="field">
+            <label for="f-student">Student name <span aria-hidden="true">*</span></label>
+            <input id="f-student" name="student_name" type="text" autocomplete="name" required minlength="2" maxlength="100" />
+            <p class="field__error" id="e-student"></p>
+          </div>
+          <div class="field">
+            <label for="f-parent">Parent / guardian name</label>
+            <input id="f-parent" name="parent_name" type="text" maxlength="100" />
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-phone">Phone number <span aria-hidden="true">*</span></label>
+              <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="e.g. 98765 43210" />
+              <p class="field__error" id="e-phone"></p>
+            </div>
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" maxlength="200" />
+              <p class="field__error" id="e-email"></p>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-program">Program</label>
+              <select id="f-program" name="program_slug" data-live="programs">
+                <option value="">Not sure yet</option>
+                <option value="meta-morph">M² (Meta Morph)</option>
+                <option value="eagle-eye">E² (Eagle Eye)</option>
+                <option value="pyrric-victors">PV (Pyrric Victors)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-class">Current class</label>
+              <select id="f-class" name="class_year">
+                <option value="">Select</option>
+                <option>10th</option>
+                <option>Inter 1st year</option>
+                <option>Inter 2nd year</option>
+                <option>12th passed</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-message">Message</label>
+            <textarea id="f-message" name="message" rows="4" maxlength="2000" placeholder="Anything you would like us to know"></textarea>
+          </div>
+          <div class="field field--hp" aria-hidden="true">
+            <label for="f-website">Leave this empty</label>
+            <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <button type="submit" class="btn btn--primary btn--block">Send enquiry ${icon('arrow')}</button>
+          <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section section--soft">
       <div class="container">
         <div class="contact-cards">
           <a class="card contact-card reveal" href="tel:${PHONE1}">

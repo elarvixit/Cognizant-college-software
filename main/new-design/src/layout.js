@@ -159,7 +159,7 @@ function layout({ title, description, active, body, modal = false }) {
       </nav>
 
       <div class="header__actions">
-        <a href="contact.html" class="btn btn--primary btn--sm header__cta">Join Us</a>
+        <a href="contact.html#enquire" class="btn btn--primary btn--sm header__cta">Enquire</a>
         <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
           ${icon('menu', 'ico--lg')}
         </button>
@@ -225,6 +225,7 @@ ${modal ? `
     <img src="${RESULTS}" alt="Cognizant JEE Advanced 2026 results poster" />
   </dialog>
 ` : ''}
+  <script src="config.js" defer></script>
   <script src="script.js" defer></script>
 </body>
 </html>
