@@ -1094,3 +1094,4 @@ a.card:hover, .program:hover { transform: translateY(-6px); box-shadow: var(--sh
   .bio--lead .bio__photo span { font-size: 60px; }
   .bio--lead .bio__list { columns: 2; column-gap: 40px; }
 }
+.footer__staff { font-size: 13px; color: inherit; opacity: .75; text-decoration: underline; text-underline-offset: 3px; }

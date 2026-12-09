@@ -1,0 +1,64 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Firebase settings come from app/google-services.json (downloaded from your Firebase project;
+// see README.md). Without it the app still builds and works; only staff alerts are off.
+def hasFirebase = file('google-services.json').exists()
+if (hasFirebase) apply plugin: 'com.google.gms.google-services'
+
+// The Supabase project URL and public (anon) key are read from the website's own config.js,
+// so the app and the website always talk to the same database.
+def supabaseCfg = rootProject.file('../website/config.js').text
+def cfg = { String key -> (supabaseCfg =~ /${key}:\s*'([^']*)'/)[0][1] }
+
+// Signing key lives outside the project (never committed). See README.md.
+def keyDir = new File(System.getenv('USERPROFILE') ?: System.getProperty('user.home'), 'android-build/keys')
+def keyFile = new File(keyDir, 'cognizant-release.jks')
+def keyPassFile = new File(keyDir, 'keystore-password.txt')
+
+android {
+    namespace 'in.cognizantap.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'in.cognizantap.app'
+        minSdk 24
+        targetSdk 34
+        versionCode 2
+        versionName '1.1'
+        buildConfigField 'String', 'SUPABASE_URL', "\"${cfg('url')}\""
+        buildConfigField 'String', 'SUPABASE_ANON_KEY', "\"${cfg('anonKey')}\""
+        buildConfigField 'boolean', 'HAS_FIREBASE', "${hasFirebase}"
+    }
+
+    signingConfigs {
+        release {
+            if (keyFile.exists()) {
+                storeFile keyFile
+                storePassword keyPassFile.text.trim()
+                keyAlias 'cognizant'
+                keyPassword keyPassFile.text.trim()
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    buildFeatures { buildConfig true }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation platform('com.google.firebase:firebase-bom:33.1.2')
+    implementation 'com.google.firebase:firebase-messaging'
+}

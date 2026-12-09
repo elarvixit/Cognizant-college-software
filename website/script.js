@@ -429,6 +429,8 @@
         if (!res.ok) throw new Error(String(res.status));
         form.reset();
         say('success', `<strong>Thank you!</strong> We have received your enquiry and will call you back soon.`);
+        // In the Android app: show the parent a confirmation notification
+        try { if (window.CognizantApp && window.CognizantApp.enquirySent) window.CognizantApp.enquirySent(payload.student_name); } catch (_) { /* not in the app */ }
       } catch (err) {
         console.warn('Enquiry failed:', err.message);
         say('error', `Sorry, we could not send your enquiry right now. ${CALL}`);
@@ -526,6 +528,12 @@
     });
     document.addEventListener('click', (e) => { if (!themePanel.hidden && !e.target.closest('.theme')) openPanel(false); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !themePanel.hidden) { openPanel(false); themeBtn.focus(); } });
+  }
+
+  /* ---- Android app only: staff sign-in link in the footer ---- */
+  if (navigator.userAgent.indexOf('CognizantApp/') !== -1) {
+    const fb = $('.footer__bottom');
+    if (fb) { const a = document.createElement('a'); a.href = 'app://staff'; a.className = 'footer__staff'; a.textContent = 'Staff sign-in'; fb.appendChild(a); }
   }
 
   /* ---- Mobile action bar: the highlight follows the button you tap ---- */

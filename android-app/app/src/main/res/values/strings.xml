@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Cognizant</string>
+    <string name="staff_title">Staff sign-in</string>
+    <color name="navy">#0B1530</color>
+    <color name="amber">#F59E0B</color>
+    <color name="icon_bg">#FFFFFF</color>
+    <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">@color/navy</item>
+        <item name="android:colorPrimaryDark">@color/navy</item>
+        <item name="android:colorAccent">@color/amber</item>
+        <item name="android:windowBackground">@android:color/white</item>
+    </style>
+</resources>
