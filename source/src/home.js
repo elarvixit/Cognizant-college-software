@@ -86,12 +86,12 @@ ${statsStrip()}
         <div class="section__head section__head--split reveal">
           <div>
             <span class="eyebrow">Why Cognizant</span>
-            <h2 class="display-2">Ten reasons parents trust us with their child’s future</h2>
+            <h2 class="display-2">Five reasons parents trust us with their child’s future</h2>
           </div>
           <p>Quality teaching, a proven winning process and a system that watches over every student, all under one roof in Anantapur.</p>
         </div>
         <div class="bento">
-          ${C.STRENGTHS.map((s, i) => `<article class="bento__item${s.big ? ' bento__item--big' : ''} reveal">
+          ${C.STRENGTHS.slice(0, C.HOME_REASONS).map((s, i) => `<article class="bento__item${s.big ? ' bento__item--big' : ''} reveal">
             <span class="bento__num">${String(i + 1).padStart(2, '0')}</span>
             <div class="bento__icon">${icon(s.icon)}</div>
             <h3>${s.title}</h3>

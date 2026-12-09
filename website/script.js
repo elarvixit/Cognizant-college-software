@@ -441,6 +441,12 @@
     });
   }
 
+  /* ---- Mobile action bar: the highlight follows the button you tap ---- */
+  $$('.actionbar a').forEach((a) => a.addEventListener('pointerdown', () => {
+    $$('.actionbar a').forEach((b) => b.classList.toggle('is-tapped', b === a));
+  }));
+  window.addEventListener('pageshow', () => $$('.actionbar a.is-tapped').forEach((b) => b.classList.remove('is-tapped')));
+
   /* ---- Year ---- */
   const y = $('#year'); if (y) y.textContent = new Date().getFullYear();
 })();

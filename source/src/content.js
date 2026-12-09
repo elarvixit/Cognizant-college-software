@@ -48,13 +48,15 @@ const STATS = [
 
 // --- Why choose us --- sources: The Quality, Winning Process, Cognizant System,
 // Mission and Vision, Our Gurus pages.
+// The homepage shows the first HOME_REASONS of these; keep the strongest at the top.
+const HOME_REASONS = 5;
 const STRENGTHS = [
   { icon: 'users', title: 'IITian and NITian faculty', text: 'The only institution in this region with IITians and NITians as full-time faculty.', big: true },
   { icon: 'award', title: 'Led by a 25-year JEE mentor', text: 'Founder Chairman S V Ratnakar Prasad: 25 years in JEE coaching, with more than 450 IITians to his record.' },
   { icon: 'brain', title: 'One-on-one mentoring', text: 'Individual attention for every student, irrespective of their position in the merit order.' },
   { icon: 'layers', title: 'Integrated JEE / NEET with Inter', text: 'M² runs alongside Cognizant Junior College, MPC or BPC, for two focused years.' },
-  { icon: 'target', title: 'Pattern-proof teaching', text: 'Strong fundamentals for JEE Main, Advanced, NEET, IPE and other entrances.' },
   { icon: 'cal', title: 'Daily, fortnightly and surprise tests', text: 'Every student is evaluated and given feedback on strengths, weaknesses and next steps.' },
+  { icon: 'target', title: 'Pattern-proof teaching', text: 'Strong fundamentals for JEE Main, Advanced, NEET, IPE and other entrances.' },
   { icon: 'zap', title: 'Doubt clearing after class', text: 'Separate sessions after classes, where students interact with faculty on a regular basis.' },
   { icon: 'users', title: 'Limited batch size', text: 'Small batches keep direct interaction between students and faculty.' },
   { icon: 'building', title: 'AC classrooms and labs', text: 'Hi-tech classrooms, a computer-based test lab and science labs.' },
@@ -121,6 +123,6 @@ const MANAGEMENT_TODO = [
 ];
 
 module.exports = {
-  SHOW_PLACEHOLDERS, ph, ACHIEVERS_2026, STATS, STRENGTHS, MONITORING, CAMPUS, CAMPUS_PLACEHOLDERS,
+  SHOW_PLACEHOLDERS, ph, ACHIEVERS_2026, STATS, STRENGTHS, HOME_REASONS, MONITORING, CAMPUS, CAMPUS_PLACEHOLDERS,
   ADMISSION_STEPS, FAQ, FAQ_PLACEHOLDERS, MANAGEMENT_TODO,
 };

@@ -51,6 +51,7 @@ const SPRITE = `<svg width="0" height="0" style="position:absolute" aria-hidden=
     <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></symbol>
     <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
     <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z"/><path d="M9 3v15M15 6v15"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
     <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
@@ -222,8 +223,8 @@ ${body}
 
   <div class="actionbar" role="navigation" aria-label="Quick actions">
     <a href="tel:${PHONE1}">${icon('phone')}Call</a>
-    <a href="programs.html">${icon('layers')}Programs</a>
-    <a href="${MAPS}" target="_blank" rel="noopener">${icon('map')}Directions</a>
+    <a href="programs.html"${['programs', 'metamorph', 'eagleeye', 'pv'].includes(active) ? ' aria-current="page"' : ''}>${icon('layers')}Programs</a>
+    <a href="contact.html#enquire" class="actionbar__main"${active === 'contact' ? ' aria-current="page"' : ''}>${icon('mail')}Enquire</a>
   </div>
 ${modal ? `
   <dialog class="modal" id="resultsModal" aria-label="JEE Advanced 2026 results">
