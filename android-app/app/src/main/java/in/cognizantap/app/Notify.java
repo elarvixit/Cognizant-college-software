@@ -12,7 +12,7 @@ import android.os.Build;
 
 /** Builds the two kinds of notification the app shows. */
 final class Notify {
-    static final String CH_PARENT = "enquiry_confirm";
+    static final String CH_PARENT = "enquiry_confirm_popup"; // new id: importance cannot change on an existing channel
     static final String CH_STAFF = "staff_enquiries";
 
     private Notify() {}
@@ -25,7 +25,8 @@ final class Notify {
     static void channels(Context c) {
         if (Build.VERSION.SDK_INT < 26) return;
         NotificationManager nm = c.getSystemService(NotificationManager.class);
-        NotificationChannel parent = new NotificationChannel(CH_PARENT, "Your enquiries", NotificationManager.IMPORTANCE_DEFAULT);
+        nm.deleteNotificationChannel("enquiry_confirm"); // the 1.1 channel, which did not pop up
+        NotificationChannel parent = new NotificationChannel(CH_PARENT, "Your enquiries", NotificationManager.IMPORTANCE_HIGH);
         parent.setDescription("Confirmation after you send an enquiry");
         NotificationChannel staff = new NotificationChannel(CH_STAFF, "New enquiries (staff)", NotificationManager.IMPORTANCE_HIGH);
         staff.setDescription("Alerts for college staff when someone sends an enquiry");
@@ -35,7 +36,9 @@ final class Notify {
 
     private static Notification.Builder builder(Context c, String channel) {
         Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(c, channel) : new Notification.Builder(c);
-        return b.setSmallIcon(R.drawable.ic_stat_enquiry).setColor(0xFFF59E0B).setAutoCancel(true);
+        // High priority + sound/vibration = shown as a pop-up (heads-up) on every Android version
+        return b.setSmallIcon(R.drawable.ic_stat_enquiry).setColor(0xFFF59E0B).setAutoCancel(true)
+            .setPriority(Notification.PRIORITY_HIGH).setDefaults(Notification.DEFAULT_ALL);
     }
 
     private static PendingIntent open(Context c, Intent i, int code) {
