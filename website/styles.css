@@ -148,12 +148,6 @@ a.topbar__item:hover { color: #fff; }
 .theme__opt[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--ink); }
 .theme__sw { display: flex; border-radius: 7px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(15, 23, 42, .12); }
 .theme__sw i { width: 12px; height: 28px; }
-.theme__rule { grid-column: 1 / -1; height: 1px; background: var(--line); margin: 2px 4px; }
-.theme__font { display: flex; align-items: baseline; justify-content: center; gap: 4px; padding: 6px 4px; border-radius: 10px; color: var(--ink); }
-.theme__font span:first-child { font-size: 20px; font-weight: 600; line-height: 1; }
-.theme__font span:last-child { font-size: 13px; font-weight: 600; color: var(--muted); }
-.theme__font:hover { background: var(--soft); }
-.theme__font[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--ink); }
 @media (prefers-reduced-motion: reduce) { .theme__dot { transition: none; } }
 .menu-btn { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; color: var(--ink); }
 .menu-btn:hover { background: var(--soft); }

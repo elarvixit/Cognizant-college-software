@@ -488,14 +488,6 @@
       navy: ['#0d1117', '#161d27', '#222c3a'], accent: '#2563eb', a600: '#1d4ed8', a800: '#1e40af', a50: '#eef4ff',
       gold: '#7fb0ff', goldSoft: '#c2d8ff', gold300: '#9cc2ff', on: '#ffffff', orange: '#3b82f6' },
   ];
-  // Font pairings: headings (display) + body text. Loaded from Google Fonts only when needed.
-  const FONTS = [
-    { id: 'default', name: 'Fraunces and Inter', display: '"Fraunces", Georgia, serif', body: "'Inter', system-ui, sans-serif" },
-    { id: 'dm', name: 'DM Serif Display and DM Sans', display: '"DM Serif Display", Georgia, serif', body: "'DM Sans', system-ui, sans-serif",
-      href: 'https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700;800&display=swap' },
-    { id: 'cormorant', name: 'Cormorant and Manrope', display: '"Cormorant Garamond", Georgia, serif', body: "'Manrope', system-ui, sans-serif",
-      href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap' },
-  ];
   const hexRgb = (h) => h.replace('#', '').match(/../g).map((x) => parseInt(x, 16)).join(',');
   const paletteCss = (p) => `:root{--navy-950:${p.navy[0]};--navy-900:${p.navy[1]};--navy-800:${p.navy[2]};`
     + `--navy-950-rgb:${hexRgb(p.navy[0])};--navy-900-rgb:${hexRgb(p.navy[1])};`
@@ -519,30 +511,7 @@
     // swatches only; the name is kept for screen readers and as a hover tooltip
     themePanel.innerHTML = PALETTES.map((p) => `<button type="button" class="theme__opt" data-id="${p.id}" aria-pressed="false" aria-label="${p.name}" title="${p.name}">
           <span class="theme__sw" aria-hidden="true">${p.sw.map((c) => `<i style="background:${c}"></i>`).join('')}</span>
-        </button>`).join('')
-      + `<span class="theme__rule" aria-hidden="true"></span>`
-      + FONTS.map((f) => `<button type="button" class="theme__font" data-font="${f.id}" aria-pressed="false" aria-label="Fonts: ${f.name}" title="${f.name}">
-          <span style="font-family:${f.display.replace(/"/g, "'")}">Aa</span><span style="font-family:${f.body.replace(/"/g, "'")}">Aa</span>
         </button>`).join('');
-    // load each pairing's fonts so the "Aa" samples show in their own typeface
-    FONTS.filter((f) => f.href && !document.querySelector(`link[href="${f.href}"]`)).forEach((f) => {
-      const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = f.href; document.head.appendChild(l);
-    });
-    const applyFont = (id) => {
-      const f = FONTS.find((x) => x.id === id) || FONTS[0];
-      let tag = document.getElementById('fontVars');
-      if (f.id === 'default') {
-        if (tag) tag.textContent = '';
-        store('cg-font', null); store('cg-font-css', null); store('cg-font-href', null);
-      } else {
-        if (!tag) { tag = document.createElement('style'); tag.id = 'fontVars'; document.head.appendChild(tag); }
-        tag.textContent = `:root{--display:${f.display};--body:${f.body}}`;
-        store('cg-font', f.id); store('cg-font-css', tag.textContent); store('cg-font-href', f.href);
-      }
-      $$('.theme__font', themePanel).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.font === f.id)));
-    };
-    const curFont = read('cg-font') || 'default';
-    $$('.theme__font', themePanel).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.font === curFont)));
     const current = read('cg-palette') || 'default';
     $$('.theme__opt', themePanel).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === current)));
     const openPanel = (open) => {
@@ -553,7 +522,6 @@
     themeBtn.addEventListener('click', (e) => { e.stopPropagation(); openPanel(themePanel.hidden); });
     themePanel.addEventListener('click', (e) => {
       const b = e.target.closest('.theme__opt'); if (b) applyPalette(b.dataset.id);
-      const f = e.target.closest('.theme__font'); if (f) applyFont(f.dataset.font);
     });
     document.addEventListener('click', (e) => { if (!themePanel.hidden && !e.target.closest('.theme')) openPanel(false); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !themePanel.hidden) { openPanel(false); themeBtn.focus(); } });

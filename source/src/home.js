@@ -85,8 +85,8 @@ ${statsStrip()}
       <div class="container">
         <div class="section__head section__head--split reveal">
           <div>
-            <span class="eyebrow">Why Cognizant</span>
-            <h2 class="display-2">Five reasons parents trust us with their child’s future</h2>
+            <span class="eyebrow">The Cognizant way</span>
+            <h2 class="display-2">Why parents choose Cognizant</h2>
           </div>
           <p>Quality teaching, a proven winning process and a system that watches over every student, all under one roof in Anantapur.</p>
         </div>
@@ -107,7 +107,7 @@ ${statsStrip()}
       <div class="container">
         <div class="section__head reveal">
           <span class="eyebrow">Programmes</span>
-          <h2 class="display-2">A path for every stage of the journey</h2>
+          <h2 class="display-2">Which programme fits your child</h2>
           <p>Focused JEE and NEET preparation, from the first day of Intermediate to the year after Class 12.</p>
         </div>
         <div class="paths">
@@ -273,7 +273,7 @@ ${statsStrip()}
         <div class="finale reveal">
           <div>
             <span class="eyebrow eyebrow--light">Begin the journey</span>
-            <h2 class="display-2">Your rank story can begin in Anantapur.</h2>
+            <h2 class="display-2">Talk to us about your child.</h2>
             <p>Send an enquiry and our team will call you back about programmes, the Cognizant Admission Test and fees.</p>
           </div>
           <div class="finale__actions">
