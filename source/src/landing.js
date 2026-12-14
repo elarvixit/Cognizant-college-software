@@ -118,7 +118,7 @@ function html() {
   <header class="nav" id="nav">
     <div class="wrap nav__in">
       <a class="brand" href="#top" aria-label="Cognizant – Institute for NEET and JEE, home">
-        <img src="images/logo.png" alt="Cognizant – Institute for NEET and JEE" width="600" height="178" />
+        <img src="images/logo-clear.png" alt="Cognizant – Institute for NEET and JEE" width="600" height="178" />
       </a>
       <nav class="nav__links" aria-label="Main">
         ${NAV.map(([t, h]) => `<a href="${h}">${t}</a>`).join('')}
