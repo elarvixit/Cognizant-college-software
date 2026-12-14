@@ -105,7 +105,6 @@ function html() {
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>document.documentElement.classList.add('js');try{var q=new URLSearchParams(location.search).get('theme');if(q!==null)localStorage.setItem('cg-lp-theme',q);var t=localStorage.getItem('cg-lp-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
   <link rel="stylesheet" href="landing.css" />
-  <link rel="preload" as="image" href="images/hitech-classroom.jpg" />
   <script type="application/ld+json">${JSON.stringify({
     '@context': 'https://schema.org', '@type': 'EducationalOrganization', name: 'Cognizant – Institute for NEET and JEE',
     telephone: ['+91 80966 51111', '+91 80966 71111'],
@@ -152,14 +151,20 @@ function html() {
         </ul>
       </div>
       <div class="hero__visual">
-        <figure class="hero__photo">
-          <img src="images/hitech-classroom.jpg" alt="A Cognizant hi-tech classroom" width="900" height="600" fetchpriority="high" />
-        </figure>
-        <a class="hero__rank card" href="#results">
-          <img src="images/achievers/${top4[0].photo}.jpg" alt="" width="64" height="64" />
-          <span><small>JEE Advanced 2026</small><b class="data">AIR ${fmt(top4[0].rank)}</b><em>${esc(dotName(top4[0].name))}</em></span>
+        <a class="wall card" href="#results" aria-label="JEE Advanced 2026 results: ${ACHIEVERS_2026.length} students from Anantapur. See results">
+          <div class="wall__head">
+            <p class="wall__kicker">JEE Advanced 2026 results</p>
+            <p class="wall__title">All from Anantapur</p>
+            <p class="wall__sub">Including all categories</p>
+          </div>
+          <ol class="wall__grid">
+            ${ACHIEVERS_2026.map((a, i) => `<li class="wall__t${i === 0 ? ' wall__t--top' : ''}">
+              <img src="images/achievers/cut/${a.photo}.png" alt="${esc(a.name)}" width="160" height="160"${i < 5 ? ' fetchpriority="high"' : ' loading="lazy"'} />
+              <b class="data">${a.rank}</b><span>${esc(a.name)}</span>
+            </li>`).join('')}
+          </ol>
+          <p class="wall__foot"><span><b class="data">${ACHIEVERS_2026.length}</b> students</span><span><b class="data">${under1000}</b> ranks under 1,000</span><span class="wall__go">See results ${ic('arrow')}</span></p>
         </a>
-        <div class="hero__since card"><b>Founded 2022</b><span>by IIT Mathematics Professor S&nbsp;V&nbsp;Ratnakar Prasad</span></div>
       </div>
     </section>
 
