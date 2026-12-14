@@ -97,3 +97,39 @@
     }
   });
 })();
+
+/* Colour system switcher (remembered on this device) */
+(function () {
+  const THEMES = [
+    { id: '', name: 'Midnight Cyan', note: 'The original brief', c: ['#080B14', '#171F30', '#35D6E8'], meta: '#080B14' },
+    { id: 'amethyst', name: 'Royal Amethyst & Gold', note: 'Deep violet, plum, gold', c: ['#0E0B1F', '#221B3D', '#F5B942'], meta: '#0E0B1F' },
+    { id: 'oxblood', name: 'Oxblood & Champagne', note: 'Wine, mahogany, champagne', c: ['#14090C', '#2B161C', '#F0C08E'], meta: '#14090C' },
+    { id: 'ivory', name: 'Ivory & Ember', note: 'Light: ivory, sand, logo orange', c: ['#F7F2E8', '#EADFCB', '#A3340A'], meta: '#F7F2E8' },
+  ];
+  const root = document.documentElement;
+  const panel = document.getElementById('themerPanel');
+  const btn = document.querySelector('.themer__btn');
+  if (!panel || !btn) return;
+  const sw = (c) => `<span class="sw" aria-hidden="true">${c.map((x) => `<i style="background:${x}"></i>`).join('')}</span>`;
+  const current = () => root.dataset.theme || '';
+  const apply = (id) => {
+    if (id) root.dataset.theme = id; else delete root.dataset.theme;
+    try { if (id) localStorage.setItem('cg-lp-theme', id); else localStorage.removeItem('cg-lp-theme'); } catch (_) {}
+    const t = THEMES.find((x) => x.id === id) || THEMES[0];
+    document.querySelector('meta[name="theme-color"]').setAttribute('content', t.meta);
+    btn.querySelectorAll('.sw i').forEach((el, i) => { el.style.background = t.c[i]; });
+    panel.querySelectorAll('.themer__opt').forEach((o) => o.setAttribute('aria-checked', String(o.dataset.id === id)));
+  };
+  THEMES.forEach((t) => {
+    const o = document.createElement('button');
+    o.type = 'button'; o.className = 'themer__opt'; o.setAttribute('role', 'radio'); o.dataset.id = t.id;
+    o.innerHTML = `${sw(t.c)}<span>${t.name}<small>${t.note}</small></span>`;
+    o.addEventListener('click', () => apply(t.id));
+    panel.appendChild(o);
+  });
+  const open = (v) => { panel.hidden = !v; btn.setAttribute('aria-expanded', String(v)); };
+  btn.addEventListener('click', () => open(panel.hidden));
+  document.addEventListener('click', (e) => { if (!e.target.closest('.themer')) open(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') open(false); });
+  apply(current());
+})();

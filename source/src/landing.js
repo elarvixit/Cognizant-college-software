@@ -103,7 +103,7 @@ function html() {
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script>document.documentElement.classList.add('js')</script>
+  <script>document.documentElement.classList.add('js');try{var q=new URLSearchParams(location.search).get('theme');if(q!==null)localStorage.setItem('cg-lp-theme',q);var t=localStorage.getItem('cg-lp-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
   <link rel="stylesheet" href="landing.css" />
   <link rel="preload" as="image" href="images/hitech-classroom.jpg" />
   <script type="application/ld+json">${JSON.stringify({
@@ -159,7 +159,7 @@ function html() {
           <img src="images/achievers/${top4[0].photo}.jpg" alt="" width="64" height="64" />
           <span><small>JEE Advanced 2026</small><b class="data">AIR ${fmt(top4[0].rank)}</b><em>${esc(dotName(top4[0].name))}</em></span>
         </a>
-        <div class="hero__since card"><b>Founded 2022</b><span>by IIT Mathematics Professor S V Ratnakar Prasad</span></div>
+        <div class="hero__since card"><b>Founded 2022</b><span>by IIT Mathematics Professor S&nbsp;V&nbsp;Ratnakar Prasad</span></div>
       </div>
     </section>
 
@@ -386,6 +386,13 @@ function html() {
   <div class="dock" aria-label="Quick actions">
     <a class="btn btn--ghost" href="${TEL1}">${ic('phone')}Call</a>
     <a class="btn btn--cta" href="#enquire">Enquire Now</a>
+  </div>
+
+  <div class="themer">
+    <div class="themer__panel" id="themerPanel" role="radiogroup" aria-label="Colour system" hidden>
+      <p>Colour systems · 60% base, 30% surface, 10% accent</p>
+    </div>
+    <button class="themer__btn" type="button" aria-expanded="false" aria-controls="themerPanel"><span class="sw" aria-hidden="true"><i></i><i></i><i></i></span><b>Theme</b></button>
   </div>
 
   <script src="config.js"></script>
