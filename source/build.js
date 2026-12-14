@@ -11,3 +11,7 @@ for (const p of pages) {
   fs.writeFileSync(path.join(OUT, p.file), layout(p));
   console.log('built', p.file);
 }
+
+// Aurora / bento landing page (standalone design, own CSS and JS)
+fs.writeFileSync(path.join(OUT, 'landing.html'), require('./src/landing').html());
+console.log('built landing.html');
