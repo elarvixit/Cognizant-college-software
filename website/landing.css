@@ -432,5 +432,5 @@ body, .card, .nav__in, .btn, .form input, .form select { transition-property: ba
 
 /* Logo: original colours, white background removed so it sits on the theme */
 .brand { background: none; padding: 0; margin-left: -6px; }
-.brand img { height: 50px; width: auto; display: block; }
-@media (max-width: 640px) { .brand { margin-left: -4px; } .brand img { height: 38px; } }
+.brand img { height: 58px; width: auto; display: block; margin: -4px 0; }
+@media (max-width: 640px) { .brand { margin-left: -4px; } .brand img { height: 46px; margin: -4px 0; } }

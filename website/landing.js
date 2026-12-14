@@ -117,6 +117,8 @@
     try { if (id) localStorage.setItem('cg-lp-theme', id); else localStorage.removeItem('cg-lp-theme'); } catch (_) {}
     const t = THEMES.find((x) => x.id === id) || THEMES[0];
     document.querySelector('meta[name="theme-color"]').setAttribute('content', t.meta);
+    const logo = document.getElementById('brandLogo');
+    if (logo) logo.src = 'images/' + ({ amethyst: 'logo-amethyst', oxblood: 'logo-oxblood', ivory: 'logo-clear' }[id] || 'logo-cyan') + '.png';
     btn.querySelectorAll('.sw i').forEach((el, i) => { el.style.background = t.c[i]; });
     panel.querySelectorAll('.themer__opt').forEach((o) => o.setAttribute('aria-checked', String(o.dataset.id === id)));
   };
