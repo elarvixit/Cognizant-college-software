@@ -118,7 +118,7 @@ function html() {
   <header class="nav" id="nav">
     <div class="wrap nav__in">
       <a class="brand" href="#top" aria-label="Cognizant – Institute for NEET and JEE, home">
-        <img id="brandLogo" src="images/logo-cyan.png" alt="Cognizant – Institute for NEET and JEE" width="1200" height="409" /><script>(function(){var m={amethyst:"logo-amethyst",oxblood:"logo-oxblood",ivory:"logo-clear"},t=document.documentElement.dataset.theme;if(m[t])document.getElementById("brandLogo").src="images/"+m[t]+".png"})()</script>
+        <img id="brandLogo" src="images/logo-cyan.png" alt="Cognizant – Institute for NEET and JEE" width="1200" height="408" /><script>(function(){var m={amethyst:"logo-amethyst",oxblood:"logo-oxblood",ivory:"logo-clear"},t=document.documentElement.dataset.theme;if(m[t])document.getElementById("brandLogo").src="images/"+m[t]+".png"})()</script>
       </a>
       <nav class="nav__links" aria-label="Main">
         ${NAV.map(([t, h]) => `<a href="${h}">${t}</a>`).join('')}
