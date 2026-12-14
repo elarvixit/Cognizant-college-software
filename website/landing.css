@@ -429,3 +429,8 @@ body, .card, .nav__in, .btn, .form input, .form select { transition-property: ba
 /* cut-out portraits sit on a soft accent-tinted backdrop that follows the theme */
 .wall__t img { background: radial-gradient(90% 80% at 50% 25%, rgba(var(--accent-rgb), .30), rgba(var(--accent-rgb), .08) 70%), rgba(var(--ink-rgb), .04); }
 .wall__t img { clip-path: inset(3px 0 0 0 round 11px); }
+
+/* Original logo, unaltered, on the white it was designed for */
+.brand { background: #fff; border-radius: 16px; padding: 5px 12px; margin-left: -16px; box-shadow: 0 1px 0 rgba(0, 0, 0, .04); }
+.brand img { height: 50px; width: auto; display: block; }
+@media (max-width: 640px) { .brand { margin-left: -12px; padding: 4px 10px; border-radius: 14px; } .brand img { height: 36px; } }
