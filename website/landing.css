@@ -376,3 +376,12 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { width: 0; height: 0; display:
 .jump__menu button.is-on::before { background: var(--cyan); transform: scale(1.4); }
 @media (pointer: coarse) { .jump__menu button { padding: 9px 10px; } .jump__thumb { width: 28px; height: 48px; } .jump__tip { right: 28px; padding: 9px 10px 9px 12px; font-size: 12.5px; } }
 @media (prefers-reduced-motion: reduce) { .jump__menu { animation: none; } }
+
+/* ---------- Hero animation (student climbing to IIT / NEET) + results wall row below ---------- */
+.hero__climb { align-self: center; }
+.hero__climb canvas { display: block; width: 100%; aspect-ratio: 524 / 428; }
+.hero__wall { grid-column: 1 / -1; width: min(100%, 860px); justify-self: center; margin-top: 8px; }
+@media (max-width: 980px) {
+  .hero__climb { max-width: 520px; width: 100%; justify-self: center; margin-top: -12px; }
+  .hero__wall { margin-top: 0; }
+}

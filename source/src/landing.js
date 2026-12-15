@@ -121,7 +121,7 @@ function html() {
     <section class="hero wrap" id="hero" data-jump="Top">
       <div class="hero__copy">
         <p class="eyebrow">Institute for NEET &amp; JEE · Anantapur</p>
-        <h1>Your IIT Dream. Your NEET Goal. <em>Your Future Starts in Anantapur.</em></h1>
+        <h1>Your IIT Dream. Your NEET Goal. <em>Your Future Starts at Cognizant.</em></h1>
         <p class="lead">World-class JEE and NEET preparation, exceptional faculty, and personal mentoring. Everything ambitious students need to compete at the highest level.</p>
         <div class="actions">
           <a class="btn btn--cta btn--lg" href="#enquire">Enquire for Admission ${ic('arrow')}</a>
@@ -134,7 +134,10 @@ function html() {
           <li>${ic('check')}Personalised student mentoring</li>
         </ul>
       </div>
-      <div class="hero__visual">
+      <div class="hero__visual hero__climb">
+        <canvas id="heroClimb" role="img" aria-label="Animation: a student climbs the steps Class 10, Inter 1st year, Inter 2nd year and Exam ready, and reaches the IIT and NEET flags."></canvas>
+      </div>
+      <div class="hero__wall">
         <a class="wall card" href="#results" aria-label="JEE Advanced 2026 results: ${ACHIEVERS_2026.length} students from Anantapur. See results">
           <div class="wall__head">
             <p class="wall__kicker">JEE Advanced 2026 results</p>
@@ -374,6 +377,7 @@ function html() {
   <script src="config.js"></script>
   <script src="shell.js" defer></script>
   <script src="landing.js" defer></script>
+  <script src="climb.js" defer></script>
 </body>
 </html>
 `;
