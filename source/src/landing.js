@@ -159,7 +159,7 @@ function html() {
     <section class="section wrap" id="results" data-jump="Results" aria-labelledby="results-h">
       <div class="head">
         <p class="eyebrow">JEE Advanced 2026</p>
-        <h2 id="results-h">From AIR ${fmt(Math.min(...ACHIEVERS_2026.map((a) => a.rank)))} to ${fmt(Math.max(...ACHIEVERS_2026.map((a) => a.rank)))}. Same Classrooms, Same Town.</h2>
+        <h2 id="results-h">Meet the Rankers.</h2>
       </div>
       <div class="bento bento--results">
         ${top4.map((a, i) => `
