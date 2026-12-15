@@ -135,7 +135,7 @@
   if (!sections.length) return;
   const root = document.documentElement;
   const nav = document.getElementById('shNav');
-  const navH = () => (nav ? nav.getBoundingClientRect().height : 70);
+  const navH = () => (nav ? Math.max(0, nav.getBoundingClientRect().bottom) : 70); // bottom edge of the header row
   const dockH = () => { const d = document.querySelector('.sh-dock'); return d && getComputedStyle(d).display !== 'none' ? d.getBoundingClientRect().height : 0; };
 
   const box = document.createElement('div');
@@ -153,7 +153,7 @@
     sections.forEach((s, i) => { if (s.getBoundingClientRect().top <= line) k = i; });
     return k;
   };
-  const range = () => { const top = navH() + 6, bottom = window.innerHeight - dockH() - thumb.offsetHeight - 8; return [top, Math.max(top, bottom)]; };
+  const range = () => { const top = navH() + 18, bottom = window.innerHeight - dockH() - thumb.offsetHeight - 8; return [top, Math.max(top, bottom)]; };
   let thumbY = 0;
   const place = () => {
     const max = root.scrollHeight - window.innerHeight;
@@ -168,7 +168,7 @@
     items.forEach((it, i) => { it.classList.toggle('is-on', i === k); if (i === k) it.setAttribute('aria-current', 'true'); else it.removeAttribute('aria-current'); });
   };
   const placeMenu = () => {
-    const h = menu.offsetHeight, top = navH() + 8, bottom = window.innerHeight - dockH() - 8;
+    const h = menu.offsetHeight, top = navH() + 14, bottom = window.innerHeight - dockH() - 8;
     let y = thumbY + thumb.offsetHeight / 2 - h / 2;
     y = Math.max(top, Math.min(y, bottom - h));
     menu.style.top = `${y}px`;
