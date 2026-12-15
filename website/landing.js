@@ -127,11 +127,10 @@
   if (document.readyState === 'complete') begin(); else window.addEventListener('load', begin, { once: true });
 })();
 
-/* Section jump (phones): a handle appears at the right edge while scrolling and for a few
-   seconds after. Tap it for the list of homepage sections and tap one to go straight there;
-   drag it to scroll like a scrollbar. */
+/* Section jump (phones and desktop): a slim handle shows at the right edge while scrolling and
+   for a moment after. Tap or click it for a small menu of the homepage sections, right beside
+   it; drag it to scroll like a scrollbar. */
 (function () {
-  const mq = window.matchMedia('(max-width: 900px)');
   const sections = Array.from(document.querySelectorAll('section[data-jump]'));
   if (!sections.length) return;
   const nav = document.getElementById('shNav');
@@ -140,49 +139,58 @@
 
   const box = document.createElement('div');
   box.className = 'jump';
-  box.innerHTML = '<button type="button" class="jump__thumb" aria-expanded="false" aria-controls="jumpList" aria-label="Jump to a section"><span class="jump__label"></span><i aria-hidden="true"></i></button>'
-    + '<nav class="jump__list" id="jumpList" aria-label="Homepage sections" hidden><p>Go to section</p>'
+  box.innerHTML = '<button type="button" class="jump__thumb" aria-expanded="false" aria-controls="jumpMenu" aria-label="Jump to a section"><i aria-hidden="true"></i></button>'
+    + '<span class="jump__tip" aria-hidden="true"></span>'
+    + '<nav class="jump__menu" id="jumpMenu" aria-label="Homepage sections" hidden>'
     + sections.map((s, i) => `<button type="button" data-i="${i}">${s.dataset.jump}</button>`).join('') + '</nav>';
   document.body.appendChild(box);
-  const thumb = box.querySelector('.jump__thumb'), label = box.querySelector('.jump__label'), list = box.querySelector('.jump__list');
-  const items = Array.from(list.querySelectorAll('button'));
+  const thumb = box.querySelector('.jump__thumb'), tip = box.querySelector('.jump__tip'), menu = box.querySelector('.jump__menu');
+  const items = Array.from(menu.querySelectorAll('button'));
 
   const currentIndex = () => {
     const line = navH() + 60; let k = 0;
     sections.forEach((s, i) => { if (s.getBoundingClientRect().top <= line) k = i; });
     return k;
   };
-  const range = () => { const top = navH() + 8, bottom = window.innerHeight - dockH() - thumb.offsetHeight - 10; return [top, Math.max(top, bottom)]; };
+  const range = () => { const top = navH() + 6, bottom = window.innerHeight - dockH() - thumb.offsetHeight - 8; return [top, Math.max(top, bottom)]; };
+  let thumbY = 0;
   const place = () => {
     const max = document.documentElement.scrollHeight - window.innerHeight;
-    const p = max > 0 ? window.pageYOffset / max : 0;
+    const p = max > 0 ? Math.min(1, window.pageYOffset / max) : 0;
     const [a, b] = range();
-    thumb.style.transform = `translateY(${a + (b - a) * p}px)`;
+    thumbY = a + (b - a) * p;
+    thumb.style.transform = `translateY(${thumbY}px)`;
+    tip.style.transform = `translateY(${thumbY + thumb.offsetHeight / 2}px) translateY(-50%)`;
     const k = currentIndex();
-    label.textContent = sections[k].dataset.jump;
+    tip.textContent = sections[k].dataset.jump;
     items.forEach((it, i) => it.classList.toggle('is-on', i === k));
+  };
+  const placeMenu = () => {
+    // open beside the handle, kept inside the screen
+    const h = menu.offsetHeight, top = navH() + 8, bottom = window.innerHeight - dockH() - 8;
+    let y = thumbY + thumb.offsetHeight / 2 - h / 2;
+    y = Math.max(top, Math.min(y, bottom - h));
+    menu.style.top = `${y}px`;
   };
   let hideT = 0;
   const show = () => {
-    if (!mq.matches) return;
     box.classList.add('is-on'); place();
     clearTimeout(hideT);
-    hideT = setTimeout(() => { if (list.hidden && !dragging) box.classList.remove('is-on'); }, 2600);
+    hideT = setTimeout(() => { if (menu.hidden && !dragging) box.classList.remove('is-on'); }, 1800);
   };
-  const setList = (open) => {
-    list.hidden = !open; thumb.setAttribute('aria-expanded', String(open));
+  const setMenu = (open) => {
+    menu.hidden = !open; thumb.setAttribute('aria-expanded', String(open));
     box.classList.toggle('is-open', open);
-    if (!open) show();
+    if (open) { place(); placeMenu(); (menu.querySelector('.is-on') || items[0]).focus({ preventScroll: true }); } else show();
   };
   const go = (i) => {
-    const s = sections[i];
-    const top = i === 0 ? 0 : s.getBoundingClientRect().top + window.pageYOffset - navH() - 8;
-    setList(false);
+    const top = i === 0 ? 0 : sections[i].getBoundingClientRect().top + window.pageYOffset - navH() - 8;
+    setMenu(false);
     window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
   };
   items.forEach((it) => it.addEventListener('click', () => go(+it.dataset.i)));
 
-  // Tap = open the list; drag = scroll the page
+  // Tap / click = menu; drag = scroll the page
   let dragging = false, moved = false, startY = 0, startScroll = 0;
   thumb.addEventListener('pointerdown', (e) => {
     dragging = true; moved = false; startY = e.clientY; startScroll = window.pageYOffset;
@@ -191,22 +199,23 @@
   thumb.addEventListener('pointermove', (e) => {
     if (!dragging) return;
     const dy = e.clientY - startY;
-    if (!moved && Math.abs(dy) < 6) return;
-    if (!moved) { moved = true; setList(false); box.classList.add('is-drag'); document.documentElement.style.scrollBehavior = 'auto'; }
+    if (!moved && Math.abs(dy) < 5) return;
+    if (!moved) { moved = true; setMenu(false); box.classList.add('is-drag'); document.documentElement.style.scrollBehavior = 'auto'; }
     const [a, b] = range(), max = document.documentElement.scrollHeight - window.innerHeight;
     window.scrollTo(0, startScroll + dy / Math.max(1, b - a) * max);
   });
   const end = () => {
     if (!dragging) return;
     dragging = false; box.classList.remove('is-drag'); document.documentElement.style.scrollBehavior = '';
-    if (!moved) setList(list.hidden); else show();
+    if (!moved) setMenu(menu.hidden); else show();
   };
   thumb.addEventListener('pointerup', end);
   thumb.addEventListener('pointercancel', end);
-  thumb.addEventListener('click', (e) => e.preventDefault());
-  document.addEventListener('click', (e) => { if (!list.hidden && !e.target.closest('.jump')) setList(false); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !list.hidden) setList(false); });
+  thumb.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setMenu(menu.hidden); } });
+  thumb.addEventListener('focus', show);
+  document.addEventListener('click', (e) => { if (!menu.hidden && !e.target.closest('.jump')) setMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); thumb.focus(); } });
 
-  window.addEventListener('scroll', show, { passive: true });
-  window.addEventListener('resize', () => { if (!mq.matches) { setList(false); box.classList.remove('is-on'); } else place(); });
+  window.addEventListener('scroll', () => { if (menu.hidden) show(); else setMenu(false); }, { passive: true });
+  window.addEventListener('resize', () => { if (!menu.hidden) setMenu(false); place(); });
 })();
