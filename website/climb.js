@@ -9,7 +9,7 @@
   const kcv = document.createElement('canvas'), kc = kcv.getContext('2d');
 
   // scene box (in scene units) and geometry
-  const BX = 436, BY = 72, BW = 524, BH = 428;
+  const BX = 444, BY = 80, BW = 512, BH = 418;
   const S = 1.3, GROUND = 488, RISE = 30, TREAD = 56, X0 = 520, NSTEP = 4, DEPTH = 9;
   const PLAT_X = X0 + NSTEP * TREAD, PLAT_END = 942;
   const STEPS = ['Class 10', 'Inter 1st yr', 'Inter 2nd yr', 'Exam ready'];
@@ -177,14 +177,16 @@
 
   // ---------- scene ----------
   function backdrop(c) {
-    const gx = 863, gy = 190;
-    c.save(); c.globalAlpha = T.dark ? 0.05 : 0.035; c.fillStyle = css(T.acc);
-    for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6 + 0.13; c.beginPath(); c.moveTo(gx, gy); c.arc(gx, gy, 330, a, a + 0.16); c.closePath(); c.fill(); }
+    const gx = 863, gy = 236;
+    let gr = c.createRadialGradient(gx, gy, 0, gx, gy, 180); gr.addColorStop(0, css(T.acc, T.dark ? .09 : .07)); gr.addColorStop(1, css(T.acc, 0));
+    c.save(); c.fillStyle = gr;
+    for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6 + 0.13; c.beginPath(); c.moveTo(gx, gy); c.arc(gx, gy, 180, a, a + 0.16); c.closePath(); c.fill(); }
     c.restore();
-    let gr = c.createRadialGradient(gx, gy, 10, gx, gy, 230); gr.addColorStop(0, css(T.acc, T.dark ? .22 : .2)); gr.addColorStop(.5, css(T.acc, .07)); gr.addColorStop(1, css(T.acc, 0));
-    c.fillStyle = gr; c.fillRect(gx - 240, gy - 240, 480, 480);
-    gr = c.createLinearGradient(440, 0, 640, 0); gr.addColorStop(0, css(T.slate, 0)); gr.addColorStop(1, css(T.slate, .9));
-    c.fillStyle = gr; c.fillRect(440, GROUND - DEPTH, 520, 60);
+    gr = c.createRadialGradient(gx, gy, 0, gx, gy, 160); gr.addColorStop(0, css(T.acc, T.dark ? .2 : .18)); gr.addColorStop(.55, css(T.acc, .06)); gr.addColorStop(1, css(T.acc, 0));
+    c.fillStyle = gr; c.fillRect(gx - 165, gy - 165, 330, 330);
+    c.save(); c.translate(730, GROUND + 2); c.scale(1, 0.05);
+    gr = c.createRadialGradient(0, 0, 0, 0, 0, 240); gr.addColorStop(0, css(T.shadow, .22 * T.shadowK)); gr.addColorStop(1, css(T.shadow, 0));
+    c.fillStyle = gr; c.beginPath(); c.arc(0, 0, 240, 0, 7); c.fill(); c.restore();
   }
   function block(c, x, w, top, label, accent) {
     let gr = c.createLinearGradient(0, top, 0, GROUND); gr.addColorStop(0, css(T.frontTop)); gr.addColorStop(1, css(T.frontBot));
@@ -274,7 +276,7 @@
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
   let visible = true, raf = 0, start = performance.now(), lastF = 0;
   function size() {
-    const dpr = Math.min(2, window.devicePixelRatio || 1), w = Math.round(cv.clientWidth * dpr);
+    const dpr = Math.min(2, window.devicePixelRatio || 1), w = Math.round(Math.min(cv.clientWidth, cv.clientHeight ? cv.clientHeight * BW / BH : cv.clientWidth) * dpr);
     if (w && cv.width !== w) { cv.width = w; cv.height = Math.round(w * BH / BW); }
   }
   const STILL_F = T_IN + SW * NSW + 12;

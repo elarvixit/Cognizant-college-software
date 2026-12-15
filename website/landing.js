@@ -227,3 +227,22 @@
   place();
   window.addEventListener('load', place);
 })();
+
+/* "Which path is yours?": highlight the programme that fits */
+(function () {
+  const btns = Array.from(document.querySelectorAll('.path__btn'));
+  const cards = Array.from(document.querySelectorAll('.prog[data-prog]'));
+  btns.forEach((b) => b.addEventListener('click', () => {
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b && on)));
+    cards.forEach((c) => { const hit = on && c.dataset.prog === b.dataset.path; c.classList.toggle('is-picked', hit); c.classList.toggle('is-dim', on && !hit); });
+    const pick = cards.find((c) => c.classList.contains('is-picked'));
+    if (pick && window.innerWidth < 980) pick.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }));
+})();
+
+/* "The CAT in 30 seconds": tap to reveal the pattern */
+(function () {
+  const cat = document.querySelector('.cat');
+  if (cat) cat.addEventListener('click', () => cat.setAttribute('aria-expanded', String(cat.getAttribute('aria-expanded') !== 'true')));
+})();

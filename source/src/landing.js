@@ -42,12 +42,12 @@ const ONPAGE = { home: '#top', programs: '#programmes', why: '#why', gurus: '#gu
 const NAV = shell.NAV.map((n) => (ONPAGE[n.key] ? { ...n, href: ONPAGE[n.key] } : n));
 
 const WHY = [
-  ['users', 'IITian and NITian Faculty', 'The only institution in this region with IITians and NITians as full-time faculty: experienced educators with strong academic credentials.', 'wide'],
-  ['user', 'Personal Mentorship', 'Individual attention for every student, irrespective of their position in the merit order.', ''],
-  ['chart', 'Continuous Assessment', 'Daily objective tests, fortnightly tests and surprise tests, each followed by feedback.', 'tall'],
-  ['layers', 'Proven Learning Process', 'Conceptual understanding first, then exam-oriented practice for JEE Main, Advanced and NEET.', ''],
-  ['book', 'Integrated Intermediate Education', 'MPC and BPC pathways run with Cognizant Junior College, alongside competitive exam preparation.', ''],
-  ['heart', 'Parent Progress Tracking', 'Regular feedback and parent–teacher meetings at regular intervals.', ''],
+  ['users', 'Taught by IITians and NITians', 'The only institution in this region with IITians and NITians as full-time faculty: experienced educators with strong academic credentials.', 'wide'],
+  ['user', 'A Mentor for Every Student', 'First in class or fiftieth, every student gets the same personal attention.', ''],
+  ['chart', 'Tested Daily. Improved Daily.', 'Daily objective tests, fortnightly tests and surprise tests, each followed by feedback.', 'tall'],
+  ['layers', 'Concepts First, Then Exam Practice', 'Conceptual understanding first, then exam-oriented practice for JEE Main, Advanced and NEET.', ''],
+  ['book', 'Inter + Coaching, Under One Roof', 'MPC and BPC pathways run with Cognizant Junior College, alongside competitive exam preparation.', ''],
+  ['heart', 'Parents Always in the Loop', 'Regular feedback and parent–teacher meetings at regular intervals.', ''],
 ];
 
 const FAQ = [
@@ -122,27 +122,27 @@ function html() {
       <div class="hero__copy">
         <p class="eyebrow">Institute for NEET &amp; JEE · Anantapur</p>
         <h1>Your IIT Dream. Your NEET Goal. <em>Your Future Starts at Cognizant.</em></h1>
-        <p class="lead">World-class JEE and NEET preparation, exceptional faculty, and personal mentoring. Everything ambitious students need to compete at the highest level.</p>
+        <p class="lead">IITian and NITian faculty, daily tests, and a mentor for every student. Everything you need for JEE and NEET, right here in Anantapur.</p>
         <div class="actions">
-          <a class="btn btn--cta btn--lg" href="#enquire">Enquire for Admission ${ic('arrow')}</a>
-          <a class="btn btn--ghost btn--lg" href="#results">Explore Our Results</a>
+          <a class="btn btn--cta btn--lg" href="#enquire">Start Your Admission ${ic('arrow')}</a>
+          <a class="btn btn--ghost btn--lg" href="#results">See Our Rankers</a>
         </div>
-        <ul class="hero__facts">
-          <li>${ic('check')}IITian and NITian faculty</li>
-          <li><b class="data">25+</b> years of the Founder’s JEE mentoring experience</li>
-          <li><b class="data">450+</b> IITians mentored by the Founder Chairman</li>
-          <li>${ic('check')}Personalised student mentoring</li>
-        </ul>
       </div>
       <div class="hero__visual hero__climb">
         <canvas id="heroClimb" role="img" aria-label="Animation: a student climbs the steps Class 10, Inter 1st year, Inter 2nd year and Exam ready, and reaches the IIT and NEET flags."></canvas>
       </div>
+      <ul class="hero__facts">
+        <li>${ic('check')}IITian and NITian faculty</li>
+        <li><b class="data">25+</b> years of the Founder’s JEE mentoring experience</li>
+        <li><b class="data">450+</b> IITians mentored by the Founder Chairman</li>
+        <li>${ic('check')}Personalised student mentoring</li>
+      </ul>
       <div class="hero__wall">
         <a class="wall card" href="#results" aria-label="JEE Advanced 2026 results: ${ACHIEVERS_2026.length} students from Anantapur. See results">
           <div class="wall__head">
             <p class="wall__kicker">JEE Advanced 2026 results</p>
-            <p class="wall__title">All from Anantapur</p>
-            <p class="wall__sub">Including all categories</p>
+            <p class="wall__title">${ACHIEVERS_2026.length} Rankers. All from Anantapur.</p>
+            <p class="wall__sub">Including all categories<span class="wall__hint"> · Swipe to see every rank →</span><span class="wall__hint wall__hint--wide"> · See every rank</span></p>
           </div>
           <ol class="wall__grid">
             ${ACHIEVERS_2026.map((a, i) => `<li class="wall__t${i === 0 ? ' wall__t--top' : ''}">
@@ -159,7 +159,7 @@ function html() {
     <section class="section wrap" id="results" data-jump="Results" aria-labelledby="results-h">
       <div class="head">
         <p class="eyebrow">JEE Advanced 2026</p>
-        <h2 id="results-h">Results that speak from Anantapur.</h2>
+        <h2 id="results-h">From AIR ${fmt(Math.min(...ACHIEVERS_2026.map((a) => a.rank)))} to ${fmt(Math.max(...ACHIEVERS_2026.map((a) => a.rank)))}. Every One from Anantapur.</h2>
       </div>
       <div class="bento bento--results">
         ${top4.map((a, i) => `
@@ -181,7 +181,7 @@ function html() {
     <section class="section wrap" id="why" data-jump="Why Cognizant" aria-labelledby="why-h">
       <div class="head">
         <p class="eyebrow">Why Cognizant</p>
-        <h2 id="why-h">More Than Coaching. A System Built to Create Rankers.</h2>
+        <h2 id="why-h">Not Just Coaching. A System That Builds Rankers.</h2>
       </div>
       <div class="bento bento--why">
         ${WHY.map(([i, t, d, s]) => `
@@ -198,12 +198,17 @@ function html() {
     <section class="section wrap" id="programmes" data-jump="Programmes" aria-labelledby="prog-h">
       <div class="head">
         <p class="eyebrow">Our Programmes</p>
-        <h2 id="prog-h">A clear path after Class 10 and Class 12.</h2>
+        <h2 id="prog-h">Finished Class 10 or Class 12? Pick Your Path.</h2>
+      </div>
+      <div class="path" role="group" aria-label="Which path is yours?">
+        <span class="path__q">Which path is yours?</span>
+        <button type="button" class="path__btn" data-path="M²" aria-pressed="false">I’ve finished Class 10</button>
+        <button type="button" class="path__btn" data-path="PV" aria-pressed="false">I’ve finished Class 12</button>
       </div>
       <div class="bento bento--three">
         ${PROGRAMMES.map((p) => `
-        <article class="card prog reveal${p.live ? '' : ' prog--soon'}">
-          <p class="prog__tag">${p.live ? '' : '<span class="soon">Upcoming</span>'}${p.live ? p.tag : 'Teaching methodology'}</p>
+        <article class="card prog reveal${p.live ? '' : ' prog--soon'}" data-prog="${p.code}">
+          <p class="prog__tag">${p.live ? '' : '<span class="soon">Upcoming</span>'}${p.live ? p.tag : 'Coming soon'}</p>
           <h3><span class="prog__code">${p.code}</span>${p.name}</h3>
           <ul class="ticks">${p.points.map((x) => `<li>${ic('check')}${x}</li>`).join('')}</ul>
           <a class="more" href="${p.href}">${p.live ? 'Programme details' : 'Read about Eagle Eye'} ${ic('arrow')}</a>
@@ -215,12 +220,12 @@ function html() {
     <section class="section wrap" id="process" data-jump="Winning Process" aria-labelledby="proc-h">
       <div class="head">
         <p class="eyebrow">Our Winning Process</p>
-        <h2 id="proc-h">From Understanding Concepts to Conquering Competitive Exams.</h2>
+        <h2 id="proc-h">Three Steps from Concepts to Rank.</h2>
       </div>
       <ol class="steps">
-        <li class="card reveal"><span class="steps__n">01</span><h3>Improve IQ</h3><p>Develop analytical thinking, conceptual clarity, and problem-solving skills.</p></li>
-        <li class="card reveal"><span class="steps__n">02</span><h3>Build Confidence</h3><p>Encourage students to ask HOW and WHY through interactive learning and personal faculty guidance.</p></li>
-        <li class="card reveal"><span class="steps__n">03</span><h3>Master the Exam</h3><p>Daily objective tests, assignments, fortnightly tests, surprise tests, and individual feedback.</p></li>
+        <li class="card reveal"><span class="steps__n">01</span><h3>Think Sharper</h3><p>Develop analytical thinking, conceptual clarity, and problem-solving skills.</p></li>
+        <li class="card reveal"><span class="steps__n">02</span><h3>Ask How and Why</h3><p>Encourage students to ask HOW and WHY through interactive learning and personal faculty guidance.</p></li>
+        <li class="card reveal"><span class="steps__n">03</span><h3>Ace the Exam</h3><p>Daily objective tests, assignments, fortnightly tests, surprise tests, and individual feedback.</p></li>
       </ol>
     </section>
 
@@ -228,7 +233,7 @@ function html() {
     <section class="section wrap" id="gurus" data-jump="Our Gurus" aria-labelledby="gurus-h">
       <div class="head">
         <p class="eyebrow">Meet Our Gurus</p>
-        <h2 id="gurus-h">Learn from Those Who Know the Path to Excellence.</h2>
+        <h2 id="gurus-h">Meet the Mentors Behind the Ranks.</h2>
       </div>
       <div class="bento bento--gurus">
         <article class="card chair reveal">
@@ -261,7 +266,7 @@ function html() {
     <section class="section wrap" id="campus" data-jump="Campus" aria-labelledby="campus-h">
       <div class="head">
         <p class="eyebrow">Campus and Infrastructure</p>
-        <h2 id="campus-h">An Environment Designed for Academic Excellence.</h2>
+        <h2 id="campus-h">Everything a Serious Student Needs, Under One Roof.</h2>
       </div>
       <div class="bento bento--campus">
         ${CAMPUS.map(([img, t, d, f, w, h]) => `
@@ -271,7 +276,7 @@ function html() {
         </figure>`).join('')}
         <article class="card feat reveal">
           <span class="tile">${ic('target')}</span>
-          <h3>Focused academic environment</h3>
+          <h3>No Phones Needed. Just Focus.</h3>
           <p>Classroom-mode teaching with limited batch sizes. No cell phone is needed for studies.</p>
         </article>
       </div>
@@ -282,7 +287,7 @@ function html() {
       <div class="parents card reveal">
         <div class="parents__copy">
           <p class="eyebrow">For parents</p>
-          <h2 id="parent-h">Your Child’s Progress Is Our Priority.</h2>
+          <h2 id="parent-h">Never Guess How Your Child Is Doing.</h2>
           <p class="lead">You should never have to guess how your child is doing. At Cognizant, every student is tested daily, every result is reviewed by faculty, and you hear from us at regular parent–teacher meetings. Your child stays close to home, and you stay close to their progress.</p>
           <ul class="ticks ticks--grid">
             <li>${ic('check')}Daily academic monitoring</li>
@@ -306,14 +311,23 @@ function html() {
     <section class="section wrap" id="admissions" data-jump="Admission Process" aria-labelledby="adm-h">
       <div class="head">
         <p class="eyebrow">Admission Process</p>
-        <h2 id="adm-h">Four steps to joining Cognizant.</h2>
+        <h2 id="adm-h">Join Cognizant in Four Simple Steps.</h2>
       </div>
       <ol class="timeline">
-        <li class="reveal"><span class="timeline__dot">1</span><h3>Enquire</h3><p>Submit an admission enquiry, or call 80966 51111.</p></li>
-        <li class="reveal"><span class="timeline__dot">2</span><h3>Choose Programme</h3><p>Select M² after Class 10 or PV after Class 12.</p></li>
-        <li class="reveal"><span class="timeline__dot">3</span><h3>Assessment</h3><p>Complete CAT for M², or the previous-result assessment for PV.</p></li>
-        <li class="reveal"><span class="timeline__dot">4</span><h3>Join Cognizant</h3><p>Complete admission and begin the academic journey.</p></li>
+        <li class="reveal"><span class="timeline__dot">1</span><h3>Send an Enquiry</h3><p>Submit an admission enquiry, or call 80966 51111.</p></li>
+        <li class="reveal"><span class="timeline__dot">2</span><h3>Pick Your Programme</h3><p>Select M² after Class 10 or PV after Class 12.</p></li>
+        <li class="reveal"><span class="timeline__dot">3</span><h3>Take the Assessment</h3><p>Complete CAT for M², or the previous-result assessment for PV.</p></li>
+        <li class="reveal"><span class="timeline__dot">4</span><h3>Start Classes</h3><p>Complete admission and begin the academic journey.</p></li>
       </ol>
+      <button type="button" class="cat card reveal" aria-expanded="false" aria-controls="catBack">
+        <span class="cat__front"><span class="tile">${ic('target')}</span><span><b>The CAT in 30 seconds</b><small>Cognizant Admission Test for M². <span class="cat__tap">Tap to see the pattern</span></small></span></span>
+        <span class="cat__back" id="catBack">
+          <span class="cat__row"><b class="data">75</b> minutes</span><span class="cat__row"><b class="data">50</b> objective questions</span>
+          <span class="cat__row cat__row--wide"><b>JEE (MPC)</b> Chemistry 15 · Physics 15 · Mathematics 20</span>
+          <span class="cat__row cat__row--wide"><b>NEET (BPC)</b> Chemistry 15 · Physics 15 · Biology 15 · Simple Mathematics 5</span>
+          <span class="cat__row cat__row--wide"><b>Marking</b> +4 correct · −1 incorrect · 0 not attempted</span>
+        </span>
+      </button>
       <div class="center"><a class="btn btn--cta btn--lg" href="#enquire">Start Your Admission Journey ${ic('arrow')}</a></div>
     </section>
 
@@ -321,7 +335,7 @@ function html() {
     <section class="section wrap" id="fees" data-jump="Pricing and Admissions" aria-labelledby="fee-h">
       <div class="head">
         <p class="eyebrow">Pricing and Admissions</p>
-        <h2 id="fee-h">Programme fees, explained personally.</h2>
+        <h2 id="fee-h">Talk to Us About Fees, One to One.</h2>
         <p class="sub">Fees depend on the programme and stream. Our admissions team will share the current fee details on a call.</p>
       </div>
       <div class="bento bento--three">
@@ -335,10 +349,10 @@ function html() {
     <section class="section wrap wrap--narrow" id="faq" data-jump="FAQ" aria-labelledby="faq-h">
       <div class="head">
         <p class="eyebrow">FAQ</p>
-        <h2 id="faq-h">Frequently asked questions.</h2>
+        <h2 id="faq-h">Got Questions? Tap One.</h2>
       </div>
       <div class="faq">
-        ${FAQ.map(([q, a]) => `<details class="card"><summary>${q}${ic('plus')}</summary><p>${a}</p></details>`).join('')}
+        ${FAQ.map(([q, a]) => `<details class="card"><summary>${q}<span class="faq__tap">Tap to open</span>${ic('plus')}</summary><p>${a}</p></details>`).join('')}
       </div>
     </section>
 
@@ -346,7 +360,7 @@ function html() {
     <section class="section wrap" id="enquire" data-jump="Enquire" aria-labelledby="final-h">
       <div class="final card">
         <div class="final__copy">
-          <h2 id="final-h">Great Ranks Begin with the Right Guidance.</h2>
+          <h2 id="final-h">Your Rank Story Starts Here.</h2>
           <p class="lead">Give your child the academic environment, mentorship, and preparation needed to achieve their IIT-JEE and NEET dreams.</p>
           <ul class="contact">
             <li>${ic('phone')}<span><a href="${TEL1}">80966 51111</a> · <a href="${TEL2}">80966 71111</a></span></li>

@@ -377,11 +377,63 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { width: 0; height: 0; display:
 @media (pointer: coarse) { .jump__menu button { padding: 9px 10px; } .jump__thumb { width: 28px; height: 48px; } .jump__tip { right: 28px; padding: 9px 10px 9px 12px; font-size: 12.5px; } }
 @media (prefers-reduced-motion: reduce) { .jump__menu { animation: none; } }
 
-/* ---------- Hero animation (student climbing to IIT / NEET) + results wall row below ---------- */
-.hero__climb { align-self: center; }
-.hero__climb canvas { display: block; width: 100%; aspect-ratio: 524 / 428; }
-.hero__wall { grid-column: 1 / -1; width: min(100%, 860px); justify-self: center; margin-top: 8px; }
+/* ---------- Hero: animation beside the headline, facts in one row, results wall below ---------- */
+.hero { align-items: stretch; row-gap: 28px; column-gap: 28px; }
+.hero .actions { margin-bottom: 0; }
+.hero__copy { align-self: center; }
+.hero__climb { position: relative; min-height: 300px; }
+.hero__climb canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
+.hero__facts { grid-column: 1 / -1; grid-template-columns: repeat(4, 1fr); }
+.hero__wall { grid-column: 1 / -1; width: min(100%, 860px); justify-self: center; margin-top: 12px; }
+.wall__hint { display: none; }
+.wall__hint--wide { display: inline; }
 @media (max-width: 980px) {
-  .hero__climb { max-width: 520px; width: 100%; justify-self: center; margin-top: -12px; }
+  .hero__climb { min-height: 0; width: 100%; max-width: 520px; justify-self: center; margin-top: -12px; }
+  .hero__climb canvas { position: static; height: auto; aspect-ratio: 512 / 418; }
+  .hero__facts { grid-template-columns: repeat(2, 1fr); }
   .hero__wall { margin-top: 0; }
 }
+@media (max-width: 640px) {
+  .hero__facts { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .hero__facts li { padding: 12px; font-size: 13px; }
+  /* rankers become a sideways swipe row */
+  .wall__grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 30%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 -14px; padding: 0 14px 4px; scroll-padding: 0 14px; }
+  .wall__grid::-webkit-scrollbar { display: none; }
+  .wall__t { scroll-snap-align: start; }
+  .wall__hint { display: inline; color: var(--cyan); font-weight: 600; }
+  .wall__hint--wide { display: none; }
+}
+
+/* ---------- "Which path is yours?" chips ---------- */
+.path { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: -12px 0 28px; }
+.path__q { font-size: 14px; font-weight: 600; color: var(--t2); margin-right: 4px; }
+.path__btn { font: 600 14px var(--sans); color: var(--t1); padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--slate); cursor: pointer; transition: background-color .2s, color .2s, border-color .2s, transform .2s; }
+.path__btn:hover { border-color: var(--cyan); }
+.path__btn[aria-pressed="true"] { background: var(--cyan); color: var(--on-accent); border-color: var(--cyan); }
+.prog { transition: opacity .3s, transform .3s, box-shadow .3s, border-color .3s; }
+.prog.is-dim { opacity: .45; }
+.prog.is-picked { border-color: rgba(var(--accent-rgb), .7); box-shadow: 0 0 0 1px rgba(var(--accent-rgb), .3), 0 24px 50px -24px rgba(var(--accent-rgb), .55); transform: translateY(-4px); }
+
+/* ---------- CAT in 30 seconds (tap to reveal) ---------- */
+.cat { display: grid; gap: 16px; width: min(100%, 720px); margin: 40px auto 0; padding: 20px 22px; text-align: left; font: inherit; color: var(--t1); cursor: pointer; border: 1px solid var(--line); }
+.cat:hover, .cat:focus-visible { border-color: rgba(var(--accent-rgb), .55); outline: none; }
+.cat__front { display: flex; align-items: center; gap: 14px; }
+.cat__front > span:last-child { display: grid; gap: 2px; }
+.cat__front b { font-size: 17px; }
+.cat__front small { font-size: 13.5px; color: var(--t2); }
+.cat__tap { color: var(--cyan); font-weight: 600; white-space: nowrap; }
+.cat__front::after { content: '+'; margin-left: auto; font-size: 22px; line-height: 1; color: var(--cyan); transition: transform .3s; }
+.cat[aria-expanded="true"] .cat__front::after { transform: rotate(45deg); }
+.cat[aria-expanded="true"] .cat__tap { display: none; }
+.cat__back { display: none; grid-template-columns: 1fr 1fr; gap: 8px; }
+.cat[aria-expanded="true"] .cat__back { display: grid; animation: cat-in .3s ease-out; }
+@keyframes cat-in { from { opacity: 0; transform: translateY(-6px); } }
+.cat__row { padding: 10px 12px; border-radius: 12px; background: rgba(var(--bg-rgb), .55); border: 1px solid var(--line); font-size: 14px; color: var(--t2); }
+.cat__row b { color: var(--t1); margin-right: 6px; }
+.cat__row .data { font-size: 20px; color: var(--cyan); }
+.cat__row--wide { grid-column: 1 / -1; }
+
+/* ---------- Tap hints (touch screens only) ---------- */
+.faq__tap { display: none; margin-left: auto; margin-right: 10px; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--cyan); white-space: nowrap; }
+@media (pointer: coarse) { .faq__tap { display: inline; } details[open] .faq__tap { display: none; } }
+@media (max-width: 640px) { .faq__tap { display: none !important; } }
