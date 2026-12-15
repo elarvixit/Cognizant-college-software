@@ -125,7 +125,7 @@ function html() {
         <p class="lead">IITians and NITians at the board. A test every day. A mentor who knows your name. No need to leave Anantapur for any of it.</p>
         <div class="actions">
           <a class="btn btn--cta btn--lg" href="#enquire">Start Your Admission ${ic('arrow')}</a>
-          <a class="btn btn--ghost btn--lg" href="#results">Meet the Rankers</a>
+          <a class="btn btn--ghost btn--lg" href="#results">Meet Our Rankers</a>
         </div>
       </div>
       <div class="hero__visual hero__climb">
@@ -141,7 +141,7 @@ function html() {
         <a class="wall card" href="#results" aria-label="JEE Advanced 2026 results: ${ACHIEVERS_2026.length} students from Anantapur. See results">
           <div class="wall__head">
             <p class="wall__kicker">JEE Advanced 2026</p>
-            <p class="wall__title">${ACHIEVERS_2026.length} Rankers. One Hometown.</p>
+            <p class="wall__title">${ACHIEVERS_2026.length} Rankers. All from Cognizant.</p>
             <p class="wall__sub">All from Anantapur · all categories<span class="wall__hint"> · Swipe to see every rank →</span><span class="wall__hint wall__hint--wide"> · See every rank</span></p>
           </div>
           <ol class="wall__grid">
@@ -150,7 +150,7 @@ function html() {
               <b class="data">${a.rank}</b><span>${esc(a.name)}</span>
             </li>`).join('')}
           </ol>
-          <p class="wall__foot"><span><b class="data">${ACHIEVERS_2026.length}</b> students</span><span><b class="data">${under1000}</b> inside the top 1,000</span><span class="wall__go">See every rank ${ic('arrow')}</span></p>
+          <p class="wall__foot"><span><b class="data">${ACHIEVERS_2026.length}</b> students</span><span><b class="data">${under1000}</b> Inside the top 1000</span><span class="wall__go">See every rank ${ic('arrow')}</span></p>
         </a>
       </div>
     </section>
@@ -170,8 +170,8 @@ function html() {
           <h3>${esc(dotName(a.name))}</h3>
         </article>`).join('')}
         <article class="card stat reveal">
-          <div><p class="stat__num data">${ACHIEVERS_2026.length}</p><p>names on our JEE Advanced 2026 results</p></div>
-          <div><p class="stat__num data">${under1000}</p><p>ranks inside the top 1,000</p></div>
+          <div><p class="stat__num data">${ACHIEVERS_2026.length}</p><p>Names on our JEE Advanced 2026 results</p></div>
+          <div><p class="stat__num data">${under1000}</p><p>Inside the top 1000</p></div>
         </article>
       </div>
       <p class="note">Ranks as printed on our JEE Advanced 2026 results poster, all categories included. <a href="results.html">Meet all ${ACHIEVERS_2026.length} achievers ${ic('arrow')}</a></p>
