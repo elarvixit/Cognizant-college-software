@@ -55,7 +55,10 @@
       var o = document.createElement('button');
       o.type = 'button'; o.className = 'sh-theme__opt'; o.setAttribute('role', 'radio'); o.dataset.id = t.id;
       o.innerHTML = '<span class="sh-sw" aria-hidden="true">' + t.c.map(function (x) { return '<i style="background:' + x + '"></i>'; }).join('') + '</span><span>' + t.name + '<small>' + t.note + '</small></span>';
-      o.addEventListener('click', function () { apply(t.id); });
+      o.addEventListener('click', function () {
+        apply(t.id);
+        setTimeout(function () { setTheme(false); tBtn.focus({ preventScroll: true }); }, 180); // close once picked
+      });
       tPanel.appendChild(o);
     });
     $$('.sh-theme__opt').forEach(function (o) { o.setAttribute('aria-checked', String(o.dataset.id === current())); });
