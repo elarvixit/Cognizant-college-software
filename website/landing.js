@@ -96,8 +96,8 @@
    Skipped when the visitor asked their device for reduced motion, or the link has a #section. */
 (function () {
   if (location.hash || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const SPEED = window.innerWidth < 700 ? 38 : 48; // pixels per second
-  const DELAY = 1600;                               // let the hero be seen first
+  const SPEED = window.innerWidth < 700 ? 110 : 140; // pixels per second
+  const DELAY = 1200;                                 // let the hero be seen first
   const root = document.documentElement;
   const STOP_ON = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
   let running = false, pos = 0, last = 0, raf = 0, timer = 0;
