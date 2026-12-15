@@ -78,7 +78,9 @@
       if (c >= 9 && c < 25) hop = -9 * S * Math.sin(Math.PI * ((c - 9) % 8) / 8);
     }
     const lift = (p) => ({ x: p.x, y: p.y + hop });
-    return { feet: feet.map(lift), hip: lift(hip), th, ang, arms: { aFar, aNear, bFar, bNear }, smile, alpha: clamp(alpha), c, hop };
+    const q = c < 0 && f >= T_IN ? clamp((f - T_IN) / 5) * clamp((T_IN + SW * NSW - f) / 5) : 0;
+    const crown = c >= 0 ? clamp(c / 7) : 0;
+    return { feet: feet.map(lift), hip: lift(hip), th, ang, arms: { aFar, aNear, bFar, bNear }, smile, alpha: clamp(alpha), c, hop, q, crown, f };
   }
 
   // ---------- student (drawing units) ----------
@@ -141,7 +143,7 @@
     c.fillStyle = '#E2A23B'; c.fillRect(8, -3.8, 3.2, 3.8);
     c.restore();
   }
-  function head(c, N, th, smile) {
+  function head(c, N, th, smile, q, crown, f) {
     const cx = N.x + Math.sin(th) * 13 + 1.5, cy = N.y - Math.cos(th) * 13 - 2;
     c.lineCap = 'round'; seg(c, N, { x: cx - 1, y: cy + 6 }, 7.5, SK.shade);
     c.save(); c.translate(cx, cy); c.rotate(th * 0.5 - smile * 0.12); c.scale(0.9, 0.9);
@@ -162,6 +164,33 @@
     c.strokeStyle = '#1B1410'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(3.8, -4.2); c.lineTo(9.2, -4.9); c.stroke();
     c.fillStyle = 'rgba(200,90,70,.16)'; c.beginPath(); c.arc(4.5, 3.5, 3, 0, 7); c.fill();
     c.strokeStyle = '#6E3322'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(5.5, 6.6); c.quadraticCurveTo(8, 8 + smile * 2.2, 10.2, 6.2); c.stroke();
+    if (q > 0) thinking(c, q, f);
+    if (crown > 0) crownOn(c, crown);
+    c.restore();
+  }
+  // a thought bubble with a question mark, floating above the head while climbing
+  function thinking(c, q, f) {
+    const bob = Math.sin(f * 0.35) * 1.6, fill = css(T.dark ? mix(T.slate, [255, 255, 255], .18) : [255, 255, 255]);
+    c.save(); c.globalAlpha *= q; c.rotate(-0.08);
+    c.fillStyle = fill; c.strokeStyle = css(T.acc, .45); c.lineWidth = 1;
+    c.beginPath(); c.arc(9, -18, 1.7, 0, 7); c.fill(); c.stroke();
+    c.beginPath(); c.arc(12.5, -23.5, 2.6, 0, 7); c.fill(); c.stroke();
+    c.beginPath(); c.arc(18, -35 + bob, 10, 0, 7); c.fill(); c.stroke();
+    c.fillStyle = css(T.acc); c.font = '800 15px Inter, system-ui, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText('?', 18, -34.5 + bob); c.textAlign = 'left'; c.textBaseline = 'alphabetic';
+    c.restore();
+  }
+  // a gold crown that drops onto the head at the goal
+  function crownOn(c, p) {
+    const e = 1 - Math.pow(1 - p, 3), drop = (1 - e) * -28;
+    c.save(); c.globalAlpha *= Math.min(1, p * 2); c.translate(1, -12.8 + drop); c.rotate(-0.12);
+    const gr = c.createLinearGradient(0, -13, 0, 2); gr.addColorStop(0, '#FFE9A6'); gr.addColorStop(.55, '#E2A23B'); gr.addColorStop(1, '#A86A14');
+    c.fillStyle = gr; c.beginPath(); c.moveTo(-10, 0); c.lineTo(-11.5, -10.5); c.lineTo(-5.5, -5); c.lineTo(0, -13); c.lineTo(5.5, -5); c.lineTo(11.5, -10.5); c.lineTo(10, 0); c.closePath(); c.fill();
+    c.strokeStyle = 'rgba(120,70,10,.55)'; c.lineWidth = 0.8; c.stroke();
+    c.fillStyle = '#B57A1C'; c.fillRect(-10, -2.4, 20, 2.8);
+    c.fillStyle = '#C2362B'; c.beginPath(); c.arc(0, -5, 1.8, 0, 7); c.fill();
+    c.fillStyle = '#2F6FB5'; c.beginPath(); c.arc(-6, -1, 1.1, 0, 7); c.arc(6, -1, 1.1, 0, 7); c.fill();
+    c.fillStyle = '#FFF6D8'; [[-11.5, -10.5], [0, -13], [11.5, -10.5]].forEach(([x, y]) => { c.beginPath(); c.arc(x, y, 1.3, 0, 7); c.fill(); });
     c.restore();
   }
   function drawKid(c, ps) {
@@ -171,7 +200,7 @@
     leg(c, hip, feet[0], ang[0], true);
     torso(c, hip, th);
     leg(c, hip, feet[1], ang[1], false);
-    head(c, N, th, smile);
+    head(c, N, th, smile, ps.q, ps.crown, ps.f);
     arm(c, { x: Sh.x + 1, y: Sh.y + 1 }, arms.aNear, arms.bNear, false);
   }
 
