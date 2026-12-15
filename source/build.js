@@ -12,6 +12,9 @@ for (const p of pages) {
   console.log('built', p.file);
 }
 
-// Aurora / bento landing page (standalone design, own CSS and JS)
-fs.writeFileSync(path.join(OUT, 'landing.html'), require('./src/landing').html());
-console.log('built landing.html');
+// Aurora / bento landing page (standalone design, own CSS and JS) is the homepage.
+// The previous homepage design is kept on the old-design branch.
+const landing = require('./src/landing').html();
+fs.writeFileSync(path.join(OUT, 'index.html'), landing);
+fs.writeFileSync(path.join(OUT, 'landing.html'), landing);
+console.log('built index.html and landing.html (new design)');

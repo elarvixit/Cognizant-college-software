@@ -75,7 +75,7 @@
       program_slug: val('program_slug'),
       class_year: val('class_year'),
       message: null,
-      source_page: location.pathname.split('/').pop() || 'landing.html',
+      source_page: location.pathname.split('/').pop() || 'index.html',
     };
     btn.disabled = true;
     say('info', 'Sending…');
