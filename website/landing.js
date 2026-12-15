@@ -5,13 +5,6 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 
-  /* Mobile menu */
-  const menuBtn = $('.nav__menu'), sheet = $('#sheet');
-  const setMenu = (open) => { sheet.hidden = !open; menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); };
-  menuBtn.addEventListener('click', () => setMenu(sheet.hidden));
-  $$('a', sheet).forEach((a) => a.addEventListener('click', () => setMenu(false)));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
-
   /* Entrance animations */
   const items = $$('.reveal');
   if ('IntersectionObserver' in window) {
@@ -31,7 +24,7 @@
   }, { passive: true });
 
   /* Active nav link while scrolling */
-  const links = $$('.nav__links a[href^="#"]');
+  const links = $$('.sh-links a[href^="#"]');
   const sections = links.map((a) => $(a.getAttribute('href'))).filter(Boolean);
   if ('IntersectionObserver' in window && sections.length) {
     const spy = new IntersectionObserver((es) => es.forEach((e) => {
@@ -98,40 +91,38 @@
   });
 })();
 
-/* Colour system switcher (remembered on this device) */
+/* Auto-scroll: when the homepage opens at the top, it glides slowly down the page.
+   Any touch, wheel, key, click or manual scroll hands control back to the visitor at once.
+   Skipped when the visitor asked their device for reduced motion, or the link has a #section. */
 (function () {
-  const THEMES = [
-    { id: '', name: 'Midnight Cyan', note: 'The original brief', c: ['#080B14', '#171F30', '#35D6E8'], meta: '#080B14' },
-    { id: 'amethyst', name: 'Royal Amethyst & Gold', note: 'Deep violet, plum, gold', c: ['#0E0B1F', '#221B3D', '#F5B942'], meta: '#0E0B1F' },
-    { id: 'oxblood', name: 'Oxblood & Champagne', note: 'Wine, mahogany, champagne', c: ['#14090C', '#2B161C', '#F0C08E'], meta: '#14090C' },
-    { id: 'ivory', name: 'Ivory & Ember', note: 'Light: ivory, sand, logo orange', c: ['#F7F2E8', '#EADFCB', '#A3340A'], meta: '#F7F2E8' },
-  ];
+  if (location.hash || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const SPEED = window.innerWidth < 700 ? 38 : 48; // pixels per second
+  const DELAY = 1600;                               // let the hero be seen first
   const root = document.documentElement;
-  const panel = document.getElementById('themerPanel');
-  const btn = document.querySelector('.themer__btn');
-  if (!panel || !btn) return;
-  const sw = (c) => `<span class="sw" aria-hidden="true">${c.map((x) => `<i style="background:${x}"></i>`).join('')}</span>`;
-  const current = () => root.dataset.theme || '';
-  const apply = (id) => {
-    if (id) root.dataset.theme = id; else delete root.dataset.theme;
-    try { if (id) localStorage.setItem('cg-lp-theme', id); else localStorage.removeItem('cg-lp-theme'); } catch (_) {}
-    const t = THEMES.find((x) => x.id === id) || THEMES[0];
-    document.querySelector('meta[name="theme-color"]').setAttribute('content', t.meta);
-    const logo = document.getElementById('brandLogo');
-    if (logo) logo.src = 'images/' + ({ amethyst: 'logo-amethyst', oxblood: 'logo-oxblood', ivory: 'logo-clear' }[id] || 'logo-cyan') + '.png';
-    btn.querySelectorAll('.sw i').forEach((el, i) => { el.style.background = t.c[i]; });
-    panel.querySelectorAll('.themer__opt').forEach((o) => o.setAttribute('aria-checked', String(o.dataset.id === id)));
+  const STOP_ON = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+  let running = false, pos = 0, last = 0, raf = 0, timer = 0;
+  const cleanup = () => STOP_ON.forEach((ev) => window.removeEventListener(ev, stop, { capture: true }));
+  function stop() {
+    clearTimeout(timer);
+    if (running) { running = false; cancelAnimationFrame(raf); root.style.scrollBehavior = ''; }
+    cleanup();
+  }
+  STOP_ON.forEach((ev) => window.addEventListener(ev, stop, { capture: true, passive: true }));
+  const step = (now) => {
+    if (!running) return;
+    if (Math.abs(window.scrollY - Math.round(pos)) > 4) { stop(); return; } // scrolled by hand (e.g. scrollbar)
+    const dt = Math.min(now - last, 50); last = now;
+    const max = root.scrollHeight - window.innerHeight;
+    pos = Math.min(pos + SPEED * dt / 1000, max);
+    window.scrollTo(0, pos);
+    if (pos >= max) { stop(); return; }
+    raf = requestAnimationFrame(step);
   };
-  THEMES.forEach((t) => {
-    const o = document.createElement('button');
-    o.type = 'button'; o.className = 'themer__opt'; o.setAttribute('role', 'radio'); o.dataset.id = t.id;
-    o.innerHTML = `${sw(t.c)}<span>${t.name}<small>${t.note}</small></span>`;
-    o.addEventListener('click', () => apply(t.id));
-    panel.appendChild(o);
-  });
-  const open = (v) => { panel.hidden = !v; btn.setAttribute('aria-expanded', String(v)); };
-  btn.addEventListener('click', () => open(panel.hidden));
-  document.addEventListener('click', (e) => { if (!e.target.closest('.themer')) open(false); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') open(false); });
-  apply(current());
+  const start = () => {
+    if (window.scrollY > 40) { stop(); return; } // the visitor already moved
+    running = true; pos = window.scrollY; root.style.scrollBehavior = 'auto';
+    last = performance.now(); raf = requestAnimationFrame(step);
+  };
+  const begin = () => { timer = setTimeout(start, DELAY); };
+  if (document.readyState === 'complete') begin(); else window.addEventListener('load', begin, { once: true });
 })();

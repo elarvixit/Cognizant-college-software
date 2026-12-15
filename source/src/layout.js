@@ -1,4 +1,6 @@
-// Shared page shell: <head>, header, footer, mobile action bar, icon sprite.
+// Inner-page template: <head>, icon sprite, page hero and CTA band. The header, theme button,
+// footer and mobile dock come from shell.js, shared with the homepage.
+const shell = require('./shell');
 const PHONE1 = '+918096651111';
 const PHONE2 = '+918096671111';
 const MAPS = 'https://www.google.com/maps/search/?api=1&amp;query=Ramnagar+80+Feet+Road+Ayyappa+Swamy+Temple+Anantapur';
@@ -7,31 +9,6 @@ const RESULTS = 'images/results-jee-advanced-2026.jpg';        // full size, use
 const RESULTS_SM = 'images/results-jee-advanced-2026-720.jpg'; // lighter copy for cards
 
 const icon = (name, cls = '') => `<svg class="ico${cls ? ' ' + cls : ''}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
-
-const NAV = [
-  { key: 'home', label: 'Home', href: 'index.html' },
-  { key: 'about', label: 'About Cognizant', href: 'about.html', sub: [
-    ['about', 'About us', 'about.html'],
-    ['mission', 'Mission and Vision', 'mission-vision.html'],
-    ['chairman', 'Chairman Message', 'chairman-message.html'],
-    ['updates', 'Updates', 'updates.html'],
-    ['career', 'Career', 'career.html'],
-  ] },
-  { key: 'programs', label: 'Programs', href: 'programs.html', sub: [
-    ['metamorph', 'M² (Meta Morph)', 'meta-morph.html'],
-    ['eagleeye', 'E² (Eagle Eye)', 'eagle-eye.html'],
-    ['pv', 'PV (Pyrric Victors)', 'pyrric-victors.html'],
-  ] },
-  { key: 'why', label: 'Why Cognizant', href: 'why-cognizant.html', sub: [
-    ['quality', 'The Quality', 'the-quality.html'],
-    ['winning', 'Winning Process', 'winning-process.html'],
-    ['system', 'Cognizant System', 'cognizant-system.html'],
-    ['campus', 'Campus Life', 'campus-life.html'],
-  ] },
-  { key: 'gurus', label: 'Our Gurus', href: 'gurus.html' },
-  { key: 'results', label: 'Results', href: 'results.html' },
-  { key: 'admissions', label: 'Admissions', href: 'admissions.html' },
-];
 
 const SPRITE = `<svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></symbol>
@@ -67,22 +44,6 @@ const SPRITE = `<svg width="0" height="0" style="position:absolute" aria-hidden=
     <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
     <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></symbol>
   </svg>`;
-
-function navHtml(active) {
-  const items = NAV.map((n) => {
-    const isActive = n.key === active || (n.sub && n.sub.some(([k]) => k === active));
-    const cur = (k) => (k === active ? ' aria-current="page" class="is-active"' : '');
-    if (!n.sub) return `<li><a href="${n.href}"${n.key === active ? ' aria-current="page" class="is-active"' : ''}>${n.label}</a></li>`;
-    return `<li class="has-sub">
-            <a href="${n.href}"${isActive ? ' class="is-active"' : ''}>${n.label}</a>
-            <button class="sub-toggle" aria-expanded="false" aria-label="Open ${n.label} submenu">${icon('chev')}</button>
-            <ul class="sub">
-              ${n.sub.map(([k, l, h]) => `<li><a href="${h}"${cur(k)}>${l}</a></li>`).join('\n              ')}
-            </ul>
-          </li>`;
-  }).join('\n          ');
-  return items;
-}
 
 /** Compact hero used at the top of every inner page. */
 function pageHero({ eyebrow, title, lead, crumbs = [] }) {
@@ -129,109 +90,30 @@ function layout({ title, description, active, body, modal = false }) {
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>${fullTitle}</title>
   <meta name="description" content="${description}" />
-  <meta name="theme-color" content="#0b1530" />
   <link rel="icon" href="images/favicon-32.jpg" sizes="32x32" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  ${shell.headScript()}
+  <link rel="stylesheet" href="shell.css" />
   <link rel="stylesheet" href="styles.css" />
-  <script>try{var c=localStorage.getItem('cg-palette-css'),p=localStorage.getItem('cg-palette');if(c&&p&&p!=='default'){var t=document.createElement('style');t.id='paletteVars';t.textContent=c;document.head.appendChild(t)}}catch(e){}</script>
 </head>
 <body>
   <!-- Generated by build.js from src/ – edit the files in src/, not this file. -->
-  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+  <a class="sh-skip" href="#main">Skip to content</a>
   ${SPRITE}
 
-  <div class="topbar">
-    <div class="container topbar__inner">
-      <a href="tel:${PHONE1}" class="topbar__item">${icon('phone')}+91 80966 51111, 80966 71111</a>
-      <span class="topbar__item">${icon('pin')}Ramnagar 80 Feet Road, Near Ayyappaswamy Temple, Anantapur</span>
-    </div>
-  </div>
-
-  <header class="header" id="header">
-    <div class="container header__inner">
-      <a href="index.html" class="brand" aria-label="Cognizant home">
-        <img src="${LOGO}" alt="Cognizant – Institute for NEET and JEE" width="189" height="56" />
-      </a>
-
-      <nav class="nav" id="nav" aria-label="Main">
-        <ul class="nav__list">
-          ${navHtml(active)}
-        </ul>
-        <div class="nav__mobile-cta">
-          <a href="tel:${PHONE1}" class="btn btn--primary btn--block">${icon('phone')}Call 80966 51111</a>
-          <a href="tel:${PHONE2}" class="btn btn--ghost btn--block">Call 80966 71111</a>
-        </div>
-      </nav>
-
-      <div class="header__actions">
-        <div class="theme">
-          <button class="theme__btn" id="themeBtn" type="button" aria-label="Colour palette" aria-expanded="false" aria-controls="themePanel"><span class="theme__dot" aria-hidden="true"></span></button>
-          <div class="theme__panel" id="themePanel" role="dialog" aria-label="Choose a colour palette" hidden></div>
-        </div>
-        <a href="contact.html#enquire" class="btn btn--primary btn--sm header__cta">Enquire</a>
-        <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
-          ${icon('menu', 'ico--lg')}
-        </button>
-      </div>
-    </div>
-  </header>
-  <div class="scrim" id="scrim" hidden></div>
+  ${shell.header({ nav: shell.NAV, active })}
 
   <main id="main">
 ${body}
   </main>
 
-  <footer class="footer">
-    <div class="container footer__grid">
-      <div class="footer__brand">
-        <img src="${LOGO}" alt="Cognizant" width="170" height="50" />
-        <p>Cognizant was founded in 2022 by Mr. S V Ratnakar Prasad, an acclaimed IIT Mathematics Professor.</p>
-      </div>
-      <div>
-        <h4>Programs</h4>
-        <ul>
-          <li><a href="meta-morph.html">Meta Morph</a></li>
-          <li><a href="eagle-eye.html">Eagle Eye</a></li>
-          <li><a href="pyrric-victors.html">Pyrric Victors</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Useful links</h4>
-        <ul>
-          <li><a href="results.html">Results</a></li>
-          <li><a href="admissions.html">Admissions</a></li>
-          <li><a href="campus-life.html">Campus Life</a></li>
-          <li><a href="gurus.html">Our Gurus</a></li>
-          <li><a href="updates.html">Updates</a></li>
-          <li><a href="career.html">Careers</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Reach us</h4>
-        <ul>
-          <li>Ramnagar 80 Feet Road, Opp. to Ayyappa Swamy Temple, Anantapur</li>
-          <li><a href="tel:${PHONE1}">80966 51111</a>, <a href="tel:${PHONE2}">80966 71111</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="container footer__bottom">
-      <p>© <span id="year">2026</span> Cognizant. All rights reserved.</p>
-      <nav aria-label="Footer">
-        <a href="about.html">About us</a>
-        <a href="chairman-message.html">Chairman Message</a>
-        <a href="contact.html">Contact us</a>
-      </nav>
-    </div>
-  </footer>
+  ${shell.footer()}
 
-  <div class="actionbar" role="navigation" aria-label="Quick actions">
-    <a href="index.html"${active === 'home' ? ' aria-current="page"' : ''}>${icon('home')}Home</a>
-    <a href="programs.html"${['programs', 'metamorph', 'eagleeye', 'pv'].includes(active) ? ' aria-current="page"' : ''}>${icon('layers')}Programs</a>
-    <a href="contact.html#enquire" class="actionbar__main"${active === 'contact' ? ' aria-current="page"' : ''}>${icon('mail')}Enquire</a>
-  </div>
+  ${shell.dock()}
 ${modal ? `
   <dialog class="modal" id="resultsModal" aria-label="JEE Advanced 2026 results">
     <button class="modal__close" id="closeModal" aria-label="Close">${icon('close', 'ico--lg')}</button>
@@ -239,6 +121,7 @@ ${modal ? `
   </dialog>
 ` : ''}
   <script src="config.js" defer></script>
+  <script src="shell.js" defer></script>
   <script src="script.js" defer></script>
 </body>
 </html>

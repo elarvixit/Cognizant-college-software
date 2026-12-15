@@ -4,6 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 const { ACHIEVERS_2026 } = require('./content');
+const shell = require('./shell');
 
 const IMG = path.join(__dirname, '..', '..', 'website', 'images');
 const HAS_CHAIRMAN_PHOTO = fs.existsSync(path.join(IMG, 'chairman.jpg'));
@@ -37,10 +38,8 @@ const under1000 = ACHIEVERS_2026.filter((a) => a.rank < 1000).length;
 // "G Sushal" -> "G. Sushal", as written in the brief
 const dotName = (n) => n.replace(/^((?:[A-Z] )+)/, (m) => m.trim().split(' ').map((x) => x + '.').join(' ') + ' ');
 
-const NAV = [
-  ['Home', '#top'], ['About Cognizant', 'about.html'], ['Programmes', '#programmes'], ['Why Cognizant', '#why'],
-  ['Our Gurus', '#gurus'], ['Results', '#results'], ['Admissions', '#admissions'],
-];
+const ONPAGE = { home: '#top', programs: '#programmes', why: '#why', gurus: '#gurus', results: '#results', admissions: '#admissions' };
+const NAV = shell.NAV.map((n) => (ONPAGE[n.key] ? { ...n, href: ONPAGE[n.key] } : n));
 
 const WHY = [
   ['users', 'IITian and NITian Faculty', 'The only institution in this region with IITians and NITians as full-time faculty: experienced educators with strong academic credentials.', 'wide'],
@@ -97,13 +96,13 @@ function html() {
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Cognizant – Institute for NEET and JEE, Anantapur</title>
   <meta name="description" content="Cognizant – Institute for NEET and JEE, Anantapur. JEE Advanced 2026 rank 201 and more, all from Anantapur. Founded by IIT Mathematics Professor S V Ratnakar Prasad." />
-  <meta name="theme-color" content="#080B14" />
   <link rel="icon" href="images/favicon-32.jpg" sizes="32x32" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script>document.documentElement.classList.add('js');try{var q=new URLSearchParams(location.search).get('theme');if(q!==null)localStorage.setItem('cg-lp-theme',q);var t=localStorage.getItem('cg-lp-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  ${shell.headScript()}
+  <link rel="stylesheet" href="shell.css" />
   <link rel="stylesheet" href="landing.css" />
   <script type="application/ld+json">${JSON.stringify({
     '@context': 'https://schema.org', '@type': 'EducationalOrganization', name: 'Cognizant – Institute for NEET and JEE',
@@ -113,24 +112,9 @@ function html() {
 </head>
 <body id="top">
   <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="sh-skip" href="#main">Skip to content</a>
 
-  <header class="nav" id="nav">
-    <div class="wrap nav__in">
-      <a class="brand" href="#top" aria-label="Cognizant – Institute for NEET and JEE, home">
-        <img id="brandLogo" src="images/logo-cyan.png" alt="Cognizant – Institute for NEET and JEE" width="1200" height="408" /><script>(function(){var m={amethyst:"logo-amethyst",oxblood:"logo-oxblood",ivory:"logo-clear"},t=document.documentElement.dataset.theme;if(m[t])document.getElementById("brandLogo").src="images/"+m[t]+".png"})()</script>
-      </a>
-      <nav class="nav__links" aria-label="Main">
-        ${NAV.map(([t, h]) => `<a href="${h}">${t}</a>`).join('')}
-      </nav>
-      <a class="btn btn--cta nav__cta" href="#enquire">Enquire Now</a>
-      <button class="nav__menu" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Open menu">${ic('menu')}</button>
-    </div>
-    <div class="sheet" id="sheet" hidden>
-      ${NAV.map(([t, h]) => `<a href="${h}">${t}</a>`).join('')}
-      <a class="btn btn--cta" href="#enquire">Enquire Now</a>
-    </div>
-  </header>
+  ${shell.header({ nav: NAV, active: 'home', home: '#top', enquire: '#enquire' })}
 
   <main id="main">
     <!-- 1. Hero -->
@@ -383,24 +367,12 @@ function html() {
     </section>
   </main>
 
-  <footer class="foot wrap">
-    <p>© 2026 Cognizant – Institute for NEET and JEE, Anantapur.</p>
-    <nav aria-label="Footer"><a href="about.html">About</a><a href="programs.html">Programmes</a><a href="results.html">Results</a><a href="contact.html">Contact</a></nav>
-  </footer>
+  ${shell.footer()}
 
-  <div class="dock" aria-label="Quick actions">
-    <a class="btn btn--ghost" href="${TEL1}">${ic('phone')}Call</a>
-    <a class="btn btn--cta" href="#enquire">Enquire Now</a>
-  </div>
-
-  <div class="themer">
-    <div class="themer__panel" id="themerPanel" role="radiogroup" aria-label="Colour system" hidden>
-      <p>Colour systems · 60% base, 30% surface, 10% accent</p>
-    </div>
-    <button class="themer__btn" type="button" aria-expanded="false" aria-controls="themerPanel"><span class="sw" aria-hidden="true"><i></i><i></i><i></i></span><b>Theme</b></button>
-  </div>
+  ${shell.dock('#enquire')}
 
   <script src="config.js"></script>
+  <script src="shell.js" defer></script>
   <script src="landing.js" defer></script>
 </body>
 </html>
