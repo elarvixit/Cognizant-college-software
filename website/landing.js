@@ -127,24 +127,25 @@
   if (document.readyState === 'complete') begin(); else window.addEventListener('load', begin, { once: true });
 })();
 
-/* Section jump (phones and desktop): a slim handle shows at the right edge while scrolling and
-   for a moment after. Tap or click it for a small menu of the homepage sections, right beside
-   it; drag it to scroll like a scrollbar. */
+/* Section jump (phones and desktop). The slim handle at the right edge is the page's only
+   scrollbar: drag it to scroll. While scrolling, a chip beside it names the current section;
+   tap the chip (or the handle) for a small menu of all sections and tap one to go there. */
 (function () {
   const sections = Array.from(document.querySelectorAll('section[data-jump]'));
   if (!sections.length) return;
+  const root = document.documentElement;
   const nav = document.getElementById('shNav');
   const navH = () => (nav ? nav.getBoundingClientRect().height : 70);
   const dockH = () => { const d = document.querySelector('.sh-dock'); return d && getComputedStyle(d).display !== 'none' ? d.getBoundingClientRect().height : 0; };
 
   const box = document.createElement('div');
   box.className = 'jump';
-  box.innerHTML = '<button type="button" class="jump__thumb" aria-expanded="false" aria-controls="jumpMenu" aria-label="Jump to a section"><i aria-hidden="true"></i></button>'
-    + '<span class="jump__tip" aria-hidden="true"></span>'
+  box.innerHTML = '<button type="button" class="jump__thumb" aria-label="Page scrollbar: drag to scroll, tap for sections"><i aria-hidden="true"></i></button>'
+    + '<button type="button" class="jump__tip" aria-expanded="false" aria-controls="jumpMenu"><span class="jump__name"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 10 4 4 4-4"/></svg></button>'
     + '<nav class="jump__menu" id="jumpMenu" aria-label="Homepage sections" hidden>'
     + sections.map((s, i) => `<button type="button" data-i="${i}">${s.dataset.jump}</button>`).join('') + '</nav>';
   document.body.appendChild(box);
-  const thumb = box.querySelector('.jump__thumb'), tip = box.querySelector('.jump__tip'), menu = box.querySelector('.jump__menu');
+  const thumb = box.querySelector('.jump__thumb'), tip = box.querySelector('.jump__tip'), name = box.querySelector('.jump__name'), menu = box.querySelector('.jump__menu');
   const items = Array.from(menu.querySelectorAll('button'));
 
   const currentIndex = () => {
@@ -155,31 +156,34 @@
   const range = () => { const top = navH() + 6, bottom = window.innerHeight - dockH() - thumb.offsetHeight - 8; return [top, Math.max(top, bottom)]; };
   let thumbY = 0;
   const place = () => {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    const p = max > 0 ? Math.min(1, window.pageYOffset / max) : 0;
+    const max = root.scrollHeight - window.innerHeight;
+    const p = max > 0 ? Math.min(1, Math.max(0, window.pageYOffset / max)) : 0;
     const [a, b] = range();
     thumbY = a + (b - a) * p;
     thumb.style.transform = `translateY(${thumbY}px)`;
     tip.style.transform = `translateY(${thumbY + thumb.offsetHeight / 2}px) translateY(-50%)`;
     const k = currentIndex();
-    tip.textContent = sections[k].dataset.jump;
-    items.forEach((it, i) => it.classList.toggle('is-on', i === k));
+    name.textContent = sections[k].dataset.jump;
+    tip.setAttribute('aria-label', `Current section: ${sections[k].dataset.jump}. Show all sections`);
+    items.forEach((it, i) => { it.classList.toggle('is-on', i === k); if (i === k) it.setAttribute('aria-current', 'true'); else it.removeAttribute('aria-current'); });
   };
   const placeMenu = () => {
-    // open beside the handle, kept inside the screen
     const h = menu.offsetHeight, top = navH() + 8, bottom = window.innerHeight - dockH() - 8;
     let y = thumbY + thumb.offsetHeight / 2 - h / 2;
     y = Math.max(top, Math.min(y, bottom - h));
     menu.style.top = `${y}px`;
   };
+
+  // the section chip shows while scrolling and for a moment after
   let hideT = 0;
   const show = () => {
-    box.classList.add('is-on'); place();
+    place();
+    box.classList.add('is-on');
     clearTimeout(hideT);
-    hideT = setTimeout(() => { if (menu.hidden && !dragging) box.classList.remove('is-on'); }, 1800);
+    hideT = setTimeout(() => { if (menu.hidden && !dragging && !box.matches(':hover')) box.classList.remove('is-on'); }, 2600);
   };
   const setMenu = (open) => {
-    menu.hidden = !open; thumb.setAttribute('aria-expanded', String(open));
+    menu.hidden = !open; tip.setAttribute('aria-expanded', String(open));
     box.classList.toggle('is-open', open);
     if (open) { place(); placeMenu(); (menu.querySelector('.is-on') || items[0]).focus({ preventScroll: true }); } else show();
   };
@@ -189,8 +193,9 @@
     window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
   };
   items.forEach((it) => it.addEventListener('click', () => go(+it.dataset.i)));
+  tip.addEventListener('click', () => setMenu(menu.hidden));
 
-  // Tap / click = menu; drag = scroll the page
+  // handle: tap = menu, drag = scroll
   let dragging = false, moved = false, startY = 0, startScroll = 0;
   thumb.addEventListener('pointerdown', (e) => {
     dragging = true; moved = false; startY = e.clientY; startScroll = window.pageYOffset;
@@ -200,22 +205,25 @@
     if (!dragging) return;
     const dy = e.clientY - startY;
     if (!moved && Math.abs(dy) < 5) return;
-    if (!moved) { moved = true; setMenu(false); box.classList.add('is-drag'); document.documentElement.style.scrollBehavior = 'auto'; }
-    const [a, b] = range(), max = document.documentElement.scrollHeight - window.innerHeight;
+    if (!moved) { moved = true; setMenu(false); box.classList.add('is-drag'); root.style.scrollBehavior = 'auto'; }
+    const [a, b] = range(), max = root.scrollHeight - window.innerHeight;
     window.scrollTo(0, startScroll + dy / Math.max(1, b - a) * max);
   });
   const end = () => {
     if (!dragging) return;
-    dragging = false; box.classList.remove('is-drag'); document.documentElement.style.scrollBehavior = '';
+    dragging = false; box.classList.remove('is-drag'); root.style.scrollBehavior = '';
     if (!moved) setMenu(menu.hidden); else show();
   };
   thumb.addEventListener('pointerup', end);
   thumb.addEventListener('pointercancel', end);
   thumb.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setMenu(menu.hidden); } });
-  thumb.addEventListener('focus', show);
+  box.addEventListener('focusin', show);
+  box.addEventListener('mouseleave', show);
   document.addEventListener('click', (e) => { if (!menu.hidden && !e.target.closest('.jump')) setMenu(false); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); thumb.focus(); } });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); tip.focus(); } });
 
   window.addEventListener('scroll', () => { if (menu.hidden) show(); else setMenu(false); }, { passive: true });
   window.addEventListener('resize', () => { if (!menu.hidden) setMenu(false); place(); });
+  place();
+  window.addEventListener('load', place);
 })();

@@ -335,19 +335,34 @@ article.card:hover, figure.card:hover, .steps > li:hover { transform: translateY
 .wall__t img { clip-path: inset(3px 0 0 0 round 11px); }
 
 
-/* ---------- Section jump: slim handle + small menu beside it (all screen sizes) ---------- */
-.jump__thumb { position: fixed; top: 0; right: 0; z-index: 66; width: 22px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; touch-action: none;
-  display: flex; justify-content: flex-end; align-items: center; padding-right: 4px; opacity: 0; pointer-events: none; transition: opacity .3s; -webkit-tap-highlight-color: transparent; }
-.jump__thumb i { display: block; width: 4px; height: 100%; border-radius: 999px; background: rgba(var(--ink-rgb), .38); transition: width .2s, background-color .2s; }
-.jump.is-on .jump__thumb, .jump.is-open .jump__thumb { opacity: 1; pointer-events: auto; }
+/* ---------- Section jump: the page's only scrollbar, a section chip, and a small menu ---------- */
+/* hide the browser's own scrollbar on the homepage: the slim handle replaces it */
+html { scrollbar-width: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { width: 0; height: 0; display: none; }
+
+.jump__thumb { position: fixed; top: 0; right: 0; z-index: 66; width: 22px; height: 44px; border: 0; background: none; cursor: grab; touch-action: none;
+  display: flex; justify-content: flex-end; align-items: center; padding: 0 4px 0 0; -webkit-tap-highlight-color: transparent; }
+.jump__thumb i { display: block; width: 4px; height: 100%; border-radius: 999px; background: rgba(var(--ink-rgb), .28); transition: width .2s, background-color .2s; }
+.jump.is-on .jump__thumb i { background: rgba(var(--ink-rgb), .45); }
 .jump__thumb:hover i, .jump__thumb:focus-visible i, .jump.is-drag .jump__thumb i, .jump.is-open .jump__thumb i { width: 6px; background: var(--cyan); }
 .jump__thumb:focus-visible { outline: none; }
 .jump.is-drag .jump__thumb { cursor: grabbing; }
-.jump__tip { position: fixed; top: 0; right: 22px; z-index: 66; pointer-events: none; font: 600 12px/1 var(--sans); color: var(--t1); padding: 7px 10px; border-radius: 999px;
-  background: rgba(var(--slate-rgb), .92); border: 1px solid var(--line); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); white-space: nowrap; opacity: 0; transition: opacity .15s; }
-.jump.is-drag .jump__tip { opacity: 1; }
-.jump__menu { position: fixed; right: 20px; z-index: 66; width: 196px; max-height: min(420px, 64vh); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
-  display: grid; gap: 1px; padding: 6px; border-radius: 16px; background: rgba(var(--slate-rgb), .9); border: 1px solid var(--line);
+
+/* current-section chip beside the handle; tap it for the menu */
+.jump__tip { position: fixed; top: 0; right: 22px; z-index: 66; display: inline-flex; align-items: center; gap: 4px; max-width: 200px;
+  font: 600 12px/1 var(--sans); color: var(--t1); padding: 7px 8px 7px 11px; border-radius: 999px; cursor: pointer;
+  background: rgba(var(--slate-rgb), .92); border: 1px solid var(--line); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 24px -14px rgba(0, 0, 0, .45); white-space: nowrap; -webkit-tap-highlight-color: transparent;
+  opacity: 0; pointer-events: none; transition: opacity .2s, border-color .2s; }
+.jump__tip::before { content: ''; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); margin-right: 3px; }
+.jump__name { overflow: hidden; text-overflow: ellipsis; }
+.jump__tip svg { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: .6; }
+.jump.is-on .jump__tip, .jump.is-drag .jump__tip { opacity: 1; pointer-events: auto; }
+.jump.is-open .jump__tip { opacity: 0; pointer-events: none; }
+.jump__tip:hover, .jump__tip:focus-visible { border-color: var(--cyan); outline: none; }
+
+.jump__menu { position: fixed; right: 20px; z-index: 67; width: 196px; max-height: min(420px, 64vh); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
+  display: grid; gap: 1px; padding: 6px; border-radius: 16px; background: rgba(var(--slate-rgb), .92); border: 1px solid var(--line);
   backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2); box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .45);
   transform-origin: right center; animation: jump-in .16s ease-out; }
 .jump__menu::-webkit-scrollbar { display: none; }
@@ -359,5 +374,5 @@ article.card:hover, figure.card:hover, .steps > li:hover { transform: translateY
 .jump__menu button:hover, .jump__menu button:focus-visible { background: rgba(var(--ink-rgb), .06); color: var(--t1); outline: none; }
 .jump__menu button.is-on { color: var(--t1); font-weight: 600; }
 .jump__menu button.is-on::before { background: var(--cyan); transform: scale(1.4); }
+@media (pointer: coarse) { .jump__menu button { padding: 9px 10px; } .jump__thumb { width: 28px; height: 48px; } .jump__tip { right: 28px; padding: 9px 10px 9px 12px; font-size: 12.5px; } }
 @media (prefers-reduced-motion: reduce) { .jump__menu { animation: none; } }
-@media (pointer: coarse) { .jump__menu button { padding: 9px 10px; } .jump__thumb { width: 28px; height: 48px; } }
