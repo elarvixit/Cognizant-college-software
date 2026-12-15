@@ -64,6 +64,40 @@
   }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setMenu(false); setTheme(false); } });
 
+  /* ---- Enquire Now: go straight to the form and put the cursor in "Student name" ----
+     The field is focused inside the tap itself, so phones open the keyboard right away. */
+  function enquiryForm() { return $('#lpForm') || $('#enquiryForm'); }
+  function goToForm(smooth) {
+    var form = enquiryForm();
+    if (!form) return false;
+    var field = (form.elements && form.elements.student_name) || $('input:not([type="hidden"]):not([tabindex="-1"])', form);
+    var nav = $('#shNav');
+    var target = function () { return Math.max(0, form.getBoundingClientRect().top + window.pageYOffset - (nav ? nav.getBoundingClientRect().height : 80) - 12); };
+    if (field) { try { field.focus({ preventScroll: true }); } catch (_) { field.focus(); } }
+    window.scrollTo({ top: target(), behavior: smooth ? 'smooth' : 'auto' });
+    // pictures loading above the form can push it down while scrolling: re-check once settled
+    var touched = false, onTouch = function () { touched = true; };
+    window.addEventListener('touchstart', onTouch, { once: true, passive: true });
+    window.addEventListener('wheel', onTouch, { once: true, passive: true });
+    [900, 1800].forEach(function (ms) {
+      setTimeout(function () { if (!touched && Math.abs(window.pageYOffset - target()) > 8) window.scrollTo({ top: target(), behavior: 'smooth' }); }, ms);
+    });
+    return true;
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || a.hash !== '#enquire' || a.pathname.replace(/\/$/, '/index.html') !== location.pathname.replace(/\/$/, '/index.html')) return;
+    if (!enquiryForm()) return;
+    e.preventDefault();
+    setMenu(false);
+    if (location.hash !== '#enquire') history.pushState(null, '', '#enquire');
+    goToForm(true);
+  });
+  if (location.hash === '#enquire' && enquiryForm()) {
+    var arrive = function () { goToForm(false); };
+    if (document.readyState === 'complete') setTimeout(arrive, 0); else window.addEventListener('load', function () { setTimeout(arrive, 0); }, { once: true });
+  }
+
   /* ---- Android app only: staff sign-in link in the footer ---- */
   if (navigator.userAgent.indexOf('CognizantApp/') !== -1) {
     var fb = $('.sh-foot__bottom nav');

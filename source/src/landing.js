@@ -118,7 +118,7 @@ function html() {
 
   <main id="main">
     <!-- 1. Hero -->
-    <section class="hero wrap">
+    <section class="hero wrap" id="hero" data-jump="Top">
       <div class="hero__copy">
         <p class="eyebrow">Institute for NEET &amp; JEE · Anantapur</p>
         <h1>Your IIT Dream. Your NEET Goal. <em>Your Future Starts in Anantapur.</em></h1>
@@ -153,7 +153,7 @@ function html() {
     </section>
 
     <!-- 2. Results -->
-    <section class="section wrap" id="results" aria-labelledby="results-h">
+    <section class="section wrap" id="results" data-jump="Results" aria-labelledby="results-h">
       <div class="head">
         <p class="eyebrow">JEE Advanced 2026</p>
         <h2 id="results-h">Results that speak from Anantapur.</h2>
@@ -175,7 +175,7 @@ function html() {
     </section>
 
     <!-- 3. Why Cognizant -->
-    <section class="section wrap" id="why" aria-labelledby="why-h">
+    <section class="section wrap" id="why" data-jump="Why Cognizant" aria-labelledby="why-h">
       <div class="head">
         <p class="eyebrow">Why Cognizant</p>
         <h2 id="why-h">More Than Coaching. A System Built to Create Rankers.</h2>
@@ -192,7 +192,7 @@ function html() {
     </section>
 
     <!-- 4. Programmes -->
-    <section class="section wrap" id="programmes" aria-labelledby="prog-h">
+    <section class="section wrap" id="programmes" data-jump="Programmes" aria-labelledby="prog-h">
       <div class="head">
         <p class="eyebrow">Our Programmes</p>
         <h2 id="prog-h">A clear path after Class 10 and Class 12.</h2>
@@ -209,7 +209,7 @@ function html() {
     </section>
 
     <!-- 5. Process -->
-    <section class="section wrap" aria-labelledby="proc-h">
+    <section class="section wrap" id="process" data-jump="Winning Process" aria-labelledby="proc-h">
       <div class="head">
         <p class="eyebrow">Our Winning Process</p>
         <h2 id="proc-h">From Understanding Concepts to Conquering Competitive Exams.</h2>
@@ -222,7 +222,7 @@ function html() {
     </section>
 
     <!-- 6. Gurus -->
-    <section class="section wrap" id="gurus" aria-labelledby="gurus-h">
+    <section class="section wrap" id="gurus" data-jump="Our Gurus" aria-labelledby="gurus-h">
       <div class="head">
         <p class="eyebrow">Meet Our Gurus</p>
         <h2 id="gurus-h">Learn from Those Who Know the Path to Excellence.</h2>
@@ -255,7 +255,7 @@ function html() {
     </section>
 
     <!-- 7. Campus -->
-    <section class="section wrap" aria-labelledby="campus-h">
+    <section class="section wrap" id="campus" data-jump="Campus" aria-labelledby="campus-h">
       <div class="head">
         <p class="eyebrow">Campus and Infrastructure</p>
         <h2 id="campus-h">An Environment Designed for Academic Excellence.</h2>
@@ -275,7 +275,7 @@ function html() {
     </section>
 
     <!-- 8. Parents -->
-    <section class="section wrap" aria-labelledby="parent-h">
+    <section class="section wrap" id="parents" data-jump="For Parents" aria-labelledby="parent-h">
       <div class="parents card reveal">
         <div class="parents__copy">
           <p class="eyebrow">For parents</p>
@@ -300,7 +300,7 @@ function html() {
     </section>
 
     <!-- 9. Admission process -->
-    <section class="section wrap" id="admissions" aria-labelledby="adm-h">
+    <section class="section wrap" id="admissions" data-jump="Admission Process" aria-labelledby="adm-h">
       <div class="head">
         <p class="eyebrow">Admission Process</p>
         <h2 id="adm-h">Four steps to joining Cognizant.</h2>
@@ -315,7 +315,7 @@ function html() {
     </section>
 
     <!-- 10. Fees -->
-    <section class="section wrap" aria-labelledby="fee-h">
+    <section class="section wrap" id="fees" data-jump="Pricing and Admissions" aria-labelledby="fee-h">
       <div class="head">
         <p class="eyebrow">Pricing and Admissions</p>
         <h2 id="fee-h">Programme fees, explained personally.</h2>
@@ -329,7 +329,7 @@ function html() {
     </section>
 
     <!-- 11. FAQ -->
-    <section class="section wrap wrap--narrow" aria-labelledby="faq-h">
+    <section class="section wrap wrap--narrow" id="faq" data-jump="FAQ" aria-labelledby="faq-h">
       <div class="head">
         <p class="eyebrow">FAQ</p>
         <h2 id="faq-h">Frequently asked questions.</h2>
@@ -340,7 +340,7 @@ function html() {
     </section>
 
     <!-- 12. Final conversion -->
-    <section class="section wrap" id="enquire" aria-labelledby="final-h">
+    <section class="section wrap" id="enquire" data-jump="Enquire" aria-labelledby="final-h">
       <div class="final card">
         <div class="final__copy">
           <h2 id="final-h">Great Ranks Begin with the Right Guidance.</h2>

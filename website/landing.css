@@ -334,3 +334,24 @@ article.card:hover, figure.card:hover, .steps > li:hover { transform: translateY
 .wall__t img { background: radial-gradient(90% 80% at 50% 25%, rgba(var(--accent-rgb), .30), rgba(var(--accent-rgb), .08) 70%), rgba(var(--ink-rgb), .04); }
 .wall__t img { clip-path: inset(3px 0 0 0 round 11px); }
 
+
+/* ---------- Section jump (phones) ---------- */
+.jump { display: none; }
+@media (max-width: 900px) {
+  .jump { display: block; position: fixed; inset: 0 0 auto auto; z-index: 65; pointer-events: none; }
+  .jump__thumb { position: fixed; right: 4px; top: 0; display: flex; align-items: center; gap: 8px; padding: 0; border: 0; background: none; cursor: grab; touch-action: none; opacity: 0; transition: opacity .25s; pointer-events: none; }
+  .jump.is-on .jump__thumb, .jump.is-open .jump__thumb { opacity: 1; pointer-events: auto; }
+  .jump__thumb i { display: block; width: 30px; height: 58px; border-radius: 999px; background: var(--cyan); box-shadow: 0 10px 26px -10px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(255, 255, 255, .15);
+    background-image: linear-gradient(var(--on-accent), var(--on-accent)), linear-gradient(var(--on-accent), var(--on-accent)), linear-gradient(var(--on-accent), var(--on-accent));
+    background-size: 12px 2px; background-repeat: no-repeat; background-position: center 22px, center 28px, center 34px; }
+  .jump__label { font: 600 13px/1 var(--sans); color: var(--t1); background: var(--slate); border: 1px solid var(--line); padding: 9px 12px; border-radius: 999px; box-shadow: 0 10px 26px -12px rgba(0, 0, 0, .5); white-space: nowrap; opacity: 0; transform: translateX(6px); transition: opacity .2s, transform .2s; }
+  .jump.is-drag .jump__label, .jump.is-open .jump__label { opacity: 1; transform: none; }
+  .jump.is-drag .jump__thumb { cursor: grabbing; }
+  .jump__list { position: fixed; right: 42px; top: 50%; transform: translateY(-50%); width: min(260px, calc(100vw - 64px)); max-height: 72vh; overflow-y: auto; pointer-events: auto;
+    display: grid; gap: 2px; padding: 8px; border-radius: 20px; background: var(--slate); border: 1px solid var(--line); box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .6); }
+  .jump__list[hidden] { display: none; }
+  .jump__list p { font: 600 11px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--t3); padding: 8px 12px 10px; margin: 0; }
+  .jump__list button { text-align: left; padding: 12px; border: 0; border-radius: 12px; background: none; color: var(--t2); font: 500 15px/1.2 var(--sans); cursor: pointer; }
+  .jump__list button:active, .jump__list button:hover { background: rgba(var(--ink-rgb), .06); color: var(--t1); }
+  .jump__list button.is-on { color: var(--cyan); background: rgba(var(--accent-rgb), .1); font-weight: 600; }
+}
