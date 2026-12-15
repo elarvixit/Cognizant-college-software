@@ -121,7 +121,7 @@ function html() {
     <section class="hero wrap" id="hero" data-jump="Top">
       <div class="hero__copy">
         <p class="eyebrow">Institute for NEET &amp; JEE · Anantapur</p>
-        <h1>Your IIT Dream. Your NEET Goal. <em>Your Future Starts at Cognizant.</em></h1>
+        <h1>Your IIT Dream. Your NEET Goal. <em>Your Climb Starts at Cognizant.</em></h1>
         <p class="lead">IITian and NITian faculty, daily tests, and a mentor for every student. Everything you need for JEE and NEET, right here in Anantapur.</p>
         <div class="actions">
           <a class="btn btn--cta btn--lg" href="#enquire">Start Your Admission ${ic('arrow')}</a>
