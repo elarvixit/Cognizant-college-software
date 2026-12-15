@@ -161,3 +161,7 @@ body { background: var(--bg); color: var(--t1); font-family: var(--sans); transi
 @media (prefers-reduced-motion: reduce) {
   .aurora span, .sh-theme__dot { animation: none !important; transition: none !important; }
 }
+
+/* Header row backdrop: page content slides under the header instead of showing above or beside it */
+.sh-nav::before { content: ''; position: absolute; inset: 0 0 -16px; z-index: -1; pointer-events: none;
+  background: linear-gradient(to bottom, var(--bg) 0, var(--bg) calc(100% - 16px), rgba(var(--bg-rgb), 0) 100%); }
