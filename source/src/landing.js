@@ -42,22 +42,22 @@ const ONPAGE = { home: '#top', programs: '#programmes', why: '#why', gurus: '#gu
 const NAV = shell.NAV.map((n) => (ONPAGE[n.key] ? { ...n, href: ONPAGE[n.key] } : n));
 
 const WHY = [
-  ['users', 'Taught by IITians and NITians', 'The only institution in this region with IITians and NITians as full-time faculty: experienced educators with strong academic credentials.', 'wide'],
-  ['user', 'A Mentor for Every Student', 'First in class or fiftieth, every student gets the same personal attention.', ''],
-  ['chart', 'Tested Daily. Improved Daily.', 'Daily objective tests, fortnightly tests and surprise tests, each followed by feedback.', 'tall'],
-  ['layers', 'Concepts First, Then Exam Practice', 'Conceptual understanding first, then exam-oriented practice for JEE Main, Advanced and NEET.', ''],
-  ['book', 'Inter + Coaching, Under One Roof', 'MPC and BPC pathways run with Cognizant Junior College, alongside competitive exam preparation.', ''],
-  ['heart', 'Parents Always in the Loop', 'Regular feedback and parent–teacher meetings at regular intervals.', ''],
+  ['users', 'IITians at the Whiteboard', 'The only institute in the region with IITians and NITians teaching full-time. Experienced educators, strong credentials.', 'wide'],
+  ['user', 'First or Fiftieth, Same Attention', 'Every student gets a mentor, wherever they sit in the merit list.', ''],
+  ['chart', 'A Test Every Day. Feedback on Every Test.', 'Daily, fortnightly and surprise tests. Each one comes back with feedback.', 'tall'],
+  ['layers', 'Understand It. Then Speed It Up.', 'Concepts come first. Exam-style practice for JEE Main, Advanced and NEET follows.', ''],
+  ['book', 'Inter and Entrance, One Timetable', 'MPC and BPC with Cognizant Junior College, running alongside your entrance preparation.', ''],
+  ['heart', 'No Surprises on Report Day', 'Regular feedback and parent–teacher meetings keep families in the picture.', ''],
 ];
 
 const FAQ = [
-  ['Which programmes does Cognizant offer?', 'M² (Meta Morph), a two-year programme integrated with Cognizant Junior College for students moving from Class 10 to Inter first year; PV (Pyrric Victors), one-year long-term NEET / JEE coaching for students who have passed Class 12; and E² (Eagle Eye), a teaching methodology to be introduced soon.'],
-  ['Can students choose MPC or BPC?', 'Yes. In M², students can opt for MPC (towards JEE) or BPC (towards NEET).'],
-  ['How does the Cognizant Admission Test work?', 'Admission to M² is through the Cognizant Admission Test (CAT). No admission to M² is taken without CAT. Send an enquiry and our team will share the test details.'],
-  ['What is the CAT examination pattern?', 'A 75-minute objective test with 50 questions. JEE (MPC): Chemistry 15, Physics 15, Mathematics 20. NEET (BPC): Chemistry 15, Physics 15, Biology 15, Simple Mathematics 5. +4 for a correct answer, −1 for an incorrect one, 0 if not attempted.'],
-  ['How does admission to PV work?', 'Direct admission after an assessment of the student’s previous result.'],
-  ['How is student progress monitored?', 'Through daily objective tests, fortnightly and surprise tests, daily assignments and continuous assessment. Faculty diagnose each student’s strengths and weaknesses and give feedback, and parent–teacher meetings are held at regular intervals.'],
-  ['What makes Cognizant different from other coaching institutes?', 'IITian and NITian full-time faculty, led by a Founder Chairman with 25 years of JEE coaching and more than 450 IITians to his record; one-on-one mentoring for every student; limited batch sizes; separate doubt-clearing sessions after class; and classroom-mode teaching where no phone is needed for studies.'],
+  ['What programmes can I join?', 'M² (Meta Morph), a two-year programme integrated with Cognizant Junior College for students moving from Class 10 to Inter first year; PV (Pyrric Victors), one-year long-term NEET / JEE coaching for students who have passed Class 12; and E² (Eagle Eye), a teaching methodology to be introduced soon.'],
+  ['Can I pick MPC or BPC?', 'Yes. In M², students can opt for MPC (towards JEE) or BPC (towards NEET).'],
+  ['How do I get into M²?', 'Admission to M² is through the Cognizant Admission Test (CAT). No admission to M² is taken without CAT. Send an enquiry and our team will share the test details.'],
+  ['What does the CAT look like?', 'A 75-minute objective test with 50 questions. JEE (MPC): Chemistry 15, Physics 15, Mathematics 20. NEET (BPC): Chemistry 15, Physics 15, Biology 15, Simple Mathematics 5. +4 for a correct answer, −1 for an incorrect one, 0 if not attempted.'],
+  ['How do I get into PV?', 'Direct admission after an assessment of the student’s previous result.'],
+  ['How will I know my child is improving?', 'Through daily objective tests, fortnightly and surprise tests, daily assignments and continuous assessment. Faculty diagnose each student’s strengths and weaknesses and give feedback, and parent–teacher meetings are held at regular intervals.'],
+  ['Why Cognizant over other institutes?', 'IITian and NITian full-time faculty, led by a Founder Chairman with 25 years of JEE coaching and more than 450 IITians to his record; one-on-one mentoring for every student; limited batch sizes; separate doubt-clearing sessions after class; and classroom-mode teaching where no phone is needed for studies.'],
 ];
 
 const GURUS = [
@@ -68,20 +68,20 @@ const GURUS = [
 ];
 
 const CAMPUS = [
-  ['hitech-classroom.jpg', 'Air-conditioned classrooms', 'Hi-tech classrooms built for focused, interactive teaching.', 'feature', 900, 600],
-  ['computer-lab.jpg', 'Computer-based testing lab', 'Computer-based test practice for students.', '', 320, 157],
-  ['science-labs.jpg', 'Science laboratories', 'Hands-on practical work for Physics, Chemistry and Biology.', '', 275, 183],
-  ['study-material.jpg', 'Dedicated study material', 'Comprehensive material prepared for JEE and NEET.', '', 318, 159],
-  ['doubt-clarification.jpg', 'Doubt clarification sessions', 'Separate sessions after class with faculty.', '', 393, 128],
+  ['hitech-classroom.jpg', 'Cool, Hi-Tech Classrooms', 'Air-conditioned rooms made for focused, interactive teaching.', 'feature', 900, 600],
+  ['computer-lab.jpg', 'Practise the Real Format', 'A computer lab for on-screen, exam-style tests.', '', 320, 157],
+  ['science-labs.jpg', 'A Lab for Every Science', 'Hands-on practicals in Physics, Chemistry and Biology.', '', 275, 183],
+  ['study-material.jpg', 'Material Written for the Exams', 'Comprehensive study material for JEE and NEET.', '', 318, 159],
+  ['doubt-clarification.jpg', 'Stuck? Stay Back.', 'Separate doubt-clearing sessions with faculty after class.', '', 393, 128],
 ];
 
 const PROGRAMMES = [
   { code: 'M²', name: 'Meta Morph', tag: 'After Class 10 · 2 years', live: true,
-    points: ['Two-year integrated programme after Class 10', 'MPC for JEE preparation', 'BPC for NEET preparation', 'Integrated with Cognizant Junior College', 'Admission through the Cognizant Admission Test (CAT)'], href: 'meta-morph.html' },
+    points: ['Two years, starting right after Class 10', 'MPC if you’re aiming for JEE', 'BPC if you’re aiming for NEET', 'Inter studies with Cognizant Junior College', 'Entry through the Cognizant Admission Test (CAT)'], href: 'meta-morph.html' },
   { code: 'PV', name: 'Pyrric Victors', tag: 'After Class 12 · 1 year', live: true,
-    points: ['One-year long-term coaching after Class 12', 'Dedicated JEE and NEET preparation', 'Assessment-based admission'], href: 'pyrric-victors.html' },
+    points: ['One focused year after Class 12', 'Full-time JEE or NEET preparation', 'Admission based on your previous result'], href: 'pyrric-victors.html' },
   { code: 'E²', name: 'Eagle Eye', tag: 'Upcoming', live: false,
-    points: ['An upcoming teaching methodology', 'Not open for admission yet', 'Call us for the latest news'], href: 'eagle-eye.html' },
+    points: ['A new way of teaching, on its way', 'Not open for admission yet', 'Call us for updates'], href: 'eagle-eye.html' },
 ];
 
 function html() {
@@ -120,29 +120,29 @@ function html() {
     <!-- 1. Hero -->
     <section class="hero wrap" id="hero" data-jump="Top">
       <div class="hero__copy">
-        <p class="eyebrow">Institute for NEET &amp; JEE · Anantapur</p>
+        <p class="eyebrow">NEET · JEE · Anantapur</p>
         <h1>Your IIT Dream. Your NEET Goal. <em>Your Climb Starts at Cognizant.</em></h1>
-        <p class="lead">IITian and NITian faculty, daily tests, and a mentor for every student. Everything you need for JEE and NEET, right here in Anantapur.</p>
+        <p class="lead">IITians and NITians at the board. A test every day. A mentor who knows your name. No need to leave Anantapur for any of it.</p>
         <div class="actions">
           <a class="btn btn--cta btn--lg" href="#enquire">Start Your Admission ${ic('arrow')}</a>
-          <a class="btn btn--ghost btn--lg" href="#results">See Our Rankers</a>
+          <a class="btn btn--ghost btn--lg" href="#results">Meet the Rankers</a>
         </div>
       </div>
       <div class="hero__visual hero__climb">
         <canvas id="heroClimb" role="img" aria-label="Animation: a student climbs the steps Class 10, Inter 1st year, Inter 2nd year and Exam ready, and reaches the IIT and NEET flags."></canvas>
       </div>
       <ul class="hero__facts">
-        <li>${ic('check')}IITian and NITian faculty</li>
-        <li><b class="data">25+</b> years of the Founder’s JEE mentoring experience</li>
-        <li><b class="data">450+</b> IITians mentored by the Founder Chairman</li>
-        <li>${ic('check')}Personalised student mentoring</li>
+        <li>${ic('check')}Faculty from IITs and NITs</li>
+        <li><b class="data">25+</b> years of JEE mentoring by our Founder</li>
+        <li><b class="data">450+</b> IITians shaped by our Founder Chairman</li>
+        <li>${ic('check')}A personal mentor for every student</li>
       </ul>
       <div class="hero__wall">
         <a class="wall card" href="#results" aria-label="JEE Advanced 2026 results: ${ACHIEVERS_2026.length} students from Anantapur. See results">
           <div class="wall__head">
-            <p class="wall__kicker">JEE Advanced 2026 results</p>
-            <p class="wall__title">${ACHIEVERS_2026.length} Rankers. All from Anantapur.</p>
-            <p class="wall__sub">Including all categories<span class="wall__hint"> · Swipe to see every rank →</span><span class="wall__hint wall__hint--wide"> · See every rank</span></p>
+            <p class="wall__kicker">JEE Advanced 2026</p>
+            <p class="wall__title">${ACHIEVERS_2026.length} Rankers. One Hometown.</p>
+            <p class="wall__sub">All from Anantapur · all categories<span class="wall__hint"> · Swipe to see every rank →</span><span class="wall__hint wall__hint--wide"> · See every rank</span></p>
           </div>
           <ol class="wall__grid">
             ${ACHIEVERS_2026.map((a, i) => `<li class="wall__t${i === 0 ? ' wall__t--top' : ''}">
@@ -150,7 +150,7 @@ function html() {
               <b class="data">${a.rank}</b><span>${esc(a.name)}</span>
             </li>`).join('')}
           </ol>
-          <p class="wall__foot"><span><b class="data">${ACHIEVERS_2026.length}</b> students</span><span><b class="data">${under1000}</b> ranks under 1,000</span><span class="wall__go">See results ${ic('arrow')}</span></p>
+          <p class="wall__foot"><span><b class="data">${ACHIEVERS_2026.length}</b> students</span><span><b class="data">${under1000}</b> inside the top 1,000</span><span class="wall__go">See every rank ${ic('arrow')}</span></p>
         </a>
       </div>
     </section>
@@ -159,7 +159,7 @@ function html() {
     <section class="section wrap" id="results" data-jump="Results" aria-labelledby="results-h">
       <div class="head">
         <p class="eyebrow">JEE Advanced 2026</p>
-        <h2 id="results-h">From AIR ${fmt(Math.min(...ACHIEVERS_2026.map((a) => a.rank)))} to ${fmt(Math.max(...ACHIEVERS_2026.map((a) => a.rank)))}. Every One from Anantapur.</h2>
+        <h2 id="results-h">From AIR ${fmt(Math.min(...ACHIEVERS_2026.map((a) => a.rank)))} to ${fmt(Math.max(...ACHIEVERS_2026.map((a) => a.rank)))}. Same Classrooms, Same Town.</h2>
       </div>
       <div class="bento bento--results">
         ${top4.map((a, i) => `
@@ -170,18 +170,18 @@ function html() {
           <h3>${esc(dotName(a.name))}</h3>
         </article>`).join('')}
         <article class="card stat reveal">
-          <div><p class="stat__num data">${ACHIEVERS_2026.length}</p><p>students featured in our JEE Advanced 2026 results</p></div>
-          <div><p class="stat__num data">${under1000}</p><p>ranks under 1,000</p></div>
+          <div><p class="stat__num data">${ACHIEVERS_2026.length}</p><p>names on our JEE Advanced 2026 results</p></div>
+          <div><p class="stat__num data">${under1000}</p><p>ranks inside the top 1,000</p></div>
         </article>
       </div>
-      <p class="note">Ranks as published on Cognizant’s JEE Advanced 2026 results poster (including all categories). <a href="results.html">See all ${ACHIEVERS_2026.length} achievers ${ic('arrow')}</a></p>
+      <p class="note">Ranks as printed on our JEE Advanced 2026 results poster, all categories included. <a href="results.html">Meet all ${ACHIEVERS_2026.length} achievers ${ic('arrow')}</a></p>
     </section>
 
     <!-- 3. Why Cognizant -->
     <section class="section wrap" id="why" data-jump="Why Cognizant" aria-labelledby="why-h">
       <div class="head">
         <p class="eyebrow">Why Cognizant</p>
-        <h2 id="why-h">Not Just Coaching. A System That Builds Rankers.</h2>
+        <h2 id="why-h">Classes Are the Start. The System Does the Rest.</h2>
       </div>
       <div class="bento bento--why">
         ${WHY.map(([i, t, d, s]) => `
@@ -197,11 +197,11 @@ function html() {
     <!-- 4. Programmes -->
     <section class="section wrap" id="programmes" data-jump="Programmes" aria-labelledby="prog-h">
       <div class="head">
-        <p class="eyebrow">Our Programmes</p>
-        <h2 id="prog-h">Finished Class 10 or Class 12? Pick Your Path.</h2>
+        <p class="eyebrow">Programmes</p>
+        <h2 id="prog-h">Class 10 Done? Class 12 Done? Here’s Your Next Move.</h2>
       </div>
       <div class="path" role="group" aria-label="Which path is yours?">
-        <span class="path__q">Which path is yours?</span>
+        <span class="path__q">Where are you now?</span>
         <button type="button" class="path__btn" data-path="M²" aria-pressed="false">I’ve finished Class 10</button>
         <button type="button" class="path__btn" data-path="PV" aria-pressed="false">I’ve finished Class 12</button>
       </div>
@@ -211,7 +211,7 @@ function html() {
           <p class="prog__tag">${p.live ? '' : '<span class="soon">Upcoming</span>'}${p.live ? p.tag : 'Coming soon'}</p>
           <h3><span class="prog__code">${p.code}</span>${p.name}</h3>
           <ul class="ticks">${p.points.map((x) => `<li>${ic('check')}${x}</li>`).join('')}</ul>
-          <a class="more" href="${p.href}">${p.live ? 'Programme details' : 'Read about Eagle Eye'} ${ic('arrow')}</a>
+          <a class="more" href="${p.href}">${p.live ? 'See how ' + p.code + ' works' : 'Read about Eagle Eye'} ${ic('arrow')}</a>
         </article>`).join('')}
       </div>
     </section>
@@ -220,12 +220,12 @@ function html() {
     <section class="section wrap" id="process" data-jump="Winning Process" aria-labelledby="proc-h">
       <div class="head">
         <p class="eyebrow">Our Winning Process</p>
-        <h2 id="proc-h">Three Steps from Concepts to Rank.</h2>
+        <h2 id="proc-h">Think. Ask. Ace.</h2>
       </div>
       <ol class="steps">
-        <li class="card reveal"><span class="steps__n">01</span><h3>Think Sharper</h3><p>Develop analytical thinking, conceptual clarity, and problem-solving skills.</p></li>
-        <li class="card reveal"><span class="steps__n">02</span><h3>Ask How and Why</h3><p>Encourage students to ask HOW and WHY through interactive learning and personal faculty guidance.</p></li>
-        <li class="card reveal"><span class="steps__n">03</span><h3>Ace the Exam</h3><p>Daily objective tests, assignments, fortnightly tests, surprise tests, and individual feedback.</p></li>
+        <li class="card reveal"><span class="steps__n">01</span><h3>Think Sharper</h3><p>Sharper reasoning, clearer concepts, faster problem-solving.</p></li>
+        <li class="card reveal"><span class="steps__n">02</span><h3>Ask Freely</h3><p>Every How and Why is welcome. Faculty guide you through each one, in class and one to one.</p></li>
+        <li class="card reveal"><span class="steps__n">03</span><h3>Ace the Exam</h3><p>Daily tests and assignments, fortnightly and surprise tests, with personal feedback on each.</p></li>
       </ol>
     </section>
 
@@ -233,7 +233,7 @@ function html() {
     <section class="section wrap" id="gurus" data-jump="Our Gurus" aria-labelledby="gurus-h">
       <div class="head">
         <p class="eyebrow">Meet Our Gurus</p>
-        <h2 id="gurus-h">Meet the Mentors Behind the Ranks.</h2>
+        <h2 id="gurus-h">The People Behind the Ranks.</h2>
       </div>
       <div class="bento bento--gurus">
         <article class="card chair reveal">
@@ -247,7 +247,7 @@ function html() {
               <li><b class="data">AIR 7</b><span>produced in IIT-JEE</span></li>
             </ul>
             <p class="chair__exp">Experience at <strong>ALLEN</strong> (Centre Head), <strong>FIITJEE</strong> (Professor) and <strong>Sri Chaitanya</strong> (Sr. IIT Lecturer).</p>
-            <a class="more" href="chairman-message.html">Read the Chairman’s message ${ic('arrow')}</a>
+            <a class="more" href="chairman-message.html">Hear from our Chairman ${ic('arrow')}</a>
           </div>
         </article>
         ${GURUS.map(([s, n, ini, k, d]) => `
@@ -259,14 +259,14 @@ function html() {
           <p class="guru__d">${d}</p>
         </article>`).join('')}
       </div>
-      <p class="note">Faculty photographs will be added when available. <a href="gurus.html">Full faculty profiles ${ic('arrow')}</a></p>
+      <p class="note">Faculty photos are on their way. <a href="gurus.html">See full faculty profiles ${ic('arrow')}</a></p>
     </section>
 
     <!-- 7. Campus -->
     <section class="section wrap" id="campus" data-jump="Campus" aria-labelledby="campus-h">
       <div class="head">
-        <p class="eyebrow">Campus and Infrastructure</p>
-        <h2 id="campus-h">Everything a Serious Student Needs, Under One Roof.</h2>
+        <p class="eyebrow">Campus</p>
+        <h2 id="campus-h">A Campus Built for Focus.</h2>
       </div>
       <div class="bento bento--campus">
         ${CAMPUS.map(([img, t, d, f, w, h]) => `
@@ -277,7 +277,7 @@ function html() {
         <article class="card feat reveal">
           <span class="tile">${ic('target')}</span>
           <h3>No Phones Needed. Just Focus.</h3>
-          <p>Classroom-mode teaching with limited batch sizes. No cell phone is needed for studies.</p>
+          <p>Classroom teaching in limited batch sizes. Phones aren’t needed for studies.</p>
         </article>
       </div>
     </section>
@@ -287,21 +287,21 @@ function html() {
       <div class="parents card reveal">
         <div class="parents__copy">
           <p class="eyebrow">For parents</p>
-          <h2 id="parent-h">Never Guess How Your Child Is Doing.</h2>
-          <p class="lead">You should never have to guess how your child is doing. At Cognizant, every student is tested daily, every result is reviewed by faculty, and you hear from us at regular parent–teacher meetings. Your child stays close to home, and you stay close to their progress.</p>
+          <h2 id="parent-h">You’ll Always Know Where Your Child Stands.</h2>
+          <p class="lead">Every student is tested daily. Every result is reviewed by faculty. And you hear it from us at regular parent–teacher meetings. Your child stays close to home, and you stay close to their progress.</p>
           <ul class="ticks ticks--grid">
-            <li>${ic('check')}Daily academic monitoring</li>
-            <li>${ic('check')}Individual feedback</li>
+            <li>${ic('check')}Daily progress checks</li>
+            <li>${ic('check')}One-to-one feedback</li>
             <li>${ic('check')}Personal counselling</li>
-            <li>${ic('check')}Motivation sessions by experts</li>
+            <li>${ic('check')}Motivation sessions with experts</li>
             <li>${ic('check')}Regular parent–teacher meetings</li>
             <li>${ic('check')}Psychological counselling</li>
           </ul>
         </div>
         <ol class="rhythm" aria-label="How often progress is checked">
           <li><b>Daily</b><span>Objective tests and assignments</span></li>
-          <li><b>Every fortnight</b><span>Fortnightly tests, plus surprise tests</span></li>
-          <li><b>After every test</b><span>Faculty feedback on strengths and weak areas</span></li>
+          <li><b>Every fortnight</b><span>A fortnightly test, plus surprise tests</span></li>
+          <li><b>After every test</b><span>What went right, and what needs work</span></li>
           <li><b>At regular intervals</b><span>Parent–teacher meetings</span></li>
         </ol>
       </div>
@@ -311,13 +311,13 @@ function html() {
     <section class="section wrap" id="admissions" data-jump="Admission Process" aria-labelledby="adm-h">
       <div class="head">
         <p class="eyebrow">Admission Process</p>
-        <h2 id="adm-h">Join Cognizant in Four Simple Steps.</h2>
+        <h2 id="adm-h">Four Steps In. No Guesswork.</h2>
       </div>
       <ol class="timeline">
-        <li class="reveal"><span class="timeline__dot">1</span><h3>Send an Enquiry</h3><p>Submit an admission enquiry, or call 80966 51111.</p></li>
-        <li class="reveal"><span class="timeline__dot">2</span><h3>Pick Your Programme</h3><p>Select M² after Class 10 or PV after Class 12.</p></li>
-        <li class="reveal"><span class="timeline__dot">3</span><h3>Take the Assessment</h3><p>Complete CAT for M², or the previous-result assessment for PV.</p></li>
-        <li class="reveal"><span class="timeline__dot">4</span><h3>Start Classes</h3><p>Complete admission and begin the academic journey.</p></li>
+        <li class="reveal"><span class="timeline__dot">1</span><h3>Send an Enquiry</h3><p>Fill in the enquiry form, or call 80966 51111.</p></li>
+        <li class="reveal"><span class="timeline__dot">2</span><h3>Pick Your Programme</h3><p>M² after Class 10. PV after Class 12.</p></li>
+        <li class="reveal"><span class="timeline__dot">3</span><h3>Take the Assessment</h3><p>The CAT for M². A review of your previous result for PV.</p></li>
+        <li class="reveal"><span class="timeline__dot">4</span><h3>Start Classes</h3><p>Finish the formalities and walk into your first class.</p></li>
       </ol>
       <button type="button" class="cat card reveal" aria-expanded="false" aria-controls="catBack">
         <span class="cat__front"><span class="tile">${ic('target')}</span><span><b>The CAT in 30 seconds</b><small>Cognizant Admission Test for M². <span class="cat__tap">Tap to see the pattern</span></small></span></span>
@@ -328,20 +328,20 @@ function html() {
           <span class="cat__row cat__row--wide"><b>Marking</b> +4 correct · −1 incorrect · 0 not attempted</span>
         </span>
       </button>
-      <div class="center"><a class="btn btn--cta btn--lg" href="#enquire">Start Your Admission Journey ${ic('arrow')}</a></div>
+      <div class="center"><a class="btn btn--cta btn--lg" href="#enquire">Begin Your Admission ${ic('arrow')}</a></div>
     </section>
 
     <!-- 10. Fees -->
     <section class="section wrap" id="fees" data-jump="Pricing and Admissions" aria-labelledby="fee-h">
       <div class="head">
         <p class="eyebrow">Pricing and Admissions</p>
-        <h2 id="fee-h">Talk to Us About Fees, One to One.</h2>
-        <p class="sub">Fees depend on the programme and stream. Our admissions team will share the current fee details on a call.</p>
+        <h2 id="fee-h">Your Path Sets the Fee. Let’s Talk.</h2>
+        <p class="sub">The programme and stream decide the fee. Our admissions team shares the current figures on a quick call.</p>
       </div>
       <div class="bento bento--three">
-        <article class="card price reveal"><h3><span class="prog__code">M²</span>Two-Year Integrated Programme</h3><p>After Class 10 · MPC or BPC · with Cognizant Junior College</p><p class="price__fee">Contact Admissions for Fee Details</p><a class="btn btn--cta" href="#enquire">Enquire</a></article>
-        <article class="card price reveal"><h3><span class="prog__code">PV</span>One-Year Long-Term Programme</h3><p>After Class 12 · dedicated JEE or NEET preparation</p><p class="price__fee">Contact Admissions for Fee Details</p><a class="btn btn--cta" href="#enquire">Enquire</a></article>
-        <article class="card price price--soon reveal"><h3><span class="prog__code">E²</span>Upcoming Programme</h3><p>Eagle Eye teaching methodology · not open for admission yet</p><p class="price__fee">Details will be announced</p><a class="btn btn--ghost" href="${TEL1}">Call for updates</a></article>
+        <article class="card price reveal"><h3><span class="prog__code">M²</span>Two-Year Integrated Programme</h3><p>After Class 10 · MPC or BPC · with Cognizant Junior College</p><p class="price__fee">Fee shared on a call</p><a class="btn btn--cta" href="#enquire">Ask About Fees</a></article>
+        <article class="card price reveal"><h3><span class="prog__code">PV</span>One-Year Long-Term Programme</h3><p>After Class 12 · dedicated JEE or NEET preparation</p><p class="price__fee">Fee shared on a call</p><a class="btn btn--cta" href="#enquire">Ask About Fees</a></article>
+        <article class="card price price--soon reveal"><h3><span class="prog__code">E²</span>Upcoming Programme</h3><p>Eagle Eye teaching methodology · not open for admission yet</p><p class="price__fee">Details coming soon</p><a class="btn btn--ghost" href="${TEL1}">Call for updates</a></article>
       </div>
     </section>
 
@@ -361,7 +361,7 @@ function html() {
       <div class="final card">
         <div class="final__copy">
           <h2 id="final-h">Your Rank Story Starts Here.</h2>
-          <p class="lead">Give your child the academic environment, mentorship, and preparation needed to achieve their IIT-JEE and NEET dreams.</p>
+          <p class="lead">Tell us a little about your child. Our admissions team will take it from there.</p>
           <ul class="contact">
             <li>${ic('phone')}<span><a href="${TEL1}">80966 51111</a> · <a href="${TEL2}">80966 71111</a></span></li>
             <li>${ic('pin')}<span><a href="${MAP}" target="_blank" rel="noopener">Ramnagar 80 Feet Road, Near Ayyappaswamy Temple, Anantapur, Andhra Pradesh</a></span></li>
